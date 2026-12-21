@@ -68,6 +68,13 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 18px;
+      transition: padding-right .36s var(--ease-spring);
+    }
+    @media (min-width: 1280px) {
+      body.tg-open .viewport {
+        padding-right: 314px;
+        max-width: 1580px;
+      }
     }
 
     /* Ultra-minimal Top Bar */
@@ -992,6 +999,312 @@
     .toast.show { opacity: 1; transform: translateY(0); }
 
     .hidden-input { display: none; }
+
+    /* ==================== SLIM RIGHT TELEGRAM INCOMING-MESSAGES RAIL ==================== */
+    .tg-edge-tab {
+      position: fixed;
+      top: 50%;
+      right: 0;
+      transform: translateY(-50%);
+      z-index: 55;
+      width: 38px;
+      padding: 14px 0;
+      border: none;
+      border-radius: 18px 0 0 18px;
+      background: var(--shell);
+      box-shadow: -6px 6px 18px var(--shadow-dark), inset 1.5px 1.5px 2px rgba(255,255,255,0.85);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: transform .26s var(--ease-spring), opacity .22s ease;
+    }
+    .tg-edge-tab:hover { transform: translateY(-50%) translateX(-2px); }
+    body.tg-open .tg-edge-tab {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-50%) translateX(42px);
+    }
+    .tg-edge-label {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--ink-soft);
+    }
+    .tg-edge-count {
+      min-width: 22px;
+      height: 22px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--burgundy);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+    }
+
+    .tg-rail {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 294px;
+      z-index: 60;
+      background: rgba(224, 224, 228, 0.84);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-left: 1px solid rgba(24, 24, 27, 0.08);
+      display: flex;
+      flex-direction: column;
+      padding: 14px 12px 14px 13px;
+      gap: 10px;
+      transform: translateX(100%);
+      transition: transform .38s var(--ease-spring);
+    }
+    body.tg-open .tg-rail {
+      transform: translateX(0);
+    }
+    .tg-rail-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 2px 2px 4px;
+    }
+    .tg-rail-title {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+    }
+    .tg-head-btns {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .tg-icon-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: none;
+      background: var(--shell);
+      box-shadow: var(--neu-out-sm);
+      color: var(--ink-soft);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: transform .2s var(--ease-pop), color .16s ease;
+    }
+    .tg-icon-btn:hover { color: var(--burgundy); transform: scale(1.07); }
+    .tg-icon-btn:active { box-shadow: var(--neu-in-soft); transform: scale(0.95); }
+    .tg-icon-btn.loading { animation: spin .8s linear infinite; color: var(--burgundy); }
+
+    .tg-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .tg-seg {
+      display: inline-flex;
+      background: var(--well);
+      box-shadow: var(--neu-in-soft);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .tg-seg-btn {
+      border: none;
+      background: transparent;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      cursor: pointer;
+      transition: all .18s ease;
+    }
+    .tg-seg-btn.active {
+      background: var(--shell);
+      color: var(--burgundy);
+      box-shadow: 0 2px 6px rgba(154, 156, 168, 0.32);
+    }
+    .tg-window-badge {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      color: var(--muted);
+    }
+
+    .tg-ch-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .tg-ch-chip {
+      border: none;
+      border-radius: 999px;
+      padding: 3px 8px;
+      background: var(--well);
+      box-shadow: var(--neu-in-soft);
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      cursor: pointer;
+      transition: all .16s ease;
+    }
+    .tg-ch-chip.active {
+      background: var(--ink);
+      color: #fff;
+      box-shadow: none;
+    }
+
+    .tg-stream {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 4px 3px 16px 2px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(140, 142, 154, 0.45) transparent;
+    }
+    .tg-stream::-webkit-scrollbar { width: 4px; }
+    .tg-stream::-webkit-scrollbar-thumb { background: rgba(140,142,154,0.45); border-radius: 99px; }
+
+    /* Incoming Notification Message Bubble */
+    .tg-msg {
+      background: var(--shell);
+      border-radius: 17px 17px 5px 17px;
+      padding: 11px 12px 9px;
+      box-shadow:
+        5px 6px 14px rgba(154, 156, 168, 0.38),
+        -4px -4px 12px rgba(255, 255, 255, 0.85),
+        inset 1px 1px 1px rgba(255, 255, 255, 0.8);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+      border-left: 2.5px solid transparent;
+      animation: msgPopIn .38s var(--ease-spring) both;
+      animation-delay: calc(var(--i, 0) * 42ms);
+      transition: transform .2s var(--ease-spring), border-color .2s ease;
+    }
+    .tg-msg.is-ai { border-left-color: var(--burgundy); }
+    .tg-msg:hover { transform: translateX(-2px); }
+    @keyframes msgPopIn {
+      from { opacity: 0; transform: translate3d(26px, 4px, 0) scale(0.96); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    .tg-msg-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .tg-msg-src {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+    }
+    .tg-msg-ch {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .tg-msg-tag {
+      font-family: var(--font-mono);
+      font-size: 8.5px;
+      font-weight: 700;
+      color: var(--burgundy);
+      background: var(--burgundy-soft);
+      padding: 1.5px 6px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .tg-msg-time {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    .tg-msg-body {
+      font-size: 11.5px;
+      line-height: 1.44;
+      color: var(--ink-soft);
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      word-break: break-word;
+    }
+    .tg-msg.expanded .tg-msg-body {
+      -webkit-line-clamp: unset;
+      display: block;
+      white-space: pre-wrap;
+      color: var(--ink);
+    }
+    .tg-msg-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-top: 2px;
+      border-top: 1px solid rgba(24, 24, 27, 0.06);
+    }
+    .tg-msg-link {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 600;
+      color: var(--burgundy);
+      text-decoration: none;
+    }
+    .tg-msg-link:hover { text-decoration: underline; }
+    .tg-msg-acts {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .tg-mini-act {
+      border: none;
+      background: var(--well);
+      box-shadow: var(--neu-in-soft);
+      border-radius: 999px;
+      padding: 2.5px 7px;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      cursor: pointer;
+      transition: color .15s ease;
+    }
+    .tg-mini-act:hover { color: var(--burgundy); }
+    .tg-empty {
+      text-align: center;
+      padding: 24px 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      background: var(--well);
+      box-shadow: var(--neu-in-soft);
+      border-radius: 16px;
+      line-height: 1.5;
+    }
   </style>
 </head>
 <body>
@@ -1125,6 +1438,41 @@
   </div>
 
   <div class="toast" id="toast">Сохранено</div>
+
+  <!-- SLIM RIGHT EDGE TAB (WHEN COLLAPSED) -->
+  <button type="button" class="tg-edge-tab" id="tgEdgeTab" onclick="toggleTgRail(true)" title="Открыть ленту ИИ-инфоповодов из Telegram (24ч)">
+    <span class="dl-dot"></span>
+    <span class="tg-edge-label">TG · 24Ч</span>
+    <span class="tg-edge-count" id="tgEdgeCount">…</span>
+  </button>
+
+  <!-- SLIM RIGHT TELEGRAM INCOMING-MESSAGES RAIL -->
+  <aside class="tg-rail" id="tgRail" aria-label="Инфоповоды из Telegram за 24 часа">
+    <div class="tg-rail-head">
+      <div class="tg-rail-title">
+        <span class="dl-dot"></span>
+        <span>ТГ-ИНФОПОВОДЫ</span>
+      </div>
+      <div class="tg-head-btns">
+        <button type="button" class="tg-icon-btn" id="tgRefreshBtn" title="Обновить каналы сейчас" onclick="fetchTgRadar(true)">↻</button>
+        <button type="button" class="tg-icon-btn" title="Добавить / изменить ТГ-каналы" onclick="editTgChannels()">+</button>
+        <button type="button" class="tg-icon-btn" title="Свернуть ленту" onclick="toggleTgRail(false)">▸</button>
+      </div>
+    </div>
+
+    <div class="tg-controls">
+      <div class="tg-seg">
+        <button type="button" class="tg-seg-btn active" id="tgFilterAI" onclick="setTgFilter('ai')">ИИ</button>
+        <button type="button" class="tg-seg-btn" id="tgFilterAll" onclick="setTgFilter('all')">Все</button>
+      </div>
+      <span class="tg-window-badge" id="tgUpdatedAt">окно 24ч</span>
+    </div>
+
+    <div class="tg-ch-strip" id="tgChStrip"></div>
+    <div class="tg-stream" id="tgStream">
+      <div class="tg-empty">Подключаюсь к Telegram…</div>
+    </div>
+  </aside>
 
   <script>
     const STORAGE_KEY = 'twiglles_minimal_weekly_plan_v2';
@@ -1856,8 +2204,195 @@ FamilyMart внедряет роборук TX GHOST (−70% ручной вык�
       showToast(cleaned ? 'Доска Pinterest сохранена ✓' : 'Ссылка очищена');
     }
 
+    // ==================== TELEGRAM 24H INCOMING-MESSAGES PARSER RAIL ====================
+    const TG_RADAR_URL = 'https://twiglles-ai-yadisk.netlify.app/api/tg-radar';
+    const TG_CHANNELS_KEY = 'twiglles_tg_channels_v1';
+    const TG_OPEN_KEY = 'twiglles_tg_rail_open_v1';
+    const DEFAULT_TG_CHANNELS = ['whackdoor', 'technomedia', 'exploitex'];
+
+    let tgChannels = loadTgChannels();
+    let tgPosts = [];
+    let tgFilterMode = 'ai'; // 'ai' | 'all'
+    let tgSelectedChannel = 'all';
+    let tgExpandedIds = new Set();
+
+    function loadTgChannels() {
+      try {
+        const raw = localStorage.getItem(TG_CHANNELS_KEY);
+        if (raw) {
+          const arr = JSON.parse(raw);
+          if (Array.isArray(arr) && arr.length) return arr;
+        }
+      } catch (e) {}
+      return [...DEFAULT_TG_CHANNELS];
+    }
+
+    function saveTgChannels() {
+      try { localStorage.setItem(TG_CHANNELS_KEY, JSON.stringify(tgChannels)); } catch (e) {}
+    }
+
+    function toggleTgRail(forceState) {
+      const next = typeof forceState === 'boolean' ? forceState : !document.body.classList.contains('tg-open');
+      document.body.classList.toggle('tg-open', next);
+      try { localStorage.setItem(TG_OPEN_KEY, next ? '1' : '0'); } catch (e) {}
+    }
+
+    function initTgRailState() {
+      let saved = null;
+      try { saved = localStorage.getItem(TG_OPEN_KEY); } catch (e) {}
+      const shouldOpen = saved !== null ? saved === '1' : window.innerWidth >= 1280;
+      document.body.classList.toggle('tg-open', shouldOpen);
+    }
+
+    function fmtRelTime(ts) {
+      const diffMin = Math.max(1, Math.round((Date.now() - ts) / 60000));
+      if (diffMin < 60) return `${diffMin}м`;
+      const h = Math.floor(diffMin / 60);
+      return `${h}ч`;
+    }
+
+    function setTgFilter(mode) {
+      tgFilterMode = mode;
+      document.getElementById('tgFilterAI').classList.toggle('active', mode === 'ai');
+      document.getElementById('tgFilterAll').classList.toggle('active', mode === 'all');
+      renderTgStream();
+    }
+
+    function setTgChannelFilter(ch) {
+      tgSelectedChannel = tgSelectedChannel === ch ? 'all' : ch;
+      renderTgChannels();
+      renderTgStream();
+    }
+
+    function renderTgChannels() {
+      const el = document.getElementById('tgChStrip');
+      if (!el) return;
+      el.innerHTML = tgChannels.map(ch => `
+        <button type="button" class="tg-ch-chip ${tgSelectedChannel === ch ? 'active' : ''}" onclick="setTgChannelFilter('${esc(ch)}')">@${esc(ch)}</button>
+      `).join('');
+    }
+
+    function toggleTgExpand(id) {
+      if (tgExpandedIds.has(id)) tgExpandedIds.delete(id);
+      else tgExpandedIds.add(id);
+      renderTgStream();
+    }
+
+    function copyTgPost(e, id) {
+      e.stopPropagation();
+      const post = tgPosts.find(x => x.id === id);
+      if (!post) return;
+      const txt = `[ТГ @${post.channel} · 24ч]\n${post.fullText}\nИсточник: ${post.url}`;
+      navigator.clipboard.writeText(txt).then(() => showToast('Инфоповод скопирован ✓'));
+    }
+
+    function sendTgToCurrentReels(e, id) {
+      e.stopPropagation();
+      const post = tgPosts.find(x => x.id === id);
+      if (!post) return;
+      const w = weeks[currentWeek];
+      const target = w.posts.find(p => p.format === 'reels') || w.posts[0];
+      if (!target) return;
+      const block = `\n\n[⚡ Инфоповод @${post.channel}]\n${post.headline}\n${post.url}`;
+      target.authorText = (target.authorText || '').trim() ? (target.authorText + block) : block.trim();
+      saveData();
+      renderWeek(false);
+      showToast(`Добавлено в ${target.code} ✓`);
+    }
+
+    function renderTgStream() {
+      const stream = document.getElementById('tgStream');
+      if (!stream) return;
+
+      const aiCount = tgPosts.filter(p => p.isAI).length;
+      document.getElementById('tgFilterAI').textContent = `ИИ (${aiCount})`;
+      document.getElementById('tgFilterAll').textContent = `Все (${tgPosts.length})`;
+      document.getElementById('tgEdgeCount').textContent = aiCount || tgPosts.length || '0';
+
+      const list = tgPosts.filter(p => {
+        if (tgFilterMode === 'ai' && !p.isAI) return false;
+        if (tgSelectedChannel !== 'all' && p.channel !== tgSelectedChannel) return false;
+        return true;
+      });
+
+      if (!list.length) {
+        stream.innerHTML = `<div class="tg-empty">За последние 24 часа по этому фильтру сообщений нет.<br/>Попробуйте вкладку «Все» или обновите ↻</div>`;
+        return;
+      }
+
+      stream.innerHTML = list.map((p, idx) => {
+        const exp = tgExpandedIds.has(p.id);
+        const tag = p.tags && p.tags.length ? `<span class="tg-msg-tag">${esc(p.tags[0])}</span>` : '';
+        return `
+          <article class="tg-msg ${p.isAI ? 'is-ai' : ''} ${exp ? 'expanded' : ''}" style="--i:${Math.min(idx, 10)}" onclick="toggleTgExpand('${esc(p.id)}')">
+            <div class="tg-msg-top">
+              <div class="tg-msg-src">
+                <span class="tg-msg-ch">@${esc(p.channel)}</span>
+                ${tag}
+              </div>
+              <span class="tg-msg-time">${fmtRelTime(p.timestamp)}</span>
+            </div>
+            <div class="tg-msg-body">${esc(exp ? p.fullText : p.snippet)}</div>
+            <div class="tg-msg-foot" onclick="event.stopPropagation()">
+              <a class="tg-msg-link" href="${esc(p.url)}" target="_blank" rel="noopener">t.me ↗</a>
+              <div class="tg-msg-acts">
+                <button type="button" class="tg-mini-act" onclick="copyTgPost(event,'${esc(p.id)}')">Копир.</button>
+                <button type="button" class="tg-mini-act" onclick="sendTgToCurrentReels(event,'${esc(p.id)}')">→ В Reels</button>
+              </div>
+            </div>
+          </article>`;
+      }).join('');
+    }
+
+    async function fetchTgRadar(manual = false) {
+      const btn = document.getElementById('tgRefreshBtn');
+      if (btn) btn.classList.add('loading');
+      try {
+        const url = `${TG_RADAR_URL}?hours=24&channels=${encodeURIComponent(tgChannels.join(','))}`;
+        const resp = await fetch(url);
+        const data = await resp.json();
+        if (!resp.ok || !data.ok) throw new Error(data.error || `HTTP ${resp.status}`);
+        tgPosts = data.posts || [];
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, '0');
+        const mm = String(now.getMinutes()).padStart(2, '0');
+        document.getElementById('tgUpdatedAt').textContent = `24ч · ${hh}:${mm}`;
+        renderTgChannels();
+        renderTgStream();
+        if (manual) showToast(`Обновлено: ${data.aiTotal} ИИ-новостей за 24ч`);
+      } catch (err) {
+        const stream = document.getElementById('tgStream');
+        if (stream && !tgPosts.length) {
+          stream.innerHTML = `<div class="tg-empty">Не удалось загрузить ленту ТГ.<br/>Нажмите ↻ чтобы повторить</div>`;
+        }
+        if (manual) showToast('Ошибка обновления ТГ');
+      } finally {
+        if (btn) btn.classList.remove('loading');
+      }
+    }
+
+    function editTgChannels() {
+      const cur = tgChannels.join(', ');
+      const next = prompt('Укажите публичные Telegram-каналы через запятую (например: whackdoor, technomedia, exploitex):', cur);
+      if (next === null) return;
+      const parsed = next
+        .split(/[,\s]+/)
+        .map(s => s.replace(/^https?:\/\/(t\.me|telegram\.me)\/(s\/)?/i, '').replace(/^@/, '').replace(/[^a-zA-Z0-9_]/g, ''))
+        .filter(Boolean);
+      if (!parsed.length) return;
+      tgChannels = [...new Set(parsed)].slice(0, 12);
+      tgSelectedChannel = 'all';
+      saveTgChannels();
+      renderTgChannels();
+      fetchTgRadar(true);
+    }
+
     updatePinterestUI();
+    initTgRailState();
+    renderTgChannels();
     renderWeek(true);
+    fetchTgRadar(false);
+    setInterval(() => fetchTgRadar(false), 5 * 60 * 1000);
     }
 
     function shiftWeek(delta) {
@@ -2354,8 +2889,195 @@ FamilyMart внедряет роборук TX GHOST (−70% ручной вык�
       showToast(cleaned ? 'Доска Pinterest сохранена ✓' : 'Ссылка очищена');
     }
 
+    // ==================== TELEGRAM 24H INCOMING-MESSAGES PARSER RAIL ====================
+    const TG_RADAR_URL = 'https://twiglles-ai-yadisk.netlify.app/api/tg-radar';
+    const TG_CHANNELS_KEY = 'twiglles_tg_channels_v1';
+    const TG_OPEN_KEY = 'twiglles_tg_rail_open_v1';
+    const DEFAULT_TG_CHANNELS = ['whackdoor', 'technomedia', 'exploitex'];
+
+    let tgChannels = loadTgChannels();
+    let tgPosts = [];
+    let tgFilterMode = 'ai'; // 'ai' | 'all'
+    let tgSelectedChannel = 'all';
+    let tgExpandedIds = new Set();
+
+    function loadTgChannels() {
+      try {
+        const raw = localStorage.getItem(TG_CHANNELS_KEY);
+        if (raw) {
+          const arr = JSON.parse(raw);
+          if (Array.isArray(arr) && arr.length) return arr;
+        }
+      } catch (e) {}
+      return [...DEFAULT_TG_CHANNELS];
+    }
+
+    function saveTgChannels() {
+      try { localStorage.setItem(TG_CHANNELS_KEY, JSON.stringify(tgChannels)); } catch (e) {}
+    }
+
+    function toggleTgRail(forceState) {
+      const next = typeof forceState === 'boolean' ? forceState : !document.body.classList.contains('tg-open');
+      document.body.classList.toggle('tg-open', next);
+      try { localStorage.setItem(TG_OPEN_KEY, next ? '1' : '0'); } catch (e) {}
+    }
+
+    function initTgRailState() {
+      let saved = null;
+      try { saved = localStorage.getItem(TG_OPEN_KEY); } catch (e) {}
+      const shouldOpen = saved !== null ? saved === '1' : window.innerWidth >= 1280;
+      document.body.classList.toggle('tg-open', shouldOpen);
+    }
+
+    function fmtRelTime(ts) {
+      const diffMin = Math.max(1, Math.round((Date.now() - ts) / 60000));
+      if (diffMin < 60) return `${diffMin}м`;
+      const h = Math.floor(diffMin / 60);
+      return `${h}ч`;
+    }
+
+    function setTgFilter(mode) {
+      tgFilterMode = mode;
+      document.getElementById('tgFilterAI').classList.toggle('active', mode === 'ai');
+      document.getElementById('tgFilterAll').classList.toggle('active', mode === 'all');
+      renderTgStream();
+    }
+
+    function setTgChannelFilter(ch) {
+      tgSelectedChannel = tgSelectedChannel === ch ? 'all' : ch;
+      renderTgChannels();
+      renderTgStream();
+    }
+
+    function renderTgChannels() {
+      const el = document.getElementById('tgChStrip');
+      if (!el) return;
+      el.innerHTML = tgChannels.map(ch => `
+        <button type="button" class="tg-ch-chip ${tgSelectedChannel === ch ? 'active' : ''}" onclick="setTgChannelFilter('${esc(ch)}')">@${esc(ch)}</button>
+      `).join('');
+    }
+
+    function toggleTgExpand(id) {
+      if (tgExpandedIds.has(id)) tgExpandedIds.delete(id);
+      else tgExpandedIds.add(id);
+      renderTgStream();
+    }
+
+    function copyTgPost(e, id) {
+      e.stopPropagation();
+      const post = tgPosts.find(x => x.id === id);
+      if (!post) return;
+      const txt = `[ТГ @${post.channel} · 24ч]\n${post.fullText}\nИсточник: ${post.url}`;
+      navigator.clipboard.writeText(txt).then(() => showToast('Инфоповод скопирован ✓'));
+    }
+
+    function sendTgToCurrentReels(e, id) {
+      e.stopPropagation();
+      const post = tgPosts.find(x => x.id === id);
+      if (!post) return;
+      const w = weeks[currentWeek];
+      const target = w.posts.find(p => p.format === 'reels') || w.posts[0];
+      if (!target) return;
+      const block = `\n\n[⚡ Инфоповод @${post.channel}]\n${post.headline}\n${post.url}`;
+      target.authorText = (target.authorText || '').trim() ? (target.authorText + block) : block.trim();
+      saveData();
+      renderWeek(false);
+      showToast(`Добавлено в ${target.code} ✓`);
+    }
+
+    function renderTgStream() {
+      const stream = document.getElementById('tgStream');
+      if (!stream) return;
+
+      const aiCount = tgPosts.filter(p => p.isAI).length;
+      document.getElementById('tgFilterAI').textContent = `ИИ (${aiCount})`;
+      document.getElementById('tgFilterAll').textContent = `Все (${tgPosts.length})`;
+      document.getElementById('tgEdgeCount').textContent = aiCount || tgPosts.length || '0';
+
+      const list = tgPosts.filter(p => {
+        if (tgFilterMode === 'ai' && !p.isAI) return false;
+        if (tgSelectedChannel !== 'all' && p.channel !== tgSelectedChannel) return false;
+        return true;
+      });
+
+      if (!list.length) {
+        stream.innerHTML = `<div class="tg-empty">За последние 24 часа по этому фильтру сообщений нет.<br/>Попробуйте вкладку «Все» или обновите ↻</div>`;
+        return;
+      }
+
+      stream.innerHTML = list.map((p, idx) => {
+        const exp = tgExpandedIds.has(p.id);
+        const tag = p.tags && p.tags.length ? `<span class="tg-msg-tag">${esc(p.tags[0])}</span>` : '';
+        return `
+          <article class="tg-msg ${p.isAI ? 'is-ai' : ''} ${exp ? 'expanded' : ''}" style="--i:${Math.min(idx, 10)}" onclick="toggleTgExpand('${esc(p.id)}')">
+            <div class="tg-msg-top">
+              <div class="tg-msg-src">
+                <span class="tg-msg-ch">@${esc(p.channel)}</span>
+                ${tag}
+              </div>
+              <span class="tg-msg-time">${fmtRelTime(p.timestamp)}</span>
+            </div>
+            <div class="tg-msg-body">${esc(exp ? p.fullText : p.snippet)}</div>
+            <div class="tg-msg-foot" onclick="event.stopPropagation()">
+              <a class="tg-msg-link" href="${esc(p.url)}" target="_blank" rel="noopener">t.me ↗</a>
+              <div class="tg-msg-acts">
+                <button type="button" class="tg-mini-act" onclick="copyTgPost(event,'${esc(p.id)}')">Копир.</button>
+                <button type="button" class="tg-mini-act" onclick="sendTgToCurrentReels(event,'${esc(p.id)}')">→ В Reels</button>
+              </div>
+            </div>
+          </article>`;
+      }).join('');
+    }
+
+    async function fetchTgRadar(manual = false) {
+      const btn = document.getElementById('tgRefreshBtn');
+      if (btn) btn.classList.add('loading');
+      try {
+        const url = `${TG_RADAR_URL}?hours=24&channels=${encodeURIComponent(tgChannels.join(','))}`;
+        const resp = await fetch(url);
+        const data = await resp.json();
+        if (!resp.ok || !data.ok) throw new Error(data.error || `HTTP ${resp.status}`);
+        tgPosts = data.posts || [];
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, '0');
+        const mm = String(now.getMinutes()).padStart(2, '0');
+        document.getElementById('tgUpdatedAt').textContent = `24ч · ${hh}:${mm}`;
+        renderTgChannels();
+        renderTgStream();
+        if (manual) showToast(`Обновлено: ${data.aiTotal} ИИ-новостей за 24ч`);
+      } catch (err) {
+        const stream = document.getElementById('tgStream');
+        if (stream && !tgPosts.length) {
+          stream.innerHTML = `<div class="tg-empty">Не удалось загрузить ленту ТГ.<br/>Нажмите ↻ чтобы повторить</div>`;
+        }
+        if (manual) showToast('Ошибка обновления ТГ');
+      } finally {
+        if (btn) btn.classList.remove('loading');
+      }
+    }
+
+    function editTgChannels() {
+      const cur = tgChannels.join(', ');
+      const next = prompt('Укажите публичные Telegram-каналы через запятую (например: whackdoor, technomedia, exploitex):', cur);
+      if (next === null) return;
+      const parsed = next
+        .split(/[,\s]+/)
+        .map(s => s.replace(/^https?:\/\/(t\.me|telegram\.me)\/(s\/)?/i, '').replace(/^@/, '').replace(/[^a-zA-Z0-9_]/g, ''))
+        .filter(Boolean);
+      if (!parsed.length) return;
+      tgChannels = [...new Set(parsed)].slice(0, 12);
+      tgSelectedChannel = 'all';
+      saveTgChannels();
+      renderTgChannels();
+      fetchTgRadar(true);
+    }
+
     updatePinterestUI();
+    initTgRailState();
+    renderTgChannels();
     renderWeek(true);
+    fetchTgRadar(false);
+    setInterval(() => fetchTgRadar(false), 5 * 60 * 1000);
   </script>
 </body>
 </html>
