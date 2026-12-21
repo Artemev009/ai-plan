@@ -1523,52 +1523,95 @@
           </div>
         </section>
 
-        <!-- BOTTOM HALF: FORMULA 3+1 -->
-        <section class="formula-panel" aria-label="Формула отыгрыша инфоповода 3+1">
+        <!-- BOTTOM HALF: FORMULA 3+1 & REELS 95K CHEATSHEET -->
+        <section class="formula-panel" aria-label="Формула 3+1 и чек-лист Reels">
           <div class="formula-head">
-            <div class="formula-title">Формула 3 + 1</div>
-            <span class="formula-sub">4 КАРТОЧКИ · 20 МИН</span>
+            <div class="formula-title" id="formulaPanelTitle">Формула 3 + 1</div>
+            <div class="tg-seg">
+              <button type="button" class="tg-seg-btn active" id="tabFormula31" onclick="setFormulaTab('31')">3+1</button>
+              <button type="button" class="tg-seg-btn" id="tabFormulaReels" onclick="setFormulaTab('reels')">Reels</button>
+            </div>
           </div>
 
-          <div class="formula-steps">
-            <div class="f-step">
-              <div class="f-num">01</div>
-              <div>
-                <div class="f-step-h">СИГНАЛ <span>хук 1,5 сек</span></div>
-                <div class="f-step-p">Живой скрин/фото + 1 факт через контраст. Бейдж 24H, без ИИ-слопа.</div>
+          <div id="formulaBody31" style="display:flex;flex-direction:column;gap:9px;">
+            <div class="formula-steps">
+              <div class="f-step">
+                <div class="f-num">01</div>
+                <div>
+                  <div class="f-step-h">СИГНАЛ <span>хук 1,5 сек</span></div>
+                  <div class="f-step-p">Живой скрин/фото + 1 факт через контраст. Бейдж 24H, без ИИ-слопа.</div>
+                </div>
               </div>
-            </div>
-            <div class="f-step">
-              <div class="f-num">02</div>
-              <div>
-                <div class="f-step-h">СМЫСЛ <span>зачем это вам</span></div>
-                <div class="f-step-p">Строго «Было → Стало» · до 25 слов на язык. Что ускорилось или сломалось.</div>
+              <div class="f-step">
+                <div class="f-num">02</div>
+                <div>
+                  <div class="f-step-h">СМЫСЛ <span>зачем это вам</span></div>
+                  <div class="f-step-p">Строго «Было → Стало» · до 25 слов на язык. Что ускорилось или сломалось.</div>
+                </div>
               </div>
-            </div>
-            <div class="f-step">
-              <div class="f-num">03</div>
-              <div>
-                <div class="f-step-h">ДЕЙСТВИЕ <span>Save</span></div>
-                <div class="f-step-p">Кому полезно + 1 сценарий сегодня + где потестить (сайт/путь, Free/$).</div>
+              <div class="f-step">
+                <div class="f-num">03</div>
+                <div>
+                  <div class="f-step-h">ДЕЙСТВИЕ <span>Save</span></div>
+                  <div class="f-step-p">Кому полезно + 1 сценарий сегодня + где потестить (сайт/путь, Free/$).</div>
+                </div>
               </div>
-            </div>
-            <div class="f-step verdict">
-              <div class="f-num">+1</div>
-              <div>
-                <div class="f-step-h">ВЕРДИКТ TWIGLLES <span>Send</span></div>
-                <div class="f-step-p">Честная позиция редакции в 1 строку + штамп:</div>
-                <div class="verdict-chips">
-                  <span class="v-chip use">USE NOW</span>
-                  <span class="v-chip watch">WATCH</span>
-                  <span class="v-chip skip">SKIP</span>
+              <div class="f-step verdict">
+                <div class="f-num">+1</div>
+                <div>
+                  <div class="f-step-h">ВЕРДИКТ TWIGLLES <span>Send</span></div>
+                  <div class="f-step-p">Честная позиция редакции в 1 строку + штамп:</div>
+                  <div class="verdict-chips">
+                    <span class="v-chip use">USE NOW</span>
+                    <span class="v-chip watch">WATCH</span>
+                    <span class="v-chip skip">SKIP</span>
+                  </div>
                 </div>
               </div>
             </div>
+
+            <div class="formula-foot">
+              <div class="formula-rule">Stories: 2 экрана + ссылка<br/>Тест 2/3: деньги · руками · Было→Стало</div>
+              <button type="button" class="formula-copy-btn" onclick="copyFormula31Template()">Шаблон 3+1</button>
+            </div>
           </div>
 
-          <div class="formula-foot">
-            <div class="formula-rule">Stories: 2 экрана + ссылка<br/>Тест 2/3: деньги · руками · Было→Стало</div>
-            <button type="button" class="formula-copy-btn" onclick="copyFormula31Template()">Шаблон 3+1</button>
+          <div id="formulaBodyReels" style="display:none;flex-direction:column;gap:9px;">
+            <div class="formula-steps">
+              <div class="f-step">
+                <div class="f-num">01</div>
+                <div>
+                  <div class="f-step-h">ВХОД ≤ 14 СЛОВ <span>не «релиз» (16%)</span></div>
+                  <div class="f-step-p">Подсчёт (US 67%), чужой вопрос (×2,5), лесенка (US 62%), результат в кадре (45%). От «Я» = ×3 подписок.</div>
+                </div>
+              </div>
+              <div class="f-step">
+                <div class="f-num">02</div>
+                <div>
+                  <div class="f-step-h">ЖИВОЙ КАДР <span>смена 3–5 сек</span></div>
+                  <div class="f-step-p">Кафе/улица/экран (×11,5) + второй голос за кадром. Телефон на 6/10 бьёт статичную голову (22%).</div>
+                </div>
+              </div>
+              <div class="f-step">
+                <div class="f-num">03</div>
+                <div>
+                  <div class="f-step-h">ИСТОРИЯ + РАЗБОР <span>60–120 сек</span></div>
+                  <div class="f-step-p">Знакомый бренд/цифры (36%) + 3–4 шага (×4,5 подписок к коротким). Строго до 3 мин, без «Часть 2».</div>
+                </div>
+              </div>
+              <div class="f-step verdict">
+                <div class="f-num">★</div>
+                <div>
+                  <div class="f-step-h">ФИНАЛ-УЗНАВАНИЕ <span>×11,6</span></div>
+                  <div class="f-step-p">«Отправь тому, кто до сих пор…» · 0 хештегов · без «напиши слово ради охвата».</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="formula-foot">
+              <div class="formula-rule">База 95K Reels · US + RU<br/>Залетело → перезалить через 2 мес (23%)</div>
+              <button type="button" class="formula-copy-btn" onclick="copyReelsFormulaTemplate()">Шаблон Reels</button>
+            </div>
           </div>
         </section>
       </aside>
@@ -1665,7 +1708,8 @@
   <div class="toast" id="toast">Сохранено</div>
 
   <script>
-    const STORAGE_KEY = 'twiglles_minimal_weekly_plan_v2';
+    const STORAGE_KEY = 'twiglles_minimal_weekly_plan_v3';
+    const LEGACY_STORAGE_KEY = 'twiglles_minimal_weekly_plan_v2';
     const CLOUD_KEY = 'twiglles_cloud_sync_cfg_v2';
     const DEFAULT_PROXY_URL = 'https://twiglles-ai-yadisk.netlify.app/api/yadisk-proxy';
     const PINTEREST_KEY = 'twiglles_pinterest_board_url_v1';
@@ -1789,34 +1833,49 @@ Model Context Protocol (MCP) работает как универсальный 
             editorDeadline: '2026-12-26',
             publishDate: '2026-12-28',
             authorDeadline: '2026-12-25',
-            title: 'Ресторан доставки по промпту за $10/мес (Wonder Create) + Sweetgreen в ChatGPT',
-            idea: 'Виральный хук («ресторан дешевле Netflix»): Wonder собирает бренд и меню по промпту на робокухнях без аренды, а Sweetgreen открыла меню прямо внутри ChatGPT и Claude. Стиль @anarbachoo (говорящая голова + коллаж).',
+            title: 'Аренда $12K vs $10/мес: ресторан Wonder Create + меню Sweetgreen в ChatGPT',
+            idea: 'ТЗ ПО БАЗЕ 95K REELS: ХУК «Простой подсчёт» (US 67%) + вопрос из-за кадра (×2,5) — начинаем НЕ с «вышел сервис» (16%), а с реплики оператора в живом кафе (фон ×11,5): «Ресторан в США: аренда $12K, кухня $150K — а здесь $10/мес?». EN-фраза ≤ 14 слов! Внутри (65–80 сек, смена кадра каждые 3–5 сек): история Wonder + знакомый бренд Sweetgreen (36%) + 3 вывода для бизнеса. Финал — узнавание (×11,6).',
             links: [
               { label: 'Inc. Wonder', url: 'https://www.inc.com/jennifer-conrad/wonder-unveils-ai-powered-restaurant-builder-as-marc-lore-pushes-toward-a-fully-automated-food-business/91437793' },
               { label: 'Sweetgreen', url: 'https://www.qsrmagazine.com/news/sweetgreen-launches-agentic-ordering-through-claude-and-chatgpt/' }
             ],
             authorText: '',
             moduleOrder: ['brief', 'author', 'upload'],
-            fallbackText: `=== ГОТОВЫЙ СЦЕНАРИЙ REELS (55 СЕК · @ANARBACHOO) ===
+            fallbackText: `=== ГОТОВЫЙ СЦЕНАРИЙ REELS (70 СЕК · ПОД БАЗУ 95K REELS · @ANARBACHOO) ===
+ФОРМАТ СЪЁМКИ: живое кафе/улица (фон ×11,5), голос оператора за кадром в 1-й сек (×2,5), смена кадра/врезки каждые 3–5 сек.
 
-[0:00–0:05] «Как открыть реальный ресторан доставки за $10 в месяц — без аренды, поваров и своей кухни?» / "How do you open a real delivery restaurant for $10 a month — zero rent, zero kitchen?"
-[0:05–0:28] Wonder Create в США: пишешь промпт → ИИ собирает логотип и меню из 130+ ингредиентов → готовят робокухни Infinite Makeline, доставляют Grubhub/Seamless → тебе доля с заказа.
-[0:28–0:42] Твист: Sweetgreen перевела живое меню в ChatGPT и Claude — гость просит «обед до 600 ккал без молочки» и собирает корзину прямо в чате.
-[0:42–0:55] Вывод: офлайн-бизнес становится софтом — выигрывают те, чьё меню понятно и людям, и нейросетям.
+[0:00–0:05 · ЧУЖОЙ ВОПРОС + ПРОСТОЙ ПОДСЧЁТ · EN 12 слов]
+Оператор за кадром: «Ресторан в США: аренда $12K, кухня $150K. А за $10 в месяц реально?»
+EN: "Wait — $12K rent for a restaurant, or $10 a month? How?"
 
-=== CAPTION (EN → RU) ===
+[0:05–0:12 · ОТ ПЕРВОГО ЛИЦА («Я» = ×3 подписок)]
+Ведущий (держит кофе, живой шаг/ракурс): «Я сам не поверил, пока не открыл Wonder Create. Смотри, как они сломали математику общепита.»
 
-Opening a restaurant now costs less than a Netflix subscription🤭
+[0:12–0:36 · ИСТОРИЯ + ВРЕЗКИ ЭКРАНА КАЖДЫЕ 4 СЕК]
+— В США сервис Wonder запустил конструктор ресторанов по промпту: $10/мес за точку.
+— Ни аренды, ни поваров: ИИ собирает бренд и меню из 130+ ингредиентов, готовят робокухни Infinite Makeline, возят Grubhub и Seamless. Ты получаешь процент с каждого заказа.
 
-Wonder Create lets founders and creators build a delivery restaurant from a prompt starting at $10/mo per location while Wonder handles the robotic kitchen and delivery. Meanwhile, Sweetgreen plugged live menus straight into ChatGPT and Claude.
+[0:36–0:56 · ЗНАКОМЫЙ БРЕНД (36%) + РАЗБОР В 3 ПУНКТА]
+— А следом Sweetgreen подключила живое меню прямо в ChatGPT и Claude: гость пишет «обед до 600 ккал без молочки» и собирает корзину в чате.
+— 3 вывода для любого офлайн-бизнеса: 1) меню и прайс должны читаться нейросетями; 2) точка входа смещается из карт в чат; 3) выигрывает не тот, у кого дороже интерьер, а кого быстрее найдёт агент.
 
-Restaurants are quietly turning into software👀
+[0:56–1:10 · ФИНАЛ-УЗНАВАНИЕ (×11,6)]
+«Отправь другу, который мечтает открыть кофейню и боится аренды — рынок уже играет по другим правилам.»
+EN: "Send this to a friend dreaming of opening a cafe — restaurants just became software."
 
-Открыть ресторан теперь стоит дешевле подписки на Netflix🤭
+=== CAPTION (EN → RU · 0 ХЕШТЕГОВ) ===
 
-Wonder Create позволяет собрать ресторан доставки по промпту от $10/мес за локацию — готовку на робокухне и доставку берёт на себя Wonder. А Sweetgreen уже подключила живое меню напрямую к ChatGPT и Claude.
+Wait — $12K rent for a restaurant, or $10 a month?🤭
 
-Рестораны тихо превращаются в софт👀`
+I checked Wonder Create myself: founders build a delivery brand from a prompt starting at $10/mo while robotic kitchens handle cooking and delivery. Meanwhile, Sweetgreen plugged live menus straight into ChatGPT and Claude.
+
+We figure it out. You put it to work👀
+
+Аренда ресторана за $12K — или запуск за $10 в месяц?🤭
+
+Проверил Wonder Create: бренд доставки собирается по промпту от $10/мес, а готовку и курьеров берут на себя робокухни. Следом Sweetgreen вывела живое меню прямо в ChatGPT и Claude.
+
+Мы разбираемся, вы внедряете👀`
           }
         ]
       },
@@ -1871,33 +1930,45 @@ Just remember: customers love real service, not AI slop🤪
             editorDeadline: '2027-01-04',
             publishDate: '2027-01-06',
             authorDeadline: '2027-01-03',
-            title: 'Чат-бот vs ИИ-агент vs Скилл (SKILL.md) — за 50 секунд объясняем разницу',
-            idea: 'Минималистичный high-tech моушн в стиле @elevenlabs (чёрно-белые смены сцен, 3D-сфера, кривые Безье, glassmorphism UI): снимаем путаницу, за что бизнес реально платит в 2027.',
+            title: 'Чат-бот говорит. Агент делает. Скилл учит правилам твоего бизнеса (Лесенка фраз)',
+            idea: 'ТЗ ПО БАЗЕ 95K REELS: ХУК «Лесенка фраз» (US 62%, у RU почти пустая ниша!) — в первые 6 секунд сразу 3 ступеньки без вступления «сегодня объясню разницу» (29%). Внутри: Топ-50 мысль #18 («Дай ИИ базу о бизнесе — получишь советника, а не стажёра», 8,6 млн) на 1 живом примере кофейни. Моушн @elevenlabs + реальный UI-скрин, смена сцен каждые 3–4 сек. Финал — узнавание.',
             links: [
               { label: 'Agent Skills', url: 'https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview' },
               { label: 'Pexels 3D', url: 'https://www.pexels.com/video/dynamic-abstract-red-sphere-in-futuristic-space-33156930/' }
             ],
             authorText: '',
             moduleOrder: ['brief', 'author', 'upload'],
-            fallbackText: `=== ГОТОВЫЙ СЦЕНАРИЙ REELS (48 СЕК · МОУШН @ELEVENLABS) ===
+            fallbackText: `=== ГОТОВЫЙ СЦЕНАРИЙ REELS (48 СЕК · ЛЕСЕНКА ФРАЗ US 62% · МОУШН @ELEVENLABS) ===
+ТЕМП: смена сцен каждые 3–4 сек (Dark/Light контраст + реальный экран SKILL.md), EN-хук строго 11 слов.
 
-[0:00–0:08 · Dark] "Most owners think they use AI agents — they're still talking to a chatbot." / «Думают, что работают с агентом — а всё ещё с чат-ботом.»
-[0:08–0:18 · Light] "A chatbot only answers. You still do all the clicking." / «Чат-бот только отвечает. Кнопки всё равно нажимаете вы.»
-[0:18–0:30 · Dark] "An AI agent acts — checks CRM, books the slot, updates your register." / «ИИ-агент действует сам: проверяет CRM, бронирует слот, обновляет кассу.»
-[0:30–0:42 · Light] "A Skill (SKILL.md) is the playbook folder with your company rules." / «А скилл — это папка с вашими регламентами, чтобы агент работал по вашим правилам.»
-[0:42–0:48 · Dark] "Chatbots talk. Agents act. Skills teach them your business."
+[0:00–0:06 · ЛЕСЕНКА ФРАЗ (3 СТУПЕНЬКИ) · Dark]
+EN: "Chatbots talk. Agents act. Skills teach them your actual business rules."
+RU: «Чат-бот говорит. Агент делает. Скилл учит его правилам твоего бизнеса.»
 
-=== CAPTION (EN → RU) ===
+[0:06–0:16 · ПРИМЕР НА ОДНОЙ КОФЕЙНЕ · Light]
+— Гость написал в директ, что заказ задержали. Чат-бот просто напишет шаблонное «извините». Кнопки всё равно нажимаешь ты.
 
-Everyone is selling "AI agents" right now — half of them are just prompts in a trench coat🤭
+[0:16–0:28 · АГЕНТ В ДЕЙСТВИИ · Dark]
+— ИИ-агент идёт глубже: сам заглядывает в кассу, проверяет чек, начисляет бонус и закрывает тикет.
 
-A chatbot talks. An AI agent acts. A Skill (SKILL.md) teaches that agent your exact company rules.
+[0:28–0:40 · МЫСЛЬ ИЗ ТОП-50 #18 (8,6 МЛН) · Light]
+— Но без твоих регламентов агент — просто стажёр. Положи папку со SKILL.md (тон, лимит скидки, стоп-слова) — и ты получаешь обученного советника, который работает одинаково каждый день.
+
+[0:40–0:48 · ФИНАЛ-УЗНАВАНИЕ (×11,6) · Dark]
+«Отправь тому, кому до сих пор продают обычный промпт под видом "ИИ-агента".»
+EN: "Send this to whoever still sells a prompt in a trench coat as an AI agent."
+
+=== CAPTION (EN → RU · 0 ХЕШТЕГОВ) ===
+
+Chatbots talk. Agents act. Skills teach them your actual business rules🤭
+
+Give AI a single SKILL.md playbook folder and you stop getting an intern — you get a trained operator who remembers your tone and limits every time.
 
 We figure it out. You put it to work👀
 
-Сейчас все продают «ИИ-агентов» — и половина из них просто промпт в плаще🤭
+Чат-бот говорит. Агент делает. Скилл учит его правилам твоего бизнеса🤭
 
-Чат-бот говорит. ИИ-агент действует. А скилл (SKILL.md) учит агента регламентам вашей компании.
+Положите ИИ одну папку со SKILL.md — и вместо «стажёра», которому каждый понедельник нужно объяснять всё с нуля, вы получаете обученного оператора.
 
 Мы разбираемся, вы внедряете👀`
           }
@@ -1950,30 +2021,48 @@ Drop one SKILL.md playbook into a folder and Claude loads it automatically whene
             editorDeadline: '2027-01-11',
             publishDate: '2027-01-13',
             authorDeadline: '2027-01-10',
-            title: 'Антикейс из Лондона: почему рестораны банят ИИ-ботов бронирования (Bouchon Racine vs Meta Muse)',
-            idea: 'Конфликтный антикейс: совладелец культового бистро раскусил голосового бота по телефону и запретил звонить, Resy банит ботов из-за no-shows. Урок: ИИ в бэк-офис, живой сервис гостям.',
+            title: '«Алло, вы ИИ-бот?» → Почему бистро в Лондоне забанило голосового агента Meta',
+            idea: 'ТЗ ПО БАЗЕ 95K REELS: ХУК «Разговор с середины» (RU 47%, US 59%, лучше у 9 из 10!) — начинаем сразу с 5-сек телефонного диалога в кадре (2 голоса = ×2,5, живой фон ресторана/улицы ×11,5). Никакого «вышла новость из Лондона» (26%)! Внутри (65–75 сек): история Bouchon Racine + статистика неявок Resy + чёткое правило «2 места, где ИИ работает, и 1, где ломает доверие». Финал — узнавание (×11,6).',
             links: [
               { label: 'The Guardian', url: 'https://www.theguardian.com/business/2026/nov/28/ai-bots-wreak-havoc-uk-restaurant-bookings-meta-muse' },
               { label: '@bouchonracine', url: 'https://www.instagram.com/bouchonracine/' }
             ],
             authorText: '',
             moduleOrder: ['brief', 'author', 'upload'],
-            fallbackText: `=== ГОТОВЫЙ СЦЕНАРИЙ REELS (52 СЕК · @ANARBACHOO) ===
+            fallbackText: `=== ГОТОВЫЙ СЦЕНАРИЙ REELS (68 СЕК · РАЗГОВОР С СЕРЕДИНЫ 47% · ЖИВОЙ КАДР) ===
+ФОРМАТ СЪЁМКИ: телефон у уха в кафе/на улице (×11,5), два голоса в первые 5 сек (×2,5), перебивки на статьи The Guardian и @bouchonracine каждые 3–5 сек.
 
-[0:00–0:06] «Почему знаменитое бистро в Лондоне объявило войну голосовым ИИ-ботам от Meta?»
-[0:06–0:22] В Bouchon Racine позвонил слишком вежливый «гость» — владелец раскусил нейросеть и запретил ей звонить снова.
-[0:22–0:38] Боты бронируют 5 ресторанов про запас → гости не приходят → пустые столы и убытки → Resy начала банить ботов.
-[0:38–0:52] Урок: люди мгновенно чувствуют фальшь. Автоматизируйте бэк-офис, а с гостями общайтесь честно.
+[0:00–0:05 · РАЗГОВОР С СЕРЕДИНЫ · EN 11 слов]
+Голос из трубки: «Добрый вечер, столик на двоих в 20:00?»
+Ведущий: «Стоп — вы ИИ-бот?» — «Да, я звоню от Meta…»
+EN: "— Table for two at 8? — Wait, are you an AI bot? — Yes."
 
-=== CAPTION (EN → RU) ===
+[0:05–0:24 · ИСТОРИЯ (РЕАЛЬНЫЙ БРЕНД)]
+— Именно так совладелец культового лондонского бистро Bouchon Racine раскусил слишком вежливого «гостя» по телефону — и прямо в трубку запретил нейросети звонить снова.
 
-Turns out people don't want to talk to a robot pretending to be human🤪
+[0:24–0:44 · ПРОСТОЙ ПОДСЧЁТ ПРОБЛЕМЫ]
+— Почему рестораны взбесились? Один ИИ-бот бронирует сразу 4–5 ресторанов «про запас», клиент приходит в один, а в четырёх столы стоят пустыми. Сервис Resy уже начал массово банить ботов.
 
-London's Bouchon Racine banned an AI voice bot trying to book a table, and Resy is blocking bots over rising no-shows. Automate the back office, not human trust.
+[0:44–0:58 · РАЗБОР (3 ПРАВИЛА ДЛЯ БИЗНЕСА)]
+— Я вынес из этого одно правило: прячь ИИ в бэк-офис (склад, расписание, сверка чеков), но никогда не подсовывай робота, притворяющегося человеком, живому гостю.
 
-Оказалось, людям не нравится общаться с роботом, который притворяется человеком🤪
+[0:58–1:08 · ФИНАЛ-УЗНАВАНИЕ (×11,6)]
+«Отправь владельцу бизнеса, который собирается заменить живых администраторов голосовым ботом.»
+EN: "Send this to any business owner about to replace real hosts with voice bots."
 
-Лондонское бистро Bouchon Racine забанило голосового ИИ-бота при бронировании, а Resy блокирует ботов из-за неявок. Автоматизируйте бэк-офис, а не доверие гостей.`
+=== CAPTION (EN → RU · 0 ХЕШТЕГОВ) ===
+
+— Table for two? — Wait, are you an AI bot?🤪
+
+London's Bouchon Racine banned an AI voice bot trying to book a table, and Resy is blocking bots over rising no-shows. Put AI in the back office, not between you and a real guest.
+
+We figure it out. You put it to work👀
+
+— Столик на двоих? — Стоп, вы ИИ-бот?🤪
+
+Лондонское бистро Bouchon Racine забанило голосового ИИ-бота при бронировании, а Resy блокирует ботов из-за неявок. Ставьте ИИ в бэк-офис, а не вместо живого доверия.
+
+Мы разбираемся, вы внедряете👀`
           }
         ]
       },
@@ -2023,30 +2112,48 @@ OpenAI запустила Business Hub с аналитикой упоминан�
             editorDeadline: '2027-01-18',
             publishDate: '2027-01-20',
             authorDeadline: '2027-01-17',
-            title: 'Офлайн-ИИ в деле: роборука FamilyMart (−70% труда) + физический NFC-штамп PunchPass',
-            idea: 'Два масштаба автоматизации в офлайне: роборука TX GHOST за холодильниками в Японии (для сетей) и бюджетная NFC-печать без батареек PunchPass в Австралии (для одной кофейни). Моушн @elevenlabs.',
+            title: '0 приложений, 0 батареек: NFC-штамп PunchPass vs роборука FamilyMart (−70% труда)',
+            idea: 'ТЗ ПО БАЗЕ 95K REELS: ХУК «Результат на экране в 1-й сек» (45%) + «Простой подсчёт» (US 67%) — с первой секунды сразу крупный план, как физическая печать касается экрана телефона и ставит цифровой штамп! От первого лица («Я сравнил два офлайн-решения…» = ×3 подписок). Смена кадра каждые 3–5 сек: живое видео PunchPass vs роборука FamilyMart (знакомый бренд 36%). Финал — узнавание (×11,6).',
             links: [
               { label: 'FamilyMart', url: 'https://www.brandinginasia.com/familymart-to-install-drink-restocking-robots-from-telexistence/' },
               { label: 'punchpass.app', url: 'https://www.punchpass.app/' }
             ],
             authorText: '',
             moduleOrder: ['brief', 'author', 'upload'],
-            fallbackText: `=== ГОТОВЫЙ СЦЕНАРИЙ REELS (48 СЕК · МОУШН @ELEVENLABS) ===
+            fallbackText: `=== ГОТОВЫЙ СЦЕНАРИЙ REELS (65 СЕК · РЕЗУЛЬТАТ НА ЭКРАНЕ 45% + ПРОСТОЙ ПОДСЧЁТ) ===
+ФОРМАТ: в 1-й секунде сразу живое касание NFC-штампа по экрану телефона (никакого вступления!), смена кадра каждые 3–4 сек.
 
-[0:00–0:10] Автоматизация вышла из браузера за прилавки — сразу в двух разных бюджетах.
-[0:10–0:24] Сеть FamilyMart в Японии выводит в серию роборук TX GHOST: 24/7 выкладка напитков по данным продаж, −70% ручной рутины.
-[0:24–0:38] Малый бизнес: кофейни Австралии ставят PunchPass — физическую NFC-печать без батареек (1 касание = цифровой штамп через App Clip, без скачки приложения).
-[0:38–0:48] Крупные сети автоматизируют руки. Локальные точки — чистый сбор данных визитов под ИИ-удержание.
+[0:00–0:05 · РЕЗУЛЬТАТ В КАДРЕ + ПОДСЧЁТ · EN 12 слов]
+Кадр: физическая печать касается смартфона — на экране мгновенно загорается штамп лояльности.
+EN: "Zero apps, zero batteries — one tap on the screen collects repeat guests."
+RU: «Ноль приложений, ноль батареек — одно касание по экрану собирает базу гостей.»
 
-=== CAPTION (EN → RU) ===
+[0:05–0:15 · ОТ ПЕРВОГО ЛИЦА («Я» = ×3 подписок)]
+— Я сравнил два офлайн-внедрения этой зимы — одно стоит миллионы, второе помещается на ладони, но оба бьют точно в выручку.
 
-Offline tech isn't just for billion-dollar chains anymore👀
+[0:15–0:33 · КРУПНЫЙ БРЕНД (36%): FAMILYMART]
+— В Японии сеть FamilyMart ставит за холодильниками роборук TX GHOST: работают 24/7 по данным продаж и снимают 70% ручной выкладки напитков.
 
-FamilyMart is deploying TX GHOST robots (−70% restocking labor), while independent cafes in Australia replace paper cards with PunchPass — a battery-free NFC counter stamp that feeds clean repeat-visit data.
+[0:33–0:52 · МАЛЫЙ БИЗНЕС (МОЖНО ПРИМЕНИТЬ СЕГОДНЯ): PUNCHPASS]
+— А независимые кофейни в Австралии ставят PunchPass — физический NFC-штамп без батареек. Гость прикладывает телефон, срабатывает App Clip за 1 секунду, и у кофейни чистая база визитов под ИИ-возврат гостей.
 
-Офлайн-технологии больше не только для миллиардных сетей👀
+[0:52–1:05 · ФИНАЛ-УЗНАВАНИЕ (×11,6)]
+«Отправь владельцу кофейни, который до сих пор печатает бумажные карточки со штампами.»
+EN: "Send this to a local cafe owner still printing paper loyalty cards."
 
-FamilyMart внедряет роборук TX GHOST (−70% ручной выкладки), а независимые кофейни Австралии меняют бумажные карточки на NFC-штамп PunchPass без батареек — чистая база визитов в одно касание.`
+=== CAPTION (EN → RU · 0 ХЕШТЕГОВ) ===
+
+Zero apps, zero batteries — one tap on the screen replaces paper stamp cards👀
+
+I compared two offline rollouts: FamilyMart deploying TX GHOST robots (−70% restocking labor) vs local Australian cafes using PunchPass NFC counter stamps to capture clean repeat-visit data.
+
+We figure it out. You put it to work👀
+
+Ноль приложений и батареек — одно касание по экрану меняет бумажные карточки👀
+
+Сравнил два офлайн-внедрения: роборуки TX GHOST в FamilyMart (−70% ручной выкладки) против NFC-штампа PunchPass в кофейнях Австралии, который собирает чистую базу визитов за секунду.
+
+Мы разбираемся, вы внедряете👀`
           }
         ]
       }
@@ -2109,6 +2216,27 @@ FamilyMart внедряет роборук TX GHOST (−70% ручной вык�
         if (raw) {
           const parsed = JSON.parse(raw);
           if (Array.isArray(parsed) && parsed.length === DEFAULT_WEEKS.length) return parsed;
+        }
+        // Migrate user's saved author texts/deadlines from v2 while applying upgraded v3 Reels TZ & scripts
+        const legacy = localStorage.getItem(LEGACY_STORAGE_KEY);
+        if (legacy) {
+          const oldWeeks = JSON.parse(legacy);
+          const fresh = JSON.parse(JSON.stringify(DEFAULT_WEEKS));
+          if (Array.isArray(oldWeeks)) {
+            const oldMap = {};
+            oldWeeks.forEach(w => (w.posts || []).forEach(p => { oldMap[p.id] = p; }));
+            fresh.forEach(w => w.posts.forEach(p => {
+              const prev = oldMap[p.id];
+              if (prev) {
+                if (prev.authorText) p.authorText = prev.authorText;
+                if (prev.editorDeadline) p.editorDeadline = prev.editorDeadline;
+                if (prev.authorDeadline) p.authorDeadline = prev.authorDeadline;
+                if (prev.moduleOrder) p.moduleOrder = prev.moduleOrder;
+              }
+            }));
+          }
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(fresh));
+          return fresh;
         }
       } catch (e) {}
       return JSON.parse(JSON.stringify(DEFAULT_WEEKS));
@@ -2505,6 +2633,56 @@ FamilyMart внедряет роборук TX GHOST (−70% ручной вык�
       ].join('\n');
     }
 
+    function setFormulaTab(tab) {
+      const is31 = tab === '31';
+      document.getElementById('tabFormula31').classList.toggle('active', is31);
+      document.getElementById('tabFormulaReels').classList.toggle('active', !is31);
+      document.getElementById('formulaBody31').style.display = is31 ? 'flex' : 'none';
+      document.getElementById('formulaBodyReels').style.display = is31 ? 'none' : 'flex';
+      document.getElementById('formulaPanelTitle').textContent = is31 ? 'Формула 3 + 1' : 'Чек-лист Reels';
+    }
+
+    function buildReelsFormulaDraft(post) {
+      const titleLine = post ? post.headline : '[Простой подсчёт / чужой вопрос / лесенка фраз — строго ≤ 14 слов EN]';
+      const srcLine = post ? `${post.url} (@${post.channel})` : '[Ссылка на источник]';
+      return [
+        `=== СЦЕНАРИЙ REELS (БАЗА 95K REELS · US + RU) ===`,
+        `Источник: ${srcLine}`,
+        ``,
+        `[0:00–0:05 · ВХОД ≤ 14 СЛОВ EN] (Подсчёт 67% / Чужой вопрос ×2,5 / Лесенка 62% / Результат в кадре 45%)`,
+        `Оператор за кадром / Хук: ${titleLine}`,
+        ``,
+        `[0:05–0:15 · ОТ «Я» (×3 подписок) · ЖИВОЙ ФОН КАФЕ/УЛИЦА ×11,5]`,
+        `«Я проверил это на реальном примере...»`,
+        ``,
+        `[0:15–0:55 · ИСТОРИЯ + РАЗБОР 3–4 ПУНКТА · СМЕНА КАДРА КАЖДЫЕ 3–5 СЕК]`,
+        `1) Знакомый бренд / понятная ситуация`,
+        `2) Что поменялось в цифрах`,
+        `3) Что внедрить сегодня (без «Часть 2», длина 60–120 сек)`,
+        ``,
+        `[0:55–1:10 · ФИНАЛ-УЗНАВАНИЕ ×11,6]`,
+        `«Отправь тому, кто до сих пор...» (0 хештегов, без «напиши слово ради охвата»)`
+      ].join('\n');
+    }
+
+    function copyReelsFormulaTemplate() {
+      navigator.clipboard.writeText(buildReelsFormulaDraft(null)).then(() => showToast('Шаблон Reels скопирован ✓'));
+    }
+
+    function sendTgToReelsFormula(e, id) {
+      e.stopPropagation();
+      const post = tgPosts.find(x => x.id === id);
+      if (!post) return;
+      const w = weeks[currentWeek];
+      const target = w.posts.find(p => p.format === 'reels') || w.posts[0];
+      if (!target) return;
+      const block = buildReelsFormulaDraft(post);
+      target.authorText = (target.authorText || '').trim() ? (target.authorText + '\n\n' + block) : block;
+      saveData();
+      renderWeek(false);
+      showToast(`Каркас Reels добавлен в ${target.code} ✓`);
+    }
+
     function copyFormula31Template() {
       navigator.clipboard.writeText(buildFormula31Draft(null)).then(() => showToast('Шаблон 3+1 скопирован ✓'));
     }
@@ -2560,6 +2738,7 @@ FamilyMart внедряет роборук TX GHOST (−70% ручной вык�
               <div class="tg-msg-acts">
                 <button type="button" class="tg-mini-act" onclick="copyTgPost(event,'${esc(p.id)}')">Копир.</button>
                 <button type="button" class="tg-mini-act" onclick="sendTgToFormula31(event,'${esc(p.id)}')">→ 3+1</button>
+                <button type="button" class="tg-mini-act" onclick="sendTgToReelsFormula(event,'${esc(p.id)}')">→ Reels</button>
               </div>
             </div>
           </article>`;
@@ -3219,6 +3398,56 @@ FamilyMart внедряет роборук TX GHOST (−70% ручной вык�
       ].join('\n');
     }
 
+    function setFormulaTab(tab) {
+      const is31 = tab === '31';
+      document.getElementById('tabFormula31').classList.toggle('active', is31);
+      document.getElementById('tabFormulaReels').classList.toggle('active', !is31);
+      document.getElementById('formulaBody31').style.display = is31 ? 'flex' : 'none';
+      document.getElementById('formulaBodyReels').style.display = is31 ? 'none' : 'flex';
+      document.getElementById('formulaPanelTitle').textContent = is31 ? 'Формула 3 + 1' : 'Чек-лист Reels';
+    }
+
+    function buildReelsFormulaDraft(post) {
+      const titleLine = post ? post.headline : '[Простой подсчёт / чужой вопрос / лесенка фраз — строго ≤ 14 слов EN]';
+      const srcLine = post ? `${post.url} (@${post.channel})` : '[Ссылка на источник]';
+      return [
+        `=== СЦЕНАРИЙ REELS (БАЗА 95K REELS · US + RU) ===`,
+        `Источник: ${srcLine}`,
+        ``,
+        `[0:00–0:05 · ВХОД ≤ 14 СЛОВ EN] (Подсчёт 67% / Чужой вопрос ×2,5 / Лесенка 62% / Результат в кадре 45%)`,
+        `Оператор за кадром / Хук: ${titleLine}`,
+        ``,
+        `[0:05–0:15 · ОТ «Я» (×3 подписок) · ЖИВОЙ ФОН КАФЕ/УЛИЦА ×11,5]`,
+        `«Я проверил это на реальном примере...»`,
+        ``,
+        `[0:15–0:55 · ИСТОРИЯ + РАЗБОР 3–4 ПУНКТА · СМЕНА КАДРА КАЖДЫЕ 3–5 СЕК]`,
+        `1) Знакомый бренд / понятная ситуация`,
+        `2) Что поменялось в цифрах`,
+        `3) Что внедрить сегодня (без «Часть 2», длина 60–120 сек)`,
+        ``,
+        `[0:55–1:10 · ФИНАЛ-УЗНАВАНИЕ ×11,6]`,
+        `«Отправь тому, кто до сих пор...» (0 хештегов, без «напиши слово ради охвата»)`
+      ].join('\n');
+    }
+
+    function copyReelsFormulaTemplate() {
+      navigator.clipboard.writeText(buildReelsFormulaDraft(null)).then(() => showToast('Шаблон Reels скопирован ✓'));
+    }
+
+    function sendTgToReelsFormula(e, id) {
+      e.stopPropagation();
+      const post = tgPosts.find(x => x.id === id);
+      if (!post) return;
+      const w = weeks[currentWeek];
+      const target = w.posts.find(p => p.format === 'reels') || w.posts[0];
+      if (!target) return;
+      const block = buildReelsFormulaDraft(post);
+      target.authorText = (target.authorText || '').trim() ? (target.authorText + '\n\n' + block) : block;
+      saveData();
+      renderWeek(false);
+      showToast(`Каркас Reels добавлен в ${target.code} ✓`);
+    }
+
     function copyFormula31Template() {
       navigator.clipboard.writeText(buildFormula31Draft(null)).then(() => showToast('Шаблон 3+1 скопирован ✓'));
     }
@@ -3274,6 +3503,7 @@ FamilyMart внедряет роборук TX GHOST (−70% ручной вык�
               <div class="tg-msg-acts">
                 <button type="button" class="tg-mini-act" onclick="copyTgPost(event,'${esc(p.id)}')">Копир.</button>
                 <button type="button" class="tg-mini-act" onclick="sendTgToFormula31(event,'${esc(p.id)}')">→ 3+1</button>
+                <button type="button" class="tg-mini-act" onclick="sendTgToReelsFormula(event,'${esc(p.id)}')">→ Reels</button>
               </div>
             </div>
           </article>`;
