@@ -58,23 +58,15 @@
       overflow-x: hidden;
     }
 
-    /* ==================== PAGE FRAME ==================== */
+    /* ==================== PAGE FRAME & 2-ZONE SPLIT ==================== */
     .viewport {
       min-height: 100vh;
-      max-width: 1360px;
+      max-width: 1560px;
       margin: 0 auto;
-      padding: 22px 24px 28px;
+      padding: 16px 22px 22px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 18px;
-      transition: padding-right .36s var(--ease-spring);
-    }
-    @media (min-width: 1280px) {
-      body.tg-open .viewport {
-        padding-right: 314px;
-        max-width: 1580px;
-      }
+      gap: 16px;
     }
 
     /* Ultra-minimal Top Bar */
@@ -83,8 +75,73 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 0 54px;
+      padding: 0 6px;
       flex-wrap: wrap;
+    }
+
+    /* Main Split: Left Week Frame (2 Posts) + Right Column (Top TG 24h / Bottom Formula 3+1) */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 340px;
+      gap: 22px;
+      align-items: start;
+      flex: 1;
+    }
+
+    /* Subtle Burgundy Contour Frame around the active week */
+    .week-frame {
+      position: relative;
+      border: 1.5px solid rgba(142, 27, 49, 0.44);
+      border-radius: 36px;
+      padding: 26px 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.42);
+      transition: border-color .25s ease;
+    }
+    .week-frame-tag {
+      position: absolute;
+      top: -13px;
+      left: 28px;
+      background: var(--canvas);
+      border: 1.5px solid rgba(142, 27, 49, 0.48);
+      border-radius: 999px;
+      padding: 3px 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--burgundy);
+      text-transform: uppercase;
+      box-shadow: 0 2px 8px rgba(154, 156, 168, 0.22);
+    }
+
+    .right-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: sticky;
+      top: 16px;
+    }
+
+    @media (max-width: 1180px) {
+      .workspace-grid { grid-template-columns: 1fr; }
+      .right-sidebar {
+        position: static;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+    }
+    @media (max-width: 760px) {
+      .right-sidebar { grid-template-columns: 1fr; }
+      .week-frame { padding: 24px 12px 14px; border-radius: 26px; }
+      .week-frame-tag { left: 16px; font-size: 10px; }
     }
     .brand-mark {
       display: flex;
@@ -158,15 +215,15 @@
     /* ==================== STAGE: LEFT ARROW + 2 POSTS + RIGHT ARROW ==================== */
     .stage-row {
       display: grid;
-      grid-template-columns: 54px minmax(0, 1fr) 54px;
+      grid-template-columns: 42px minmax(0, 1fr) 42px;
       align-items: center;
-      gap: 18px;
+      gap: 14px;
       flex: 1;
     }
 
     .nav-arrow {
-      width: 48px;
-      height: 48px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
       border: none;
       background: var(--shell);
@@ -1000,82 +1057,25 @@
 
     .hidden-input { display: none; }
 
-    /* ==================== SLIM RIGHT TELEGRAM INCOMING-MESSAGES RAIL ==================== */
-    .tg-edge-tab {
-      position: fixed;
-      top: 50%;
-      right: 0;
-      transform: translateY(-50%);
-      z-index: 55;
-      width: 38px;
-      padding: 14px 0;
-      border: none;
-      border-radius: 18px 0 0 18px;
+    /* ==================== RIGHT COLUMN TOP: TG 24H PANEL (~HALF SCREEN HEIGHT, ~3 VISIBLE) ==================== */
+    .tg-panel {
       background: var(--shell);
-      box-shadow: -6px 6px 18px var(--shadow-dark), inset 1.5px 1.5px 2px rgba(255,255,255,0.85);
+      border-radius: 28px;
+      padding: 14px 14px 12px;
+      box-shadow: var(--neu-out);
       display: flex;
       flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      cursor: pointer;
-      transition: transform .26s var(--ease-spring), opacity .22s ease;
-    }
-    .tg-edge-tab:hover { transform: translateY(-50%) translateX(-2px); }
-    body.tg-open .tg-edge-tab {
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(-50%) translateX(42px);
-    }
-    .tg-edge-label {
-      writing-mode: vertical-rl;
-      transform: rotate(180deg);
-      font-family: var(--font-mono);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      color: var(--ink-soft);
-    }
-    .tg-edge-count {
-      min-width: 22px;
-      height: 22px;
-      padding: 0 5px;
-      border-radius: 999px;
-      background: var(--burgundy);
-      color: #fff;
-      font-family: var(--font-mono);
-      font-size: 10px;
-      font-weight: 700;
-      display: grid;
-      place-items: center;
-    }
-
-    .tg-rail {
-      position: fixed;
-      top: 0;
-      right: 0;
-      bottom: 0;
-      width: 294px;
-      z-index: 60;
-      background: rgba(224, 224, 228, 0.84);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-left: 1px solid rgba(24, 24, 27, 0.08);
-      display: flex;
-      flex-direction: column;
-      padding: 14px 12px 14px 13px;
-      gap: 10px;
-      transform: translateX(100%);
-      transition: transform .38s var(--ease-spring);
-    }
-    body.tg-open .tg-rail {
-      transform: translateX(0);
+      gap: 9px;
+      height: calc(50vh - 44px);
+      min-height: 360px;
+      max-height: 430px;
     }
     .tg-rail-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      padding: 2px 2px 4px;
+      padding: 0 2px;
     }
     .tg-rail-title {
       display: flex;
@@ -1129,9 +1129,9 @@
       border: none;
       background: transparent;
       border-radius: 999px;
-      padding: 4px 10px;
+      padding: 3.5px 10px;
       font-family: var(--font-mono);
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 600;
       color: var(--ink-soft);
       cursor: pointer;
@@ -1151,16 +1151,16 @@
     .tg-ch-strip {
       display: flex;
       flex-wrap: wrap;
-      gap: 5px;
+      gap: 4px;
     }
     .tg-ch-chip {
       border: none;
       border-radius: 999px;
-      padding: 3px 8px;
+      padding: 2.5px 8px;
       background: var(--well);
       box-shadow: var(--neu-in-soft);
       font-family: var(--font-mono);
-      font-size: 9.5px;
+      font-size: 9px;
       font-weight: 600;
       color: var(--ink-soft);
       cursor: pointer;
@@ -1177,43 +1177,47 @@
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      padding: 4px 3px 16px 2px;
+      gap: 8px;
+      padding: 6px 4px 6px 3px;
+      background: var(--well);
+      box-shadow: var(--neu-in);
+      border-radius: 20px;
       scrollbar-width: thin;
       scrollbar-color: rgba(140, 142, 154, 0.45) transparent;
     }
     .tg-stream::-webkit-scrollbar { width: 4px; }
     .tg-stream::-webkit-scrollbar-thumb { background: rgba(140,142,154,0.45); border-radius: 99px; }
 
-    /* Incoming Notification Message Bubble */
+    /* Compact Incoming Message Bubble (~3 visible in scroll viewport) */
     .tg-msg {
       background: var(--shell);
-      border-radius: 17px 17px 5px 17px;
-      padding: 11px 12px 9px;
+      border-radius: 14px 14px 4px 14px;
+      padding: 8px 10px 7px;
       box-shadow:
-        5px 6px 14px rgba(154, 156, 168, 0.38),
-        -4px -4px 12px rgba(255, 255, 255, 0.85),
+        3px 4px 10px rgba(154, 156, 168, 0.32),
+        -3px -3px 8px rgba(255, 255, 255, 0.8),
         inset 1px 1px 1px rgba(255, 255, 255, 0.8);
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 4px;
       cursor: pointer;
       border-left: 2.5px solid transparent;
-      animation: msgPopIn .38s var(--ease-spring) both;
-      animation-delay: calc(var(--i, 0) * 42ms);
-      transition: transform .2s var(--ease-spring), border-color .2s ease;
+      flex-shrink: 0;
+      animation: msgPopIn .36s var(--ease-spring) both;
+      animation-delay: calc(var(--i, 0) * 40ms);
+      transition: transform .18s var(--ease-spring);
     }
     .tg-msg.is-ai { border-left-color: var(--burgundy); }
-    .tg-msg:hover { transform: translateX(-2px); }
+    .tg-msg:hover { transform: translateX(-1.5px); }
     @keyframes msgPopIn {
-      from { opacity: 0; transform: translate3d(26px, 4px, 0) scale(0.96); }
+      from { opacity: 0; transform: translate3d(20px, 3px, 0) scale(0.97); }
       to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
     }
     .tg-msg-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      gap: 5px;
     }
     .tg-msg-src {
       display: flex;
@@ -1223,32 +1227,32 @@
     }
     .tg-msg-ch {
       font-family: var(--font-mono);
-      font-size: 9.5px;
+      font-size: 9px;
       font-weight: 700;
       color: var(--ink);
     }
     .tg-msg-tag {
       font-family: var(--font-mono);
-      font-size: 8.5px;
+      font-size: 8px;
       font-weight: 700;
       color: var(--burgundy);
       background: var(--burgundy-soft);
-      padding: 1.5px 6px;
+      padding: 1px 5px;
       border-radius: 999px;
       white-space: nowrap;
     }
     .tg-msg-time {
       font-family: var(--font-mono);
-      font-size: 9.5px;
+      font-size: 9px;
       color: var(--muted);
       flex-shrink: 0;
     }
     .tg-msg-body {
-      font-size: 11.5px;
-      line-height: 1.44;
+      font-size: 11px;
+      line-height: 1.38;
       color: var(--ink-soft);
       display: -webkit-box;
-      -webkit-line-clamp: 3;
+      -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
       word-break: break-word;
@@ -1269,7 +1273,7 @@
     }
     .tg-msg-link {
       font-family: var(--font-mono);
-      font-size: 9.5px;
+      font-size: 9px;
       font-weight: 600;
       color: var(--burgundy);
       text-decoration: none;
@@ -1278,16 +1282,16 @@
     .tg-msg-acts {
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
     }
     .tg-mini-act {
       border: none;
       background: var(--well);
       box-shadow: var(--neu-in-soft);
       border-radius: 999px;
-      padding: 2.5px 7px;
+      padding: 2px 7px;
       font-family: var(--font-mono);
-      font-size: 9px;
+      font-size: 8.5px;
       font-weight: 600;
       color: var(--ink-soft);
       cursor: pointer;
@@ -1296,15 +1300,147 @@
     .tg-mini-act:hover { color: var(--burgundy); }
     .tg-empty {
       text-align: center;
-      padding: 24px 12px;
+      padding: 20px 10px;
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--muted);
-      background: var(--well);
-      box-shadow: var(--neu-in-soft);
-      border-radius: 16px;
       line-height: 1.5;
     }
+
+    /* ==================== RIGHT COLUMN BOTTOM: FORMULA 3+1 PANEL ==================== */
+    .formula-panel {
+      background: var(--shell);
+      border: 1px solid rgba(142, 27, 49, 0.24);
+      border-radius: 28px;
+      padding: 15px 15px 13px;
+      box-shadow: var(--neu-out);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .formula-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .formula-title {
+      font-family: var(--font-wide);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--burgundy);
+      letter-spacing: -0.01em;
+    }
+    .formula-sub {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      background: var(--well);
+      box-shadow: var(--neu-in-soft);
+      border-radius: 999px;
+      padding: 3px 8px;
+    }
+    .formula-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .f-step {
+      background: var(--well);
+      box-shadow: var(--neu-in-soft);
+      border-radius: 14px;
+      padding: 8px 10px;
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 8px;
+      align-items: start;
+    }
+    .f-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid rgba(24, 24, 27, 0.22);
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      margin-top: 1px;
+    }
+    .f-step.verdict .f-num {
+      background: var(--burgundy);
+      border-color: var(--burgundy);
+      color: #fff;
+    }
+    .f-step-h {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: 0.03em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .f-step-h span {
+      font-weight: 500;
+      color: var(--muted);
+      font-size: 9px;
+    }
+    .f-step-p {
+      font-size: 10.5px;
+      line-height: 1.38;
+      color: var(--ink-soft);
+      margin-top: 2px;
+    }
+    .verdict-chips {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+    .v-chip {
+      font-family: var(--font-mono);
+      font-size: 8.5px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: var(--shell);
+      box-shadow: 0 1px 3px rgba(154, 156, 168, 0.25);
+    }
+    .v-chip.use { color: var(--ok); }
+    .v-chip.watch { color: #9a6700; }
+    .v-chip.skip { color: var(--burgundy); }
+    .formula-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-top: 2px;
+    }
+    .formula-rule {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+    .formula-copy-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 5px 10px;
+      background: var(--burgundy);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform .18s var(--ease-pop), opacity .15s ease;
+    }
+    .formula-copy-btn:hover { transform: scale(1.04); opacity: 0.94; }
+    .formula-copy-btn:active { transform: scale(0.96); }
   </style>
 </head>
 <body>
@@ -1325,29 +1461,118 @@
       </div>
     </header>
 
-    <!-- CENTER STAGE: LEFT ARROW · 2 POSTS · RIGHT ARROW -->
-    <div class="stage-row">
-      <button type="button" class="nav-arrow" id="prevWeekBtn" title="Предыдущая неделя (←)">‹</button>
-      <main class="two-col" id="weekGrid"></main>
-      <button type="button" class="nav-arrow" id="nextWeekBtn" title="Следующая неделя (→)">›</button>
-    </div>
+    <!-- MAIN 2-ZONE WORKSPACE: LEFT BURGUNDY WEEK FRAME + RIGHT (TG 24H TOP / FORMULA 3+1 BOTTOM) -->
+    <div class="workspace-grid">
+      <!-- LEFT: BURGUNDY CONTOUR FRAME AROUND ACTIVE WEEK (2 POSTS) -->
+      <section class="week-frame" aria-label="Посты выбранной недели">
+        <div class="week-frame-tag">
+          <span class="dl-dot"></span>
+          <span id="weekFrameLabel">WEEK 01 · 23–28 ДЕК 2026</span>
+        </div>
 
-    <!-- BOTTOM PAGINATION DOTS -->
-    <footer class="dots-bar-wrap">
-      <div class="mobile-arrows">
-        <button type="button" class="nav-arrow" onclick="shiftWeek(-1)">‹</button>
-        <button type="button" class="nav-arrow" onclick="shiftWeek(1)">›</button>
-      </div>
-      <div class="dots-capsule" id="dotsCapsule"></div>
-      <div class="footer-refs">
-        <a class="ref-capsule" id="pinterestRefLink" href="https://pin.it/41ljCPFNM" target="_blank" rel="noopener" onclick="handlePinterestClick(event)">
-          <span class="ref-pin-badge">P</span>
-          <span id="pinterestRefText">Референсы · Pinterest (ИИ-доска) ↗</span>
-        </a>
-        <button type="button" class="ref-edit-btn" title="Указать ссылку на Pinterest-доску" onclick="editPinterestLink()">✎</button>
-      </div>
-      <div class="dots-hint" id="dotsHint">Неделя 1 из 4 · Стрелки ← → переключают недели · Блоки ⋮⋮ перетаскиваются</div>
-    </footer>
+        <div class="stage-row">
+          <button type="button" class="nav-arrow" id="prevWeekBtn" title="Предыдущая неделя (←)">‹</button>
+          <main class="two-col" id="weekGrid"></main>
+          <button type="button" class="nav-arrow" id="nextWeekBtn" title="Следующая неделя (→)">›</button>
+        </div>
+
+        <!-- BOTTOM PAGINATION DOTS + PINTEREST -->
+        <footer class="dots-bar-wrap">
+          <div class="mobile-arrows">
+            <button type="button" class="nav-arrow" onclick="shiftWeek(-1)">‹</button>
+            <button type="button" class="nav-arrow" onclick="shiftWeek(1)">›</button>
+          </div>
+          <div class="dots-capsule" id="dotsCapsule"></div>
+          <div class="footer-refs">
+            <a class="ref-capsule" id="pinterestRefLink" href="https://pin.it/41ljCPFNM" target="_blank" rel="noopener" onclick="handlePinterestClick(event)">
+              <span class="ref-pin-badge">P</span>
+              <span id="pinterestRefText">Референсы · Pinterest (ИИ-доска) ↗</span>
+            </a>
+            <button type="button" class="ref-edit-btn" title="Указать ссылку на Pinterest-доску" onclick="editPinterestLink()">✎</button>
+          </div>
+          <div class="dots-hint" id="dotsHint">Неделя 1 из 4 · Стрелки ← → переключают недели · Блоки ⋮⋮ перетаскиваются</div>
+        </footer>
+      </section>
+
+      <!-- RIGHT COLUMN: TOP HALF = TG 24H (~3 ITEMS VIEWPORT), BOTTOM HALF = FORMULA 3+1 -->
+      <aside class="right-sidebar" aria-label="ТГ-инфоповоды и формула 3+1">
+        <!-- TOP HALF: TELEGRAM 24H PARSER -->
+        <section class="tg-panel">
+          <div class="tg-rail-head">
+            <div class="tg-rail-title">
+              <span class="dl-dot"></span>
+              <span>ТГ-ИНФОПОВОДЫ</span>
+            </div>
+            <div class="tg-head-btns">
+              <button type="button" class="tg-icon-btn" id="tgRefreshBtn" title="Обновить каналы сейчас" onclick="fetchTgRadar(true)">↻</button>
+              <button type="button" class="tg-icon-btn" title="Добавить / изменить ТГ-каналы" onclick="editTgChannels()">+</button>
+            </div>
+          </div>
+
+          <div class="tg-controls">
+            <div class="tg-seg">
+              <button type="button" class="tg-seg-btn active" id="tgFilterAI" onclick="setTgFilter('ai')">ИИ</button>
+              <button type="button" class="tg-seg-btn" id="tgFilterAll" onclick="setTgFilter('all')">Все</button>
+            </div>
+            <span class="tg-window-badge" id="tgUpdatedAt">окно 24ч</span>
+          </div>
+
+          <div class="tg-ch-strip" id="tgChStrip"></div>
+          <div class="tg-stream" id="tgStream">
+            <div class="tg-empty">Подключаюсь к Telegram…</div>
+          </div>
+        </section>
+
+        <!-- BOTTOM HALF: FORMULA 3+1 -->
+        <section class="formula-panel" aria-label="Формула отыгрыша инфоповода 3+1">
+          <div class="formula-head">
+            <div class="formula-title">Формула 3 + 1</div>
+            <span class="formula-sub">4 КАРТОЧКИ · 20 МИН</span>
+          </div>
+
+          <div class="formula-steps">
+            <div class="f-step">
+              <div class="f-num">01</div>
+              <div>
+                <div class="f-step-h">СИГНАЛ <span>хук 1,5 сек</span></div>
+                <div class="f-step-p">Живой скрин/фото + 1 факт через контраст. Бейдж 24H, без ИИ-слопа.</div>
+              </div>
+            </div>
+            <div class="f-step">
+              <div class="f-num">02</div>
+              <div>
+                <div class="f-step-h">СМЫСЛ <span>зачем это вам</span></div>
+                <div class="f-step-p">Строго «Было → Стало» · до 25 слов на язык. Что ускорилось или сломалось.</div>
+              </div>
+            </div>
+            <div class="f-step">
+              <div class="f-num">03</div>
+              <div>
+                <div class="f-step-h">ДЕЙСТВИЕ <span>Save</span></div>
+                <div class="f-step-p">Кому полезно + 1 сценарий сегодня + где потестить (сайт/путь, Free/$).</div>
+              </div>
+            </div>
+            <div class="f-step verdict">
+              <div class="f-num">+1</div>
+              <div>
+                <div class="f-step-h">ВЕРДИКТ TWIGLLES <span>Send</span></div>
+                <div class="f-step-p">Честная позиция редакции в 1 строку + штамп:</div>
+                <div class="verdict-chips">
+                  <span class="v-chip use">USE NOW</span>
+                  <span class="v-chip watch">WATCH</span>
+                  <span class="v-chip skip">SKIP</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="formula-foot">
+            <div class="formula-rule">Stories: 2 экрана + ссылка<br/>Тест 2/3: деньги · руками · Было→Стало</div>
+            <button type="button" class="formula-copy-btn" onclick="copyFormula31Template()">Шаблон 3+1</button>
+          </div>
+        </section>
+      </aside>
+    </div>
   </div>
 
   <!-- CLOUD SYNC MODAL (GOOGLE DRIVE + YANDEX DISK) -->
@@ -1438,41 +1663,6 @@
   </div>
 
   <div class="toast" id="toast">Сохранено</div>
-
-  <!-- SLIM RIGHT EDGE TAB (WHEN COLLAPSED) -->
-  <button type="button" class="tg-edge-tab" id="tgEdgeTab" onclick="toggleTgRail(true)" title="Открыть ленту ИИ-инфоповодов из Telegram (24ч)">
-    <span class="dl-dot"></span>
-    <span class="tg-edge-label">TG · 24Ч</span>
-    <span class="tg-edge-count" id="tgEdgeCount">…</span>
-  </button>
-
-  <!-- SLIM RIGHT TELEGRAM INCOMING-MESSAGES RAIL -->
-  <aside class="tg-rail" id="tgRail" aria-label="Инфоповоды из Telegram за 24 часа">
-    <div class="tg-rail-head">
-      <div class="tg-rail-title">
-        <span class="dl-dot"></span>
-        <span>ТГ-ИНФОПОВОДЫ</span>
-      </div>
-      <div class="tg-head-btns">
-        <button type="button" class="tg-icon-btn" id="tgRefreshBtn" title="Обновить каналы сейчас" onclick="fetchTgRadar(true)">↻</button>
-        <button type="button" class="tg-icon-btn" title="Добавить / изменить ТГ-каналы" onclick="editTgChannels()">+</button>
-        <button type="button" class="tg-icon-btn" title="Свернуть ленту" onclick="toggleTgRail(false)">▸</button>
-      </div>
-    </div>
-
-    <div class="tg-controls">
-      <div class="tg-seg">
-        <button type="button" class="tg-seg-btn active" id="tgFilterAI" onclick="setTgFilter('ai')">ИИ</button>
-        <button type="button" class="tg-seg-btn" id="tgFilterAll" onclick="setTgFilter('all')">Все</button>
-      </div>
-      <span class="tg-window-badge" id="tgUpdatedAt">окно 24ч</span>
-    </div>
-
-    <div class="tg-ch-strip" id="tgChStrip"></div>
-    <div class="tg-stream" id="tgStream">
-      <div class="tg-empty">Подключаюсь к Telegram…</div>
-    </div>
-  </aside>
 
   <script>
     const STORAGE_KEY = 'twiglles_minimal_weekly_plan_v2';
@@ -2123,6 +2313,8 @@ FamilyMart внедряет роборук TX GHOST (−70% ручной вык�
     function renderWeek(animate = false) {
       const w = weeks[currentWeek];
       document.getElementById('weekLabel').textContent = w.label;
+      const frameLbl = document.getElementById('weekFrameLabel');
+      if (frameLbl) frameLbl.textContent = w.label;
       document.getElementById('prevWeekBtn').disabled = currentWeek === 0;
       document.getElementById('nextWeekBtn').disabled = currentWeek === weeks.length - 1;
       document.getElementById('dotsHint').textContent = `Неделя ${currentWeek + 1} из ${weeks.length} · Стрелки ← → или свайп · Кнопка облака дублирует на Диск`;
@@ -2286,18 +2478,49 @@ FamilyMart внедряет роборук TX GHOST (−70% ручной вык�
       navigator.clipboard.writeText(txt).then(() => showToast('Инфоповод скопирован ✓'));
     }
 
-    function sendTgToCurrentReels(e, id) {
+    function buildFormula31Draft(post) {
+      const titleLine = post ? post.headline : '[Факт / цифра + контраст со старым способом]';
+      const srcLine = post ? `${post.url} (@${post.channel})` : '[Ссылка на источник]';
+      return [
+        `=== ЭКСПРЕСС-ИНФОПОВОД · ФОРМУЛА 3+1 ===`,
+        `Источник: ${srcLine}`,
+        ``,
+        `[01 · СИГНАЛ / ХУК]`,
+        `EN: ${titleLine}`,
+        `RU: ${titleLine}`,
+        `Визуал: 1 реальный скриншот / фото (без ИИ-слопа) + бейдж 24H`,
+        ``,
+        `[02 · СМЫСЛ / БЫЛО → СТАЛО]`,
+        `Было: ...`,
+        `Стало: ...`,
+        ``,
+        `[03 · ДЕЙСТВИЕ / SAVE]`,
+        `Кому полезно: ...`,
+        `1 сценарий сегодня: ...`,
+        `Где потестить + цена: ...`,
+        ``,
+        `[+1 · ВЕРДИКТ TWIGLLES / SEND]`,
+        `Штамп: [ USE NOW / WATCH / SKIP ]`,
+        `Почему (1 честная строка): ...`
+      ].join('\n');
+    }
+
+    function copyFormula31Template() {
+      navigator.clipboard.writeText(buildFormula31Draft(null)).then(() => showToast('Шаблон 3+1 скопирован ✓'));
+    }
+
+    function sendTgToFormula31(e, id) {
       e.stopPropagation();
       const post = tgPosts.find(x => x.id === id);
       if (!post) return;
       const w = weeks[currentWeek];
-      const target = w.posts.find(p => p.format === 'reels') || w.posts[0];
+      const target = w.posts.find(p => p.format === 'cards') || w.posts[0];
       if (!target) return;
-      const block = `\n\n[⚡ Инфоповод @${post.channel}]\n${post.headline}\n${post.url}`;
-      target.authorText = (target.authorText || '').trim() ? (target.authorText + block) : block.trim();
+      const block = buildFormula31Draft(post);
+      target.authorText = (target.authorText || '').trim() ? (target.authorText + '\n\n' + block) : block;
       saveData();
       renderWeek(false);
-      showToast(`Добавлено в ${target.code} ✓`);
+      showToast(`Каркас 3+1 добавлен в ${target.code} ✓`);
     }
 
     function renderTgStream() {
@@ -2307,7 +2530,6 @@ FamilyMart внедряет роборук TX GHOST (−70% ручной вык�
       const aiCount = tgPosts.filter(p => p.isAI).length;
       document.getElementById('tgFilterAI').textContent = `ИИ (${aiCount})`;
       document.getElementById('tgFilterAll').textContent = `Все (${tgPosts.length})`;
-      document.getElementById('tgEdgeCount').textContent = aiCount || tgPosts.length || '0';
 
       const list = tgPosts.filter(p => {
         if (tgFilterMode === 'ai' && !p.isAI) return false;
@@ -2337,7 +2559,7 @@ FamilyMart внедряет роборук TX GHOST (−70% ручной вык�
               <a class="tg-msg-link" href="${esc(p.url)}" target="_blank" rel="noopener">t.me ↗</a>
               <div class="tg-msg-acts">
                 <button type="button" class="tg-mini-act" onclick="copyTgPost(event,'${esc(p.id)}')">Копир.</button>
-                <button type="button" class="tg-mini-act" onclick="sendTgToCurrentReels(event,'${esc(p.id)}')">→ В Reels</button>
+                <button type="button" class="tg-mini-act" onclick="sendTgToFormula31(event,'${esc(p.id)}')">→ 3+1</button>
               </div>
             </div>
           </article>`;
@@ -2388,7 +2610,6 @@ FamilyMart внедряет роборук TX GHOST (−70% ручной вык�
     }
 
     updatePinterestUI();
-    initTgRailState();
     renderTgChannels();
     renderWeek(true);
     fetchTgRadar(false);
@@ -2971,18 +3192,49 @@ FamilyMart внедряет роборук TX GHOST (−70% ручной вык�
       navigator.clipboard.writeText(txt).then(() => showToast('Инфоповод скопирован ✓'));
     }
 
-    function sendTgToCurrentReels(e, id) {
+    function buildFormula31Draft(post) {
+      const titleLine = post ? post.headline : '[Факт / цифра + контраст со старым способом]';
+      const srcLine = post ? `${post.url} (@${post.channel})` : '[Ссылка на источник]';
+      return [
+        `=== ЭКСПРЕСС-ИНФОПОВОД · ФОРМУЛА 3+1 ===`,
+        `Источник: ${srcLine}`,
+        ``,
+        `[01 · СИГНАЛ / ХУК]`,
+        `EN: ${titleLine}`,
+        `RU: ${titleLine}`,
+        `Визуал: 1 реальный скриншот / фото (без ИИ-слопа) + бейдж 24H`,
+        ``,
+        `[02 · СМЫСЛ / БЫЛО → СТАЛО]`,
+        `Было: ...`,
+        `Стало: ...`,
+        ``,
+        `[03 · ДЕЙСТВИЕ / SAVE]`,
+        `Кому полезно: ...`,
+        `1 сценарий сегодня: ...`,
+        `Где потестить + цена: ...`,
+        ``,
+        `[+1 · ВЕРДИКТ TWIGLLES / SEND]`,
+        `Штамп: [ USE NOW / WATCH / SKIP ]`,
+        `Почему (1 честная строка): ...`
+      ].join('\n');
+    }
+
+    function copyFormula31Template() {
+      navigator.clipboard.writeText(buildFormula31Draft(null)).then(() => showToast('Шаблон 3+1 скопирован ✓'));
+    }
+
+    function sendTgToFormula31(e, id) {
       e.stopPropagation();
       const post = tgPosts.find(x => x.id === id);
       if (!post) return;
       const w = weeks[currentWeek];
-      const target = w.posts.find(p => p.format === 'reels') || w.posts[0];
+      const target = w.posts.find(p => p.format === 'cards') || w.posts[0];
       if (!target) return;
-      const block = `\n\n[⚡ Инфоповод @${post.channel}]\n${post.headline}\n${post.url}`;
-      target.authorText = (target.authorText || '').trim() ? (target.authorText + block) : block.trim();
+      const block = buildFormula31Draft(post);
+      target.authorText = (target.authorText || '').trim() ? (target.authorText + '\n\n' + block) : block;
       saveData();
       renderWeek(false);
-      showToast(`Добавлено в ${target.code} ✓`);
+      showToast(`Каркас 3+1 добавлен в ${target.code} ✓`);
     }
 
     function renderTgStream() {
@@ -2992,7 +3244,6 @@ FamilyMart внедряет роборук TX GHOST (−70% ручной вык�
       const aiCount = tgPosts.filter(p => p.isAI).length;
       document.getElementById('tgFilterAI').textContent = `ИИ (${aiCount})`;
       document.getElementById('tgFilterAll').textContent = `Все (${tgPosts.length})`;
-      document.getElementById('tgEdgeCount').textContent = aiCount || tgPosts.length || '0';
 
       const list = tgPosts.filter(p => {
         if (tgFilterMode === 'ai' && !p.isAI) return false;
@@ -3022,7 +3273,7 @@ FamilyMart внедряет роборук TX GHOST (−70% ручной вык�
               <a class="tg-msg-link" href="${esc(p.url)}" target="_blank" rel="noopener">t.me ↗</a>
               <div class="tg-msg-acts">
                 <button type="button" class="tg-mini-act" onclick="copyTgPost(event,'${esc(p.id)}')">Копир.</button>
-                <button type="button" class="tg-mini-act" onclick="sendTgToCurrentReels(event,'${esc(p.id)}')">→ В Reels</button>
+                <button type="button" class="tg-mini-act" onclick="sendTgToFormula31(event,'${esc(p.id)}')">→ 3+1</button>
               </div>
             </div>
           </article>`;
@@ -3073,7 +3324,6 @@ FamilyMart внедряет роборук TX GHOST (−70% ручной вык�
     }
 
     updatePinterestUI();
-    initTgRailState();
     renderTgChannels();
     renderWeek(true);
     fetchTgRadar(false);
