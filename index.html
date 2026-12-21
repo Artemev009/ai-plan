@@ -1046,11 +1046,22 @@
       </div>
 
       <div class="cloud-tabs">
-        <button type="button" class="cloud-tab active" id="tabGdrive" onclick="selectCloudProvider('gdrive')">Google Диск</button>
-        <button type="button" class="cloud-tab" id="tabYadisk" onclick="selectCloudProvider('yadisk')">Яндекс Диск</button>
+        <button type="button" class="cloud-tab active" id="tabYaproxy" onclick="selectCloudProvider('yaproxy')">Яндекс Диск (Команда)</button>
+        <button type="button" class="cloud-tab" id="tabYadisk" onclick="selectCloudProvider('yadisk')">Личный токен</button>
+        <button type="button" class="cloud-tab" id="tabGdrive" onclick="selectCloudProvider('gdrive')">Google Диск</button>
       </div>
 
-      <div id="panelGdrive" style="display:flex;flex-direction:column;gap:12px;">
+      <div id="panelYaproxy" style="display:flex;flex-direction:column;gap:12px;">
+        <div class="cloud-hint">
+          <strong>Подключено для всей команды:</strong> тексты, PNG-карточки и видео Reels автоматически дублируются в папку <code>/Twiglles_AI_Content_Plan</code> на Яндекс Диске через защищённый серверный прокси Netlify. Авторам и дизайнерам не нужно вводить токены.
+        </div>
+        <div class="cloud-field">
+          <label>URL прокси-сервера (Netlify Function)</label>
+          <input type="url" class="neu-input" id="yaproxyUrlInput" placeholder="https://twiglles-ai-yadisk.netlify.app/api/yadisk-proxy" />
+        </div>
+      </div>
+
+      <div id="panelGdrive" style="display:none;flex-direction:column;gap:12px;">
         <div class="cloud-hint">
           <strong>Рекомендуется для GitHub Pages:</strong> вставьте URL веб-приложения Google Apps Script (файл <code>google_drive_webhook.gs</code>). Токены в браузере не нужны — команда нажимает кнопку облака на карточке, и на вашем Google Диске автоматически создаётся папка недели с текстом и PNG.
         </div>
@@ -1117,7 +1128,8 @@
 
   <script>
     const STORAGE_KEY = 'twiglles_minimal_weekly_plan_v2';
-    const CLOUD_KEY = 'twiglles_cloud_sync_cfg_v1';
+    const CLOUD_KEY = 'twiglles_cloud_sync_cfg_v2';
+    const DEFAULT_PROXY_URL = 'https://twiglles-ai-yadisk.netlify.app/api/yadisk-proxy';
     const PINTEREST_KEY = 'twiglles_pinterest_board_url_v1';
     const DEFAULT_PINTEREST_URL = 'https://pin.it/41ljCPFNM';
 
@@ -1516,12 +1528,13 @@ FamilyMart внедряет роборук TX GHOST (−70% ручной вык�
         if (raw) return JSON.parse(raw);
       } catch (e) {}
       return {
-        provider: 'gdrive',
+        provider: 'yaproxy',
+        yaproxyUrl: DEFAULT_PROXY_URL,
         gdriveUrl: '',
         gdriveFolder: 'Twiglles_AI_Content_Plan',
         yadiskToken: '',
         yadiskFolder: 'disk:/Twiglles_AI_Content_Plan',
-        autoSync: false
+        autoSync: true
       };
     }
 
@@ -1531,6 +1544,7 @@ FamilyMart внедряет роборук TX GHOST (−70% ручной вык�
     }
 
     function isCloudReady() {
+      if (cloudCfg.provider === 'yaproxy') return Boolean(cloudCfg.yaproxyUrl && cloudCfg.yaproxyUrl.startsWith('http'));
       if (cloudCfg.provider === 'gdrive') return Boolean(cloudCfg.gdriveUrl && cloudCfg.gdriveUrl.startsWith('http'));
       if (cloudCfg.provider === 'yadisk') return Boolean(cloudCfg.yadiskToken && cloudCfg.yadiskToken.trim().length > 8);
       return false;
@@ -1542,7 +1556,9 @@ FamilyMart внедряет роборук TX GHOST (−70% ручной вык�
       if (!btn || !txt) return;
       if (isCloudReady()) {
         btn.classList.add('connected');
-        txt.textContent = cloudCfg.provider === 'gdrive' ? 'Google Диск · вкл' : 'Яндекс Диск · вкл';
+        txt.textContent = cloudCfg.provider === 'yaproxy'
+          ? 'Яндекс Диск · вкл'
+          : (cloudCfg.provider === 'gdrive' ? 'Google Диск · вкл' : 'Яндекс Диск · токен');
       } else {
         btn.classList.remove('connected');
         txt.textContent = 'Диск: подключить';
@@ -1944,14 +1960,15 @@ FamilyMart внедряет роборук TX GHOST (−70% ручной вык�
       }
     }
 
-    // ==================== CLOUD SYNC: GOOGLE DRIVE & YANDEX DISK ====================
+    // ==================== CLOUD SYNC: YANDEX PROXY, GOOGLE DRIVE & YANDEX DISK ====================
     function openCloudModal() {
+      document.getElementById('yaproxyUrlInput').value = cloudCfg.yaproxyUrl || DEFAULT_PROXY_URL;
       document.getElementById('gdriveUrlInput').value = cloudCfg.gdriveUrl || '';
       document.getElementById('gdriveFolderInput').value = cloudCfg.gdriveFolder || 'Twiglles_AI_Content_Plan';
       document.getElementById('yadiskTokenInput').value = cloudCfg.yadiskToken || '';
       document.getElementById('yadiskFolderInput').value = cloudCfg.yadiskFolder || 'disk:/Twiglles_AI_Content_Plan';
       document.getElementById('cloudAutoSync').checked = Boolean(cloudCfg.autoSync);
-      selectCloudProvider(cloudCfg.provider || 'gdrive');
+      selectCloudProvider(cloudCfg.provider || 'yaproxy');
       document.getElementById('cloudModal').classList.add('open');
     }
 
@@ -1961,13 +1978,16 @@ FamilyMart внедряет роборук TX GHOST (−70% ручной вык�
 
     function selectCloudProvider(prov) {
       cloudCfg.provider = prov;
+      document.getElementById('tabYaproxy').classList.toggle('active', prov === 'yaproxy');
       document.getElementById('tabGdrive').classList.toggle('active', prov === 'gdrive');
       document.getElementById('tabYadisk').classList.toggle('active', prov === 'yadisk');
+      document.getElementById('panelYaproxy').style.display = prov === 'yaproxy' ? 'flex' : 'none';
       document.getElementById('panelGdrive').style.display = prov === 'gdrive' ? 'flex' : 'none';
       document.getElementById('panelYadisk').style.display = prov === 'yadisk' ? 'flex' : 'none';
     }
 
     function saveCloudSettings() {
+      cloudCfg.yaproxyUrl = document.getElementById('yaproxyUrlInput').value.trim() || DEFAULT_PROXY_URL;
       cloudCfg.gdriveUrl = document.getElementById('gdriveUrlInput').value.trim();
       cloudCfg.gdriveFolder = document.getElementById('gdriveFolderInput').value.trim() || 'Twiglles_AI_Content_Plan';
       cloudCfg.yadiskToken = document.getElementById('yadiskTokenInput').value.trim();
@@ -2040,7 +2060,9 @@ FamilyMart внедряет роборук TX GHOST (−70% ручной вык�
       renderWeek(false);
 
       try {
-        if (cloudCfg.provider === 'gdrive') {
+        if (cloudCfg.provider === 'yaproxy') {
+          await uploadPostToYaProxy(w, p);
+        } else if (cloudCfg.provider === 'gdrive') {
           await uploadPostToGDrive(w, p);
         } else {
           await uploadPostToYaDisk(w, p);
@@ -2057,6 +2079,66 @@ FamilyMart внедряет роборук TX GHOST (−70% ручной вык�
         showToast('Ошибка загрузки на Диск');
       }
       renderWeek(false);
+    }
+
+    async function callYaProxy(payload) {
+      const endpoint = cloudCfg.yaproxyUrl || DEFAULT_PROXY_URL;
+      const resp = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const json = await resp.json().catch(() => ({ ok: false, error: `HTTP ${resp.status}` }));
+      if (!resp.ok || !json.ok) {
+        throw new Error(json.error || `Proxy HTTP ${resp.status}`);
+      }
+      return json;
+    }
+
+    async function uploadPostToYaProxy(w, p) {
+      const weekLabel = safePathPart(w.label);
+      const postFolder = safePathPart(`${p.code}_${p.title.slice(0, 38)}`);
+
+      const textRes = await callYaProxy({
+        action: 'sync_text',
+        weekLabel,
+        postFolder,
+        textContent: buildPostTextDoc(w, p)
+      });
+
+      const files = mediaStore[p.id] || [];
+      for (const item of files) {
+        if (!item.file) continue;
+        const fileName = safePathPart(item.name);
+        try {
+          const urlRes = await callYaProxy({
+            action: 'get_upload_url',
+            weekLabel,
+            postFolder,
+            fileName
+          });
+          const putRes = await fetch(urlRes.uploadUrl, {
+            method: 'PUT',
+            body: item.file
+          });
+          if (!putRes.ok) throw new Error(`Direct PUT ${putRes.status}`);
+        } catch (directErr) {
+          if (item.file.size <= 4.5 * 1024 * 1024) {
+            await callYaProxy({
+              action: 'upload_file_base64',
+              weekLabel,
+              postFolder,
+              fileName,
+              mimeType: item.type || item.file.type || 'application/octet-stream',
+              base64: await fileToBase64(item.file)
+            });
+          } else {
+            throw directErr;
+          }
+        }
+      }
+
+      syncState[p.id] = { status: 'ok', url: textRes.folderUrl || 'https://disk.yandex.ru/client/disk/Twiglles_AI_Content_Plan' };
     }
 
     async function syncCurrentWeekToCloud() {
