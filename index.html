@@ -1,0 +1,2279 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>twiglles · Минималистичный контент-план по неделям</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --canvas: #e0e0e4;
+      --shell: #e7e7eb;
+      --well: #dcdce0;
+      --well-deep: #d6d6db;
+      --ink: #18181b;
+      --ink-soft: #4a4a52;
+      --muted: #7c7c86;
+      --rim-light: rgba(255, 255, 255, 0.88);
+      --shadow-dark: rgba(154, 156, 168, 0.46);
+      --shadow-soft: rgba(154, 156, 168, 0.28);
+      --accent: #8e1b31;
+      --burgundy: #8e1b31;
+      --burgundy-bright: #b91c3b;
+      --burgundy-soft: rgba(142, 27, 49, 0.09);
+      --burgundy-ring: rgba(142, 27, 49, 0.28);
+      --ok: #1f7a4d;
+      --ok-soft: rgba(31, 122, 77, 0.11);
+      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-wide: 'Syne', 'Inter', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+      --neu-out:
+        10px 12px 24px var(--shadow-dark),
+        -10px -10px 24px var(--rim-light),
+        inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.85);
+      --neu-out-sm:
+        5px 6px 14px var(--shadow-dark),
+        -5px -5px 14px var(--rim-light),
+        inset 1px 1px 1.5px rgba(255, 255, 255, 0.8);
+      --neu-in:
+        inset 4px 5px 10px rgba(158, 160, 172, 0.45),
+        inset -4px -4px 10px rgba(255, 255, 255, 0.88);
+      --neu-in-soft:
+        inset 2.5px 3px 7px rgba(158, 160, 172, 0.34),
+        inset -2.5px -2.5px 7px rgba(255, 255, 255, 0.82);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      min-height: 100vh;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* ==================== PAGE FRAME ==================== */
+    .viewport {
+      min-height: 100vh;
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 22px 24px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    /* Ultra-minimal Top Bar */
+    .top-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 54px;
+      flex-wrap: wrap;
+    }
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-word {
+      font-family: var(--font-wide);
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .brand-sep {
+      width: 4px; height: 4px; border-radius: 50%; background: var(--muted);
+    }
+    .week-readout {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-soft);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .top-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .micro-pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--shell);
+      box-shadow: var(--neu-out-sm);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      letter-spacing: 0.03em;
+    }
+    .cloud-pill {
+      border: none;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--shell);
+      box-shadow: var(--neu-out-sm);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: 0.02em;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      transition: transform .22s var(--ease-pop), box-shadow .2s ease, color .18s ease;
+    }
+    .cloud-pill:hover { transform: translateY(-1.5px); color: var(--burgundy); }
+    .cloud-pill:active { box-shadow: var(--neu-in-soft); transform: scale(0.97); }
+    .cloud-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #9f9fa8;
+      transition: background .25s ease, box-shadow .25s ease;
+    }
+    .cloud-pill.connected .cloud-dot {
+      background: var(--ok);
+      box-shadow: 0 0 0 3px var(--ok-soft);
+    }
+
+    /* ==================== STAGE: LEFT ARROW + 2 POSTS + RIGHT ARROW ==================== */
+    .stage-row {
+      display: grid;
+      grid-template-columns: 54px minmax(0, 1fr) 54px;
+      align-items: center;
+      gap: 18px;
+      flex: 1;
+    }
+
+    .nav-arrow {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: none;
+      background: var(--shell);
+      box-shadow: var(--neu-out-sm);
+      color: var(--ink);
+      font-size: 20px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: transform .24s var(--ease-pop), box-shadow .2s ease, color .18s ease, opacity .2s ease;
+      justify-self: center;
+    }
+    .nav-arrow:hover:not(:disabled) {
+      transform: scale(1.08);
+      color: var(--burgundy);
+    }
+    .nav-arrow:active:not(:disabled) {
+      box-shadow: var(--neu-in-soft);
+      transform: scale(0.94);
+    }
+    .nav-arrow:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+      box-shadow: var(--neu-in-soft);
+    }
+
+    /* Exactly TWO posts side-by-side: Cards (left) + Reels (right) */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+      align-items: start;
+      will-change: transform, opacity;
+    }
+    .two-col.anim-next {
+      animation: weekInRight .42s var(--ease-spring) both;
+    }
+    .two-col.anim-prev {
+      animation: weekInLeft .42s var(--ease-spring) both;
+    }
+    .two-col.anim-fade {
+      animation: weekFade .34s var(--ease-spring) both;
+    }
+    @keyframes weekInRight {
+      from { opacity: 0; transform: translate3d(44px, 0, 0) scale(0.985); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    @keyframes weekInLeft {
+      from { opacity: 0; transform: translate3d(-44px, 0, 0) scale(0.985); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    @keyframes weekFade {
+      from { opacity: 0; transform: translate3d(0, 10px, 0) scale(0.99); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    @keyframes modRise {
+      from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.988); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    @keyframes pulseBurgundy {
+      0%, 100% { transform: scale(1); opacity: 0.95; box-shadow: 0 0 0 0 rgba(142, 27, 49, 0.38); }
+      50% { transform: scale(1.12); opacity: 1; box-shadow: 0 0 0 5px rgba(142, 27, 49, 0); }
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @media (max-width: 980px) {
+      .top-strip { padding: 0 4px; }
+      .stage-row { grid-template-columns: 1fr; }
+      .nav-arrow { display: none; }
+      .two-col { grid-template-columns: 1fr; gap: 24px; }
+    }
+
+    /* ==================== MODULAR POST COLUMN (3 SEPARATED FLOATING PARTS) ==================== */
+    .post-column {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .mod-unit {
+      transition: transform .26s var(--ease-spring), opacity .22s ease;
+      animation: modRise .44s var(--ease-spring) both;
+      animation-delay: calc(var(--stagger, 0) * 65ms);
+    }
+    .mod-unit:hover { transform: translateY(-2px); }
+    .mod-unit.dragging { opacity: 0.45; transform: scale(0.982); }
+    .mod-unit.drag-over .neu-chassis,
+    .mod-unit.drag-over .neu-capsule {
+      outline: 1.5px dashed var(--burgundy);
+      outline-offset: 4px;
+    }
+
+    /* Main Extruded Chassis (mirrors top device in reference image) */
+    .neu-chassis {
+      background: var(--shell);
+      border-radius: 32px;
+      padding: 18px;
+      box-shadow: var(--neu-out);
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    /* Recessed Top Display Panel (mirrors "9/08 · 6 PM" + "(R)(24)") */
+    .display-well {
+      background: var(--well);
+      border-radius: 22px;
+      padding: 16px 18px 14px;
+      box-shadow: var(--neu-in-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .display-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .big-date {
+      font-family: var(--font-wide);
+      font-size: 31px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.025em;
+      color: var(--burgundy);
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.72);
+    }
+    .sub-time {
+      font-family: var(--font-wide);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--burgundy);
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .dl-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--burgundy-bright);
+      display: inline-block;
+      animation: pulseBurgundy 2.6s ease-in-out infinite;
+    }
+    .date-trigger {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--burgundy);
+      background: var(--burgundy-soft);
+      border: 1px solid var(--burgundy-ring);
+      border-radius: 999px;
+      padding: 2.5px 8px;
+      cursor: pointer;
+      transition: background .18s ease, border-color .18s ease;
+    }
+    .date-trigger:hover { background: rgba(142, 27, 49, 0.15); border-color: var(--burgundy); }
+    .date-trigger:focus { outline: none; border-color: var(--burgundy-bright); }
+
+    /* Outlined Technical Circle Badges (exact "(R)(24)" motif!) */
+    .tech-circles {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .tech-circle {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid rgba(24, 24, 27, 0.32);
+      background: transparent;
+      color: var(--ink-soft);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .tech-circle:hover { border-color: var(--ink); color: var(--ink); }
+    .tech-circle.prio-P0 { border-color: var(--accent); color: var(--accent); font-weight: 700; }
+    .tech-circle.active-fmt { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+    /* Inner Project Strip (mirrors "Your last project · T.029 FAV" + round icon buttons) */
+    .project-strip {
+      background: rgba(255, 255, 255, 0.34);
+      border-radius: 16px;
+      padding: 11px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: inset 0 1px 1px rgba(255,255,255,0.7), 0 2px 6px rgba(154,156,168,0.18);
+    }
+    .proj-meta { min-width: 0; flex: 1; }
+    .proj-kicker {
+      font-size: 10px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 2px;
+    }
+    .fav-tag {
+      background: #9f9fa8;
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 8.5px;
+      font-weight: 700;
+      padding: 1.5px 6px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+    .fav-tag.p0 { background: var(--accent); }
+    .proj-title-input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+    .proj-title-input:focus { outline: none; text-decoration: underline; }
+
+    .round-icon-group { display: flex; gap: 6px; flex-shrink: 0; }
+    .round-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: var(--shell);
+      box-shadow: var(--neu-out-sm);
+      color: var(--ink-soft);
+      font-size: 12px;
+      font-family: var(--font-mono);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      text-decoration: none;
+      transition: all .15s;
+    }
+    .round-btn:hover { color: var(--ink); transform: translateY(-1px); }
+    .round-btn:active { box-shadow: var(--neu-in-soft); transform: translateY(0); }
+
+    /* Brief Meaning Copy */
+    .brief-body {
+      padding: 2px 6px 2px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .brief-text {
+      font-size: 12.5px;
+      color: var(--ink-soft);
+      line-height: 1.52;
+    }
+    .sources-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .src-chip {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--ink-soft);
+      text-decoration: none;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--well);
+      box-shadow: var(--neu-in-soft);
+      transition: color .15s;
+    }
+    .src-chip:hover { color: var(--accent); }
+
+    /* ==================== MODULE 2: SEPARATED AUTHOR BLOCK ==================== */
+    .author-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 0 2px;
+    }
+    .mod-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .grip {
+      cursor: grab;
+      user-select: none;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+      padding: 3px 6px;
+      border-radius: 8px;
+      background: var(--well);
+      box-shadow: var(--neu-in-soft);
+    }
+    .grip:active { cursor: grabbing; }
+    .mod-label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-soft);
+    }
+    .author-dl-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--burgundy);
+    }
+    .neu-date {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--burgundy);
+      background: var(--burgundy-soft);
+      border: 1px solid var(--burgundy-ring);
+      border-radius: 999px;
+      padding: 4px 9px;
+      box-shadow: var(--neu-in-soft);
+      cursor: pointer;
+      transition: border-color .18s ease, background .18s ease;
+    }
+    .neu-date:hover { border-color: var(--burgundy); background: rgba(142, 27, 49, 0.14); }
+    .neu-date:focus { outline: none; border-color: var(--burgundy-bright); }
+
+    .neu-textarea {
+      width: 100%;
+      min-height: 98px;
+      resize: vertical;
+      border: none;
+      border-radius: 18px;
+      background: var(--well);
+      box-shadow: var(--neu-in);
+      padding: 12px 14px;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+    .neu-textarea::placeholder { color: var(--muted); }
+    .neu-textarea:focus { outline: 1px solid rgba(24,24,27,0.25); }
+
+    .mod-mini-arrows {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .tiny-btn {
+      width: 24px; height: 24px;
+      border-radius: 50%;
+      border: none;
+      background: var(--shell);
+      box-shadow: var(--neu-out-sm);
+      color: var(--ink-soft);
+      font-size: 11px;
+      cursor: pointer;
+      display: grid; place-items: center;
+    }
+    .tiny-btn:hover { color: var(--ink); }
+    .tiny-btn:active { box-shadow: var(--neu-in-soft); }
+
+    /* ==================== MODULE 3: SEPARATED UPLOAD CAPSULE (EXACT REFERENCE BOTTOM!) ==================== */
+    .neu-capsule {
+      background: var(--shell);
+      border-radius: 30px;
+      padding: 12px 14px;
+      box-shadow: var(--neu-out);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .upload-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .upload-well {
+      flex: 1;
+      height: 52px;
+      border-radius: 999px;
+      background: var(--well);
+      box-shadow: var(--neu-in);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      cursor: pointer;
+      color: var(--ink-soft);
+      font-size: 13.5px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      transition: all .15s;
+      padding: 0 16px;
+    }
+    .upload-well:hover, .upload-well.over {
+      color: var(--ink);
+      background: var(--well-deep);
+      outline: 1.5px dashed var(--accent);
+      outline-offset: -3px;
+    }
+    .upload-action-circle {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: none;
+      background: var(--well);
+      box-shadow: var(--neu-in-soft);
+      color: var(--ink-soft);
+      font-size: 15px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      position: relative;
+      transition: transform .22s var(--ease-pop), box-shadow .2s ease, color .18s ease;
+    }
+    .upload-action-circle:hover { color: var(--burgundy); box-shadow: var(--neu-out-sm); transform: scale(1.06); }
+    .upload-action-circle:active { transform: scale(0.94); box-shadow: var(--neu-in-soft); }
+    .upload-action-circle.synced { color: var(--ok); }
+    .upload-action-circle.syncing svg { animation: spin .9s linear infinite; }
+    .sync-badge {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ok);
+      box-shadow: 0 0 0 2px var(--shell);
+    }
+    .sync-meta-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 0 6px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--muted);
+    }
+    .sync-link {
+      color: var(--ok);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .sync-link:hover { text-decoration: underline; }
+
+    /* Uploaded Preview Strip inside Capsule */
+    .media-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 2px 2px 4px;
+    }
+    .thumb-card {
+      flex: 0 0 68px;
+      background: var(--well);
+      border-radius: 12px;
+      padding: 4px;
+      box-shadow: var(--neu-in-soft);
+      position: relative;
+    }
+    .thumb-card img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+      cursor: zoom-in;
+    }
+    .thumb-del {
+      position: absolute;
+      top: 2px; right: 2px;
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(24,24,27,0.75);
+      color: #fff;
+      font-size: 10px;
+      cursor: pointer;
+      display: grid; place-items: center;
+    }
+    .video-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--well);
+      box-shadow: var(--neu-in-soft);
+      border-radius: 16px;
+      padding: 8px;
+      width: 100%;
+    }
+    .video-pill video {
+      width: 78px;
+      height: 112px;
+      object-fit: cover;
+      border-radius: 10px;
+      background: #111;
+    }
+
+    /* Ultra-discreet Hidden Emergency Trigger */
+    .secret-row {
+      display: flex;
+      justify-content: center;
+      padding-top: 2px;
+    }
+    .secret-btn {
+      background: transparent;
+      border: none;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--muted);
+      opacity: 0.55;
+      cursor: pointer;
+      padding: 4px 10px;
+      border-radius: 999px;
+      transition: all .15s;
+    }
+    .secret-btn:hover {
+      opacity: 1;
+      color: var(--accent);
+      background: rgba(255,255,255,0.45);
+    }
+
+    /* ==================== BOTTOM DOTS PAGINATION ==================== */
+    .dots-bar-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding-top: 6px;
+    }
+    .dots-capsule {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--shell);
+      box-shadow: var(--neu-out-sm);
+    }
+    .dot-btn {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      border: none;
+      background: #c2c2ca;
+      box-shadow: inset 1.5px 1.5px 3px rgba(130,132,145,0.5), inset -1px -1px 2px rgba(255,255,255,0.8);
+      cursor: pointer;
+      transition: width .34s var(--ease-pop), background .22s ease, transform .22s var(--ease-pop), box-shadow .22s ease;
+    }
+    .dot-btn:hover { background: #8e8e98; transform: scale(1.18); }
+    .dot-btn.active {
+      width: 32px;
+      background: var(--burgundy);
+      box-shadow: 0 3px 10px rgba(142, 27, 49, 0.34);
+    }
+    .mobile-arrows {
+      display: none;
+      gap: 12px;
+    }
+    @media (max-width: 980px) {
+      .mobile-arrows { display: flex; }
+      .mobile-arrows .nav-arrow { display: grid; width: 40px; height: 40px; font-size: 16px; }
+    }
+    .dots-hint {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+    .footer-refs {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+    .ref-capsule {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--shell);
+      box-shadow: var(--neu-out-sm);
+      color: var(--ink);
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      transition: transform .22s var(--ease-pop), color .18s ease, box-shadow .18s ease;
+    }
+    .ref-capsule:hover {
+      transform: translateY(-1.5px);
+      color: var(--burgundy);
+    }
+    .ref-capsule:active {
+      box-shadow: var(--neu-in-soft);
+      transform: scale(0.97);
+    }
+    .ref-pin-badge {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--burgundy);
+      color: #fff;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+    }
+    .ref-edit-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: none;
+      background: var(--shell);
+      box-shadow: var(--neu-out-sm);
+      color: var(--muted);
+      font-size: 11px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: transform .2s var(--ease-pop), color .18s ease;
+    }
+    .ref-edit-btn:hover { color: var(--ink); transform: scale(1.06); }
+    .ref-edit-btn:active { box-shadow: var(--neu-in-soft); }
+
+    /* ==================== MODALS (ANIMATED) ==================== */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(24, 24, 27, 0.36);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .24s ease;
+    }
+    .modal-bg.open { opacity: 1; pointer-events: auto; }
+    .modal-box {
+      background: var(--shell);
+      border-radius: 30px;
+      padding: 24px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 86vh;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 24px 60px rgba(24, 24, 27, 0.28), inset 1.5px 1.5px 2px rgba(255,255,255,0.85);
+      transform: translateY(14px) scale(0.96);
+      transition: transform .3s var(--ease-spring);
+    }
+    .modal-bg.open .modal-box { transform: translateY(0) scale(1); }
+
+    /* Cloud Modal Tabs & Fields */
+    .cloud-tabs {
+      display: inline-flex;
+      background: var(--well);
+      box-shadow: var(--neu-in-soft);
+      border-radius: 999px;
+      padding: 4px;
+      gap: 4px;
+      align-self: flex-start;
+    }
+    .cloud-tab {
+      border: none;
+      background: transparent;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      cursor: pointer;
+      transition: all .2s ease;
+    }
+    .cloud-tab.active {
+      background: var(--shell);
+      color: var(--ink);
+      box-shadow: var(--neu-out-sm);
+    }
+    .cloud-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .cloud-field label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .neu-input {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      background: var(--well);
+      box-shadow: var(--neu-in);
+      padding: 11px 14px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink);
+    }
+    .neu-input:focus { outline: 1px solid var(--burgundy-ring); }
+    .cloud-hint {
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--ink-soft);
+      background: var(--well);
+      box-shadow: var(--neu-in-soft);
+      border-radius: 16px;
+      padding: 12px 14px;
+    }
+    .cloud-toggle {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 12.5px;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .pill-btn.burgundy { background: var(--burgundy); color: #fff; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+    .modal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .modal-title {
+      font-family: var(--font-wide);
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .modal-pre {
+      background: var(--well);
+      box-shadow: var(--neu-in);
+      border-radius: 18px;
+      padding: 16px;
+      white-space: pre-wrap;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--ink);
+      overflow-y: auto;
+      flex: 1;
+    }
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .pill-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--shell);
+      box-shadow: var(--neu-out-sm);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .pill-btn:active { box-shadow: var(--neu-in-soft); }
+    .pill-btn.dark { background: var(--ink); color: #fff; }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(18, 18, 22, 0.82);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 90vw; max-height: 86vh; border-radius: 18px; }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 90;
+      background: var(--ink);
+      color: #fff;
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-size: 12px;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: all .2s;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .hidden-input { display: none; }
+  </style>
+</head>
+<body>
+  <div class="viewport">
+    <!-- TOP MINIMAL HEADER -->
+    <header class="top-strip">
+      <div class="brand-mark">
+        <span class="brand-word">twiglles</span>
+        <span class="brand-sep"></span>
+        <span class="week-readout" id="weekLabel">WEEK 01 · 23–28 ДЕК 2026</span>
+      </div>
+      <div class="top-meta">
+        <button type="button" class="cloud-pill" id="cloudPillBtn" onclick="openCloudModal()" title="Подключить Google Диск или Яндекс Диск">
+          <span class="cloud-dot"></span>
+          <span id="cloudPillText">Диск: не подключён</span>
+        </button>
+        <span class="micro-pill">1 КАРТОЧКИ + 1 REELS</span>
+      </div>
+    </header>
+
+    <!-- CENTER STAGE: LEFT ARROW · 2 POSTS · RIGHT ARROW -->
+    <div class="stage-row">
+      <button type="button" class="nav-arrow" id="prevWeekBtn" title="Предыдущая неделя (←)">‹</button>
+      <main class="two-col" id="weekGrid"></main>
+      <button type="button" class="nav-arrow" id="nextWeekBtn" title="Следующая неделя (→)">›</button>
+    </div>
+
+    <!-- BOTTOM PAGINATION DOTS -->
+    <footer class="dots-bar-wrap">
+      <div class="mobile-arrows">
+        <button type="button" class="nav-arrow" onclick="shiftWeek(-1)">‹</button>
+        <button type="button" class="nav-arrow" onclick="shiftWeek(1)">›</button>
+      </div>
+      <div class="dots-capsule" id="dotsCapsule"></div>
+      <div class="footer-refs">
+        <a class="ref-capsule" id="pinterestRefLink" href="https://pin.it/41ljCPFNM" target="_blank" rel="noopener" onclick="handlePinterestClick(event)">
+          <span class="ref-pin-badge">P</span>
+          <span id="pinterestRefText">Референсы · Pinterest (ИИ-доска) ↗</span>
+        </a>
+        <button type="button" class="ref-edit-btn" title="Указать ссылку на Pinterest-доску" onclick="editPinterestLink()">✎</button>
+      </div>
+      <div class="dots-hint" id="dotsHint">Неделя 1 из 4 · Стрелки ← → переключают недели · Блоки ⋮⋮ перетаскиваются</div>
+    </footer>
+  </div>
+
+  <!-- CLOUD SYNC MODAL (GOOGLE DRIVE + YANDEX DISK) -->
+  <div class="modal-bg" id="cloudModal" onclick="closeCloudModal()">
+    <div class="modal-box" style="max-width:580px;" onclick="event.stopPropagation()">
+      <div class="modal-top">
+        <div class="modal-title">Дублирование на Диск (текст + PNG/видео)</div>
+        <button type="button" class="round-btn" onclick="closeCloudModal()">✕</button>
+      </div>
+
+      <div class="cloud-tabs">
+        <button type="button" class="cloud-tab active" id="tabGdrive" onclick="selectCloudProvider('gdrive')">Google Диск</button>
+        <button type="button" class="cloud-tab" id="tabYadisk" onclick="selectCloudProvider('yadisk')">Яндекс Диск</button>
+      </div>
+
+      <div id="panelGdrive" style="display:flex;flex-direction:column;gap:12px;">
+        <div class="cloud-hint">
+          <strong>Рекомендуется для GitHub Pages:</strong> вставьте URL веб-приложения Google Apps Script (файл <code>google_drive_webhook.gs</code>). Токены в браузере не нужны — команда нажимает кнопку облака на карточке, и на вашем Google Диске автоматически создаётся папка недели с текстом и PNG.
+        </div>
+        <div class="cloud-field">
+          <label>Google Apps Script Web App URL</label>
+          <input type="url" class="neu-input" id="gdriveUrlInput" placeholder="https://script.google.com/macros/s/.../exec" />
+        </div>
+        <div class="cloud-field">
+          <label>Корневая папка на Google Диске</label>
+          <input type="text" class="neu-input" id="gdriveFolderInput" placeholder="Twiglles_AI_Content_Plan" />
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="pill-btn" onclick="copyAppsScriptCode()">Скопировать скрипт для Apps Script</button>
+        </div>
+      </div>
+
+      <div id="panelYadisk" style="display:none;flex-direction:column;gap:12px;">
+        <div class="cloud-hint">
+          <strong>Прямой REST API Яндекс Диска:</strong> поддерживает загрузку любых PNG и тяжёлых видео Reels прямо с GitHub Pages. OAuth-токен сохраняется <strong>только локально в вашем браузере</strong> и никогда не попадает в репозиторий GitHub.
+        </div>
+        <div class="cloud-field">
+          <label>OAuth-токен Яндекс Диска</label>
+          <input type="password" class="neu-input" id="yadiskTokenInput" placeholder="y0_AgAAAA..." />
+        </div>
+        <div class="cloud-field">
+          <label>Корневая папка на Яндекс Диске</label>
+          <input type="text" class="neu-input" id="yadiskFolderInput" placeholder="disk:/Twiglles_AI_Content_Plan" />
+        </div>
+      </div>
+
+      <label class="cloud-toggle">
+        <input type="checkbox" id="cloudAutoSync" />
+        <span>Автоматически дублировать пост на Диск при перетаскивании файлов</span>
+      </label>
+
+      <div class="modal-actions">
+        <button type="button" class="pill-btn" onclick="syncCurrentWeekToCloud()">Синхронизировать эту неделю</button>
+        <button type="button" class="pill-btn burgundy" onclick="saveCloudSettings()">Сохранить настройки</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- EMERGENCY BACKUP MODAL -->
+  <div class="modal-bg" id="emModal" onclick="closeEmergency()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div class="modal-top">
+        <div class="modal-title" id="emTitle">Резерв главреда</div>
+        <button type="button" class="round-btn" onclick="closeEmergency()">✕</button>
+      </div>
+      <pre class="modal-pre" id="emPre"></pre>
+      <div class="modal-actions">
+        <button type="button" class="pill-btn" onclick="copyCurrentEmergency()">Скопировать текст</button>
+        <button type="button" class="pill-btn dark" onclick="applyCurrentEmergency()">Подставить в окно автора →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lightboxImg" src="" alt="PNG preview" />
+  </div>
+
+  <div class="toast" id="toast">Сохранено</div>
+
+  <script>
+    const STORAGE_KEY = 'twiglles_minimal_weekly_plan_v2';
+    const CLOUD_KEY = 'twiglles_cloud_sync_cfg_v1';
+    const PINTEREST_KEY = 'twiglles_pinterest_board_url_v1';
+    const DEFAULT_PINTEREST_URL = 'https://pin.it/41ljCPFNM';
+
+    const APPS_SCRIPT_TEMPLATE = `function doPost(e) {
+  try {
+    var data = JSON.parse(e.postData.contents);
+    var rootName = data.rootFolder || 'Twiglles_AI_Content_Plan';
+    var root = getOrCreateFolder_(DriveApp.getRootFolder(), rootName);
+    var weekDir = getOrCreateFolder_(root, sanitize_(data.weekLabel || 'Week'));
+    var postDir = getOrCreateFolder_(weekDir, sanitize_((data.code || 'POST') + '_' + (data.title || '').slice(0, 42)));
+
+    var textBody = [
+      'ПОСТ: ' + (data.code || '') + ' (' + (data.format || '') + ' · ' + (data.priority || '') + ')',
+      'ТЕМА: ' + (data.title || ''),
+      'ДЕДЛАЙН ГЛАВРЕДУ: ' + (data.editorDeadline || ''),
+      'ДЕДЛАЙН АВТОРУ: ' + (data.authorDeadline || ''),
+      'ДАТА ВЫХОДА: ' + (data.publishDate || ''),
+      '',
+      '--- СМЫСЛ / БРИФ ---',
+      data.idea || '',
+      '',
+      '--- ТЕКСТ АВТОРА ---',
+      data.authorText || '(пока не заполнен)',
+      '',
+      '--- РЕЗЕРВ ГЛАВРЕДА ---',
+      data.fallbackText || ''
+    ].join('\\n');
+
+    upsertFile_(postDir, 'post_text.txt', Utilities.newBlob(textBody, 'text/plain; charset=utf-8', 'post_text.txt'));
+
+    var files = data.files || [];
+    for (var i = 0; i < files.length; i++) {
+      var f = files[i];
+      if (!f.base64) continue;
+      var bytes = Utilities.base64Decode(f.base64);
+      var blob = Utilities.newBlob(bytes, f.mimeType || 'application/octet-stream', f.name || ('file_' + (i + 1)));
+      upsertFile_(postDir, blob.getName(), blob);
+    }
+
+    return ContentService
+      .createTextOutput(JSON.stringify({ ok: true, folderUrl: postDir.getUrl(), filesSaved: files.length + 1 }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService
+      .createTextOutput(JSON.stringify({ ok: false, error: String(err) }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}
+
+function getOrCreateFolder_(parent, name) {
+  var it = parent.getFoldersByName(name);
+  return it.hasNext() ? it.next() : parent.createFolder(name);
+}
+
+function upsertFile_(folder, name, blob) {
+  var it = folder.getFilesByName(name);
+  while (it.hasNext()) { it.next().setTrashed(true); }
+  return folder.createFile(blob);
+}
+
+function sanitize_(s) {
+  return String(s).replace(/[\\\\/:*?"<>|]/g, '_').trim();
+}`;
+
+    // Shifted realistic deadlines starting from Dec 21, 2026 (4 weeks = 8 posts: 1 Cards + 1 Reels per week)
+    const DEFAULT_WEEKS = [
+      {
+        weekNum: 1,
+        label: 'WEEK 01 · 23–28 ДЕК 2026',
+        posts: [
+          {
+            id: 'w1-cards',
+            code: 'C.01',
+            format: 'cards',
+            priority: 'P0',
+            editorDeadline: '2026-12-23',
+            publishDate: '2026-12-25',
+            authorDeadline: '2026-12-22',
+            title: 'Что такое MCP («USB-C для ИИ») — как касса и CRM подключаются к ChatGPT',
+            idea: 'Объясняем главный техтренд без жаргона: вместо выгрузок Excel кофейни, салоны и отели подключают Claude и ChatGPT напрямую к живой кассе (Square MCP) и броням (Yanolja MCP). 6 слайдов + шаги 1–4.',
+            links: [
+              { label: 'Square MCP', url: 'https://squareup.com/us/en/press/introducing-squaremates' },
+              { label: 'Yanolja MCP', url: 'https://www.prnewswire.com/apac/news-releases/yanolja-launches-ycs-api-and-introduces-mcp-module-to-simplify-hotel-platform-connections-302954036.html' }
+            ],
+            authorText: '',
+            moduleOrder: ['brief', 'author', 'upload'],
+            fallbackText: `=== ГОТОВЫЕ КАРТОЧКИ (6 СЛАЙДОВ · EN + RU) ===
+
+СЛАЙД 1: WHAT IS MCP AND WHY YOUR POS NOW TALKS TO CHATGPT / Что такое MCP и зачем вашей кассе прямой доступ к ChatGPT
+СЛАЙД 2: MCP (Model Context Protocol) is basically a USB-C port for AI — plug Claude or ChatGPT straight into your CRM, register, and calendar. / MCP — это USB-C для нейросетей: вместо копипаста таблиц вы подключаете ИИ напрямую к CRM, кассе и календарю.
+СЛАЙД 3: No more manual Excel exports · One prompt instead of 5 tabs · Full OAuth control. / Никаких выгрузок в Excel · Один запрос вместо 5 вкладок · Контроль доступа через OAuth.
+СЛАЙД 4: 1) Square MCP Server (кофейни и салоны США) · 2) Yanolja Cloud MCP (отели в 170+ странах).
+СЛАЙД 5 (Шаги 1–2): Проверить официальный MCP у сервиса → Settings → Connectors → вставить URL.
+СЛАЙД 6 (Шаги 3–4): Войти через OAuth (read-only) → спросить «Какие 20 постоянников не заходили 45 дней?».
+
+=== CAPTION (EN → RU · 0 ХЕШТЕГОВ) ===
+
+Copy-pasting spreadsheets into ChatGPT is officially over🤭
+
+Model Context Protocol (MCP) works like a universal USB-C cable between AI and your actual business software. Platforms like Square and Yanolja now let cafes, salons, and boutique hotels plug Claude or ChatGPT straight into live register data and bookings.
+
+Swipe through the carousel to see how MCP works and how to connect your first tool safely.
+
+We figure it out. You put it to work👀
+
+Копипастить таблицы в ChatGPT больше не нужно🤭
+
+Model Context Protocol (MCP) работает как универсальный USB-C кабель между нейросетью и рабочими программами бизнеса. Square и Yanolja уже позволяют кофейням, салонам и отелям подключать Claude и ChatGPT напрямую к живой кассе и броням.
+
+Листайте карусель, чтобы понять, как устроен MCP и как безопасно подключить первый инструмент.
+
+Мы разбираемся, вы внедряете👀`
+          },
+          {
+            id: 'w1-reels',
+            code: 'R.01',
+            format: 'reels',
+            priority: 'P0',
+            editorDeadline: '2026-12-26',
+            publishDate: '2026-12-28',
+            authorDeadline: '2026-12-25',
+            title: 'Ресторан доставки по промпту за $10/мес (Wonder Create) + Sweetgreen в ChatGPT',
+            idea: 'Виральный хук («ресторан дешевле Netflix»): Wonder собирает бренд и меню по промпту на робокухнях без аренды, а Sweetgreen открыла меню прямо внутри ChatGPT и Claude. Стиль @anarbachoo (говорящая голова + коллаж).',
+            links: [
+              { label: 'Inc. Wonder', url: 'https://www.inc.com/jennifer-conrad/wonder-unveils-ai-powered-restaurant-builder-as-marc-lore-pushes-toward-a-fully-automated-food-business/91437793' },
+              { label: 'Sweetgreen', url: 'https://www.qsrmagazine.com/news/sweetgreen-launches-agentic-ordering-through-claude-and-chatgpt/' }
+            ],
+            authorText: '',
+            moduleOrder: ['brief', 'author', 'upload'],
+            fallbackText: `=== ГОТОВЫЙ СЦЕНАРИЙ REELS (55 СЕК · @ANARBACHOO) ===
+
+[0:00–0:05] «Как открыть реальный ресторан доставки за $10 в месяц — без аренды, поваров и своей кухни?» / "How do you open a real delivery restaurant for $10 a month — zero rent, zero kitchen?"
+[0:05–0:28] Wonder Create в США: пишешь промпт → ИИ собирает логотип и меню из 130+ ингредиентов → готовят робокухни Infinite Makeline, доставляют Grubhub/Seamless → тебе доля с заказа.
+[0:28–0:42] Твист: Sweetgreen перевела живое меню в ChatGPT и Claude — гость просит «обед до 600 ккал без молочки» и собирает корзину прямо в чате.
+[0:42–0:55] Вывод: офлайн-бизнес становится софтом — выигрывают те, чьё меню понятно и людям, и нейросетям.
+
+=== CAPTION (EN → RU) ===
+
+Opening a restaurant now costs less than a Netflix subscription🤭
+
+Wonder Create lets founders and creators build a delivery restaurant from a prompt starting at $10/mo per location while Wonder handles the robotic kitchen and delivery. Meanwhile, Sweetgreen plugged live menus straight into ChatGPT and Claude.
+
+Restaurants are quietly turning into software👀
+
+Открыть ресторан теперь стоит дешевле подписки на Netflix🤭
+
+Wonder Create позволяет собрать ресторан доставки по промпту от $10/мес за локацию — готовку на робокухне и доставку берёт на себя Wonder. А Sweetgreen уже подключила живое меню напрямую к ChatGPT и Claude.
+
+Рестораны тихо превращаются в софт👀`
+          }
+        ]
+      },
+      {
+        weekNum: 2,
+        label: 'WEEK 02 · 30 ДЕК — 6 ЯНВ 2027',
+        posts: [
+          {
+            id: 'w2-cards',
+            code: 'C.02',
+            format: 'cards',
+            priority: 'P0',
+            editorDeadline: '2026-12-30',
+            publishDate: '2027-01-03',
+            authorDeadline: '2026-12-29',
+            title: '4 локальных бизнеса, где ИИ реально отбивается (+ урок ВкусВилла против ИИ-слопа)',
+            idea: 'Закрываем скепсис про «пластиковые картинки»: Petpooja (авто стоп-лист по чекам), Esselunga (>1000 камер без приложений), Squaremates (графики смен и возврат гостей) и ВкусВилл («Это не ИИ, это ВВ» + сканер составов).',
+            links: [
+              { label: 'Petpooja', url: 'https://www.hindustantimes.com/genesis/petpoojas-ai-inventory-agent-updates-restaurant-stock-with-every-sale-101796016175876.html' },
+              { label: 'ВкусВилл', url: 'https://vc.ru/vkusvill/3196037-vkusvill-kampaniya-o-nastoyashchikh-produktakh' }
+            ],
+            authorText: '',
+            moduleOrder: ['brief', 'author', 'upload'],
+            fallbackText: `=== ГОТОВЫЕ КАРТОЧКИ (6 СЛАЙДОВ · EN + RU) ===
+
+СЛАЙД 1: 4 LOCAL BUSINESSES WHERE AI ACTUALLY PAYS OFF / 4 локальных бизнеса, где ИИ реально приносит деньги
+СЛАЙД 2: 1 · Petpooja (Индия) — автосписание сырья с каждым чеком + авто стоп-лист на доставках.
+СЛАЙД 3: 2 · Esselunga laESSE (Милан) — >1000 CV-камер и умные полки, без приложений, оплата быстрее на 30%.
+СЛАЙД 4: 3 · Squaremates (США) — ИИ внутри кассы собирает смены под ФОТ и возвращает «уснувших» постоянников.
+СЛАЙД 5: 4 · ВкусВилл (Россия) — отказ от фейковых ИИ-фото еды + сканер составов «Проверь СостаВВ» и LLM по отзывам.
+СЛАЙД 6: THE 2027 RULE — прячьте ИИ «за прилавок» (склад, лиды, возврат), а снаружи оставляйте живой бренд.
+
+=== CAPTION (EN → RU) ===
+
+Most businesses still use AI to make weird plastic photos for social media🫣
+
+The smartest local shops do the exact opposite: keep the brand 100% human outside and hide AI under the hood — inside inventory, checkout queues, and retention. Swipe through 4 real deployments from the US, Italy, India, and Russia.
+
+Just remember: customers love real service, not AI slop🤪
+
+Большинство компаний до сих пор рисуют в ИИ «пластиковые» картинки для соцсетей🫣
+
+Самые сильные локальные бизнесы делают наоборот: оставляют бренд живым снаружи и прячут ИИ «под капот» — в склад, очереди и возврат гостей. Листайте 4 реальных кейса из США, Италии, Индии и России.
+
+Клиенты любят живой сервис, а не ИИ-слоп🤪`
+          },
+          {
+            id: 'w2-reels',
+            code: 'R.02',
+            format: 'reels',
+            priority: 'P1',
+            editorDeadline: '2027-01-04',
+            publishDate: '2027-01-06',
+            authorDeadline: '2027-01-03',
+            title: 'Чат-бот vs ИИ-агент vs Скилл (SKILL.md) — за 50 секунд объясняем разницу',
+            idea: 'Минималистичный high-tech моушн в стиле @elevenlabs (чёрно-белые смены сцен, 3D-сфера, кривые Безье, glassmorphism UI): снимаем путаницу, за что бизнес реально платит в 2027.',
+            links: [
+              { label: 'Agent Skills', url: 'https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview' },
+              { label: 'Pexels 3D', url: 'https://www.pexels.com/video/dynamic-abstract-red-sphere-in-futuristic-space-33156930/' }
+            ],
+            authorText: '',
+            moduleOrder: ['brief', 'author', 'upload'],
+            fallbackText: `=== ГОТОВЫЙ СЦЕНАРИЙ REELS (48 СЕК · МОУШН @ELEVENLABS) ===
+
+[0:00–0:08 · Dark] "Most owners think they use AI agents — they're still talking to a chatbot." / «Думают, что работают с агентом — а всё ещё с чат-ботом.»
+[0:08–0:18 · Light] "A chatbot only answers. You still do all the clicking." / «Чат-бот только отвечает. Кнопки всё равно нажимаете вы.»
+[0:18–0:30 · Dark] "An AI agent acts — checks CRM, books the slot, updates your register." / «ИИ-агент действует сам: проверяет CRM, бронирует слот, обновляет кассу.»
+[0:30–0:42 · Light] "A Skill (SKILL.md) is the playbook folder with your company rules." / «А скилл — это папка с вашими регламентами, чтобы агент работал по вашим правилам.»
+[0:42–0:48 · Dark] "Chatbots talk. Agents act. Skills teach them your business."
+
+=== CAPTION (EN → RU) ===
+
+Everyone is selling "AI agents" right now — half of them are just prompts in a trench coat🤭
+
+A chatbot talks. An AI agent acts. A Skill (SKILL.md) teaches that agent your exact company rules.
+
+We figure it out. You put it to work👀
+
+Сейчас все продают «ИИ-агентов» — и половина из них просто промпт в плаще🤭
+
+Чат-бот говорит. ИИ-агент действует. А скилл (SKILL.md) учит агента регламентам вашей компании.
+
+Мы разбираемся, вы внедряете👀`
+          }
+        ]
+      },
+      {
+        weekNum: 3,
+        label: 'WEEK 03 · 8–13 ЯНВ 2027',
+        posts: [
+          {
+            id: 'w3-cards',
+            code: 'C.03',
+            format: 'cards',
+            priority: 'P1',
+            editorDeadline: '2027-01-08',
+            publishDate: '2027-01-10',
+            authorDeadline: '2027-01-07',
+            title: 'Что такое AI Skills (SKILL.md) и как за 10 минут обучить ИИ регламентам бизнеса',
+            idea: 'Пошаговый туториал 1–4 в стиле Geo-sleuth: как перестать заново объяснять контекст в каждом чате и упаковать 1 повторяемую рутину (ответы на отзывы, сверка накладных) в папку со SKILL.md.',
+            links: [
+              { label: 'GitHub skills', url: 'https://github.com/anthropics/skills' },
+              { label: 'Docs', url: 'https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview' }
+            ],
+            authorText: '',
+            moduleOrder: ['brief', 'author', 'upload'],
+            fallbackText: `=== ГОТОВЫЕ КАРТОЧКИ (6 СЛАЙДОВ · EN + RU) ===
+
+СЛАЙД 1: STOP REPEATING PROMPTS — USE AI SKILLS / Хватит заново объяснять ИИ правила: как работают AI Skills
+СЛАЙД 2: Папка со SKILL.md подгружается автоматически только под нужную задачу — экономит токены и держит стандарты.
+СЛАЙД 3 (Шаги 1–2): Создать папку + SKILL.md → прописать роль, чеклист и стоп-слова.
+СЛАЙД 4 (Шаги 3–4): Подключить в Claude Settings → Skills → запускать под задачу.
+СЛАЙД 5: 3 готовых скилла для бизнеса — ответы на отзывы, сверка накладных, передача смен.
+СЛАЙД 6: WRITE IT ONCE. RUN IT FOREVER.
+
+=== CAPTION (EN → RU) ===
+
+Re-explaining your brand tone to ChatGPT every Monday is a silent tax on your time🫣
+
+Drop one SKILL.md playbook into a folder and Claude loads it automatically whenever that task comes up. Swipe to build your first skill in 10 minutes.
+
+Каждый понедельник заново объяснять ИИ тон вашего бренда — тихий налог на время🫣
+
+Положите один файл SKILL.md в папку, и Claude подгрузит его сам под нужную задачу. Листайте инструкцию на 10 минут.`
+          },
+          {
+            id: 'w3-reels',
+            code: 'R.03',
+            format: 'reels',
+            priority: 'P1',
+            editorDeadline: '2027-01-11',
+            publishDate: '2027-01-13',
+            authorDeadline: '2027-01-10',
+            title: 'Антикейс из Лондона: почему рестораны банят ИИ-ботов бронирования (Bouchon Racine vs Meta Muse)',
+            idea: 'Конфликтный антикейс: совладелец культового бистро раскусил голосового бота по телефону и запретил звонить, Resy банит ботов из-за no-shows. Урок: ИИ в бэк-офис, живой сервис гостям.',
+            links: [
+              { label: 'The Guardian', url: 'https://www.theguardian.com/business/2026/nov/28/ai-bots-wreak-havoc-uk-restaurant-bookings-meta-muse' },
+              { label: '@bouchonracine', url: 'https://www.instagram.com/bouchonracine/' }
+            ],
+            authorText: '',
+            moduleOrder: ['brief', 'author', 'upload'],
+            fallbackText: `=== ГОТОВЫЙ СЦЕНАРИЙ REELS (52 СЕК · @ANARBACHOO) ===
+
+[0:00–0:06] «Почему знаменитое бистро в Лондоне объявило войну голосовым ИИ-ботам от Meta?»
+[0:06–0:22] В Bouchon Racine позвонил слишком вежливый «гость» — владелец раскусил нейросеть и запретил ей звонить снова.
+[0:22–0:38] Боты бронируют 5 ресторанов про запас → гости не приходят → пустые столы и убытки → Resy начала банить ботов.
+[0:38–0:52] Урок: люди мгновенно чувствуют фальшь. Автоматизируйте бэк-офис, а с гостями общайтесь честно.
+
+=== CAPTION (EN → RU) ===
+
+Turns out people don't want to talk to a robot pretending to be human🤪
+
+London's Bouchon Racine banned an AI voice bot trying to book a table, and Resy is blocking bots over rising no-shows. Automate the back office, not human trust.
+
+Оказалось, людям не нравится общаться с роботом, который притворяется человеком🤪
+
+Лондонское бистро Bouchon Racine забанило голосового ИИ-бота при бронировании, а Resy блокирует ботов из-за неявок. Автоматизируйте бэк-офис, а не доверие гостей.`
+          }
+        ]
+      },
+      {
+        weekNum: 4,
+        label: 'WEEK 04 · 15–20 ЯНВ 2027',
+        posts: [
+          {
+            id: 'w4-cards',
+            code: 'C.04',
+            format: 'cards',
+            priority: 'P2',
+            editorDeadline: '2027-01-15',
+            publishDate: '2027-01-17',
+            authorDeadline: '2027-01-14',
+            title: 'GEO вместо SEO: как попасть в рекомендации ChatGPT (OpenAI Business Hub) + Papa John’s',
+            idea: '15-минутный чеклист настройки профиля компании в chatgpt.com/business-hub с аналитикой упоминаний за 7/28 дней + первый в Британии заказ пиццы ИИ-агентом со счёта без карты.',
+            links: [
+              { label: 'TechCrunch Hub', url: 'https://techcrunch.com/2026/11/10/openai-rolls-out-new-business-profiles-making-chatgpt-just-a-little-bit-more-like-google/' },
+              { label: 'Papa John’s UK', url: 'https://www.theguardian.com/business/2026/nov/27/ai-agent-cardless-transaction-pizza-papa-john-uk-fca-truelayer' }
+            ],
+            authorText: '',
+            moduleOrder: ['brief', 'author', 'upload'],
+            fallbackText: `=== ГОТОВЫЕ КАРТОЧКИ (6 СЛАЙДОВ · EN + RU) ===
+
+СЛАЙД 1: GEO IS THE NEW GOOGLE MAPS FOR LOCAL BUSINESS / GEO вместо SEO: как попасть в рекомендации ChatGPT
+СЛАЙД 2: OpenAI открыла chatgpt.com/business-hub — верификация компании и аналитика рекомендаций за 7 и 28 дней.
+СЛАЙД 3–4 (Шаги 1–4): Подтвердить права → выложить структурированный прайс → поддерживать живые отзывы → трекать переходы.
+СЛАЙД 5: Кейс Papa John's UK + TrueLayer — ИИ-агент впервые оплатил пиццу со счёта через Open Banking без карты.
+СЛАЙД 6: IF AI CAN'T READ YOUR MENU, YOU'RE INVISIBLE.
+
+=== CAPTION (EN → RU) ===
+
+Google Maps just got real competition inside ChatGPT👀
+
+OpenAI rolled out Business Hub with 7-day and 28-day referral tracking, while in the UK an AI agent completed its first cardless pizza payment at Papa John's. Swipe through the 15-minute GEO checklist.
+
+У Google Карт появился конкурент прямо внутри ChatGPT👀
+
+OpenAI запустила Business Hub с аналитикой упоминаний за 7 и 28 дней, а в Британии ИИ-агент уже оплатил пиццу Papa John's со счёта без карты. Листайте 15-минутный чеклист по GEO.`
+          },
+          {
+            id: 'w4-reels',
+            code: 'R.04',
+            format: 'reels',
+            priority: 'P2',
+            editorDeadline: '2027-01-18',
+            publishDate: '2027-01-20',
+            authorDeadline: '2027-01-17',
+            title: 'Офлайн-ИИ в деле: роборука FamilyMart (−70% труда) + физический NFC-штамп PunchPass',
+            idea: 'Два масштаба автоматизации в офлайне: роборука TX GHOST за холодильниками в Японии (для сетей) и бюджетная NFC-печать без батареек PunchPass в Австралии (для одной кофейни). Моушн @elevenlabs.',
+            links: [
+              { label: 'FamilyMart', url: 'https://www.brandinginasia.com/familymart-to-install-drink-restocking-robots-from-telexistence/' },
+              { label: 'punchpass.app', url: 'https://www.punchpass.app/' }
+            ],
+            authorText: '',
+            moduleOrder: ['brief', 'author', 'upload'],
+            fallbackText: `=== ГОТОВЫЙ СЦЕНАРИЙ REELS (48 СЕК · МОУШН @ELEVENLABS) ===
+
+[0:00–0:10] Автоматизация вышла из браузера за прилавки — сразу в двух разных бюджетах.
+[0:10–0:24] Сеть FamilyMart в Японии выводит в серию роборук TX GHOST: 24/7 выкладка напитков по данным продаж, −70% ручной рутины.
+[0:24–0:38] Малый бизнес: кофейни Австралии ставят PunchPass — физическую NFC-печать без батареек (1 касание = цифровой штамп через App Clip, без скачки приложения).
+[0:38–0:48] Крупные сети автоматизируют руки. Локальные точки — чистый сбор данных визитов под ИИ-удержание.
+
+=== CAPTION (EN → RU) ===
+
+Offline tech isn't just for billion-dollar chains anymore👀
+
+FamilyMart is deploying TX GHOST robots (−70% restocking labor), while independent cafes in Australia replace paper cards with PunchPass — a battery-free NFC counter stamp that feeds clean repeat-visit data.
+
+Офлайн-технологии больше не только для миллиардных сетей👀
+
+FamilyMart внедряет роборук TX GHOST (−70% ручной выкладки), а независимые кофейни Австралии меняют бумажные карточки на NFC-штамп PunchPass без батареек — чистая база визитов в одно касание.`
+          }
+        ]
+      }
+    ];
+
+    const mediaStore = {};
+    const syncState = {}; // postId -> { status: 'idle'|'syncing'|'ok'|'err', at, url, provider }
+    let weeks = loadData();
+    let cloudCfg = loadCloudCfg();
+    let currentWeek = 0;
+    let activeEmergencyPostId = null;
+    let navDirection = 'fade';
+
+    function loadCloudCfg() {
+      try {
+        const raw = localStorage.getItem(CLOUD_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return {
+        provider: 'gdrive',
+        gdriveUrl: '',
+        gdriveFolder: 'Twiglles_AI_Content_Plan',
+        yadiskToken: '',
+        yadiskFolder: 'disk:/Twiglles_AI_Content_Plan',
+        autoSync: false
+      };
+    }
+
+    function saveCloudCfg() {
+      try { localStorage.setItem(CLOUD_KEY, JSON.stringify(cloudCfg)); } catch (e) {}
+      updateCloudPill();
+    }
+
+    function isCloudReady() {
+      if (cloudCfg.provider === 'gdrive') return Boolean(cloudCfg.gdriveUrl && cloudCfg.gdriveUrl.startsWith('http'));
+      if (cloudCfg.provider === 'yadisk') return Boolean(cloudCfg.yadiskToken && cloudCfg.yadiskToken.trim().length > 8);
+      return false;
+    }
+
+    function updateCloudPill() {
+      const btn = document.getElementById('cloudPillBtn');
+      const txt = document.getElementById('cloudPillText');
+      if (!btn || !txt) return;
+      if (isCloudReady()) {
+        btn.classList.add('connected');
+        txt.textContent = cloudCfg.provider === 'gdrive' ? 'Google Диск · вкл' : 'Яндекс Диск · вкл';
+      } else {
+        btn.classList.remove('connected');
+        txt.textContent = 'Диск: подключить';
+      }
+    }
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length === DEFAULT_WEEKS.length) return parsed;
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_WEEKS));
+    }
+
+    function saveData() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(weeks)); } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(t._tm);
+      t._tm = setTimeout(() => t.classList.remove('show'), 1600);
+    }
+
+    function fmtShortDate(iso) {
+      if (!iso || !iso.includes('-')) return '--/--';
+      const [y, m, d] = iso.split('-');
+      return `${d}/${m}`;
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    function findPost(postId) {
+      for (const w of weeks) {
+        for (const p of w.posts) {
+          if (p.id === postId) return p;
+        }
+      }
+      return null;
+    }
+
+    function cyclePriority(postId) {
+      const p = findPost(postId);
+      if (!p) return;
+      p.priority = p.priority === 'P0' ? 'P1' : (p.priority === 'P1' ? 'P2' : 'P0');
+      saveData();
+      renderWeek();
+      showToast(`Приоритет: ${p.priority}`);
+    }
+
+    function renderModuleBrief(p, staggerIdx = 0) {
+      const isCards = p.format === 'cards';
+      return `
+        <div class="mod-unit" style="--stagger:${staggerIdx}" draggable="true" data-post="${p.id}" data-mod="brief">
+          <div class="neu-chassis">
+            <div class="display-well">
+              <div class="display-top">
+                <div>
+                  <div class="big-date">${fmtShortDate(p.editorDeadline)}</div>
+                  <div class="sub-time">
+                    <span class="dl-dot"></span>
+                    <span>ДЕДЛАЙН ГЛАВРЕДУ</span>
+                    <input type="date" class="date-trigger" value="${esc(p.editorDeadline)}" title="Изменить дедлайн главреду" onchange="updateField('${p.id}','editorDeadline',this.value,true)" />
+                  </div>
+                </div>
+                <div class="tech-circles">
+                  <button type="button" class="tech-circle prio-${p.priority}" title="Сменить важность (P0/P1/P2)" onclick="cyclePriority('${p.id}')">${p.priority}</button>
+                  <span class="tech-circle active-fmt" title="${isCards ? 'Карточки' : 'Reels'}">${isCards ? 'C' : 'R'}</span>
+                </div>
+              </div>
+
+              <div class="project-strip">
+                <div class="proj-meta">
+                  <div class="proj-kicker">
+                    <span>${isCards ? 'Пост-карусель · 3:4' : 'Reels · 9:16'}</span>
+                    <span class="fav-tag ${p.priority === 'P0' ? 'p0' : ''}">${p.code}</span>
+                    <span>Выход ${fmtShortDate(p.publishDate)}</span>
+                  </div>
+                  <input type="text" class="proj-title-input" value="${esc(p.title)}" onchange="updateField('${p.id}','title',this.value)" />
+                </div>
+                <div class="round-icon-group">
+                  <button type="button" class="round-btn" title="Переместить блок ниже" onclick="moveModule('${p.id}','brief',1)">↓</button>
+                  <span class="round-btn grip" style="box-shadow:var(--neu-out-sm);background:var(--shell);" title="Перетащить блок">⋮⋮</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="brief-body">
+              <p class="brief-text">${esc(p.idea)}</p>
+              <div class="sources-row">
+                ${p.links.map(l => `<a class="src-chip" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('')}
+              </div>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function renderModuleAuthor(p, staggerIdx = 1) {
+      const isCards = p.format === 'cards';
+      const ph = isCards
+        ? 'Текст на карточках (Слайд 1 → 6, EN + RU) и Caption...'
+        : 'Текст / сценарий рилса (RU + EN озвучка) и Caption...';
+      return `
+        <div class="mod-unit" style="--stagger:${staggerIdx}" draggable="true" data-post="${p.id}" data-mod="author">
+          <div class="neu-chassis" style="padding:15px 17px;border-radius:28px;">
+            <div class="author-head">
+              <div class="mod-left">
+                <span class="grip" title="Перетащить блок">⋮⋮</span>
+                <span class="mod-label">${isCards ? 'Текст на карточках' : 'Текст рилса'}</span>
+              </div>
+              <div class="author-dl-wrap">
+                <span>Дедлайн:</span>
+                <input type="date" class="neu-date" value="${esc(p.authorDeadline)}" onchange="updateField('${p.id}','authorDeadline',this.value)" />
+                <div class="mod-mini-arrows">
+                  <button type="button" class="tiny-btn" title="Выше" onclick="moveModule('${p.id}','author',-1)">↑</button>
+                  <button type="button" class="tiny-btn" title="Ниже" onclick="moveModule('${p.id}','author',1)">↓</button>
+                </div>
+              </div>
+            </div>
+            <textarea class="neu-textarea" placeholder="${ph}" oninput="updateAuthorText('${p.id}', this.value)">${esc(p.authorText)}</textarea>
+          </div>
+        </div>`;
+    }
+
+    function renderModuleUpload(p, staggerIdx = 2) {
+      const isCards = p.format === 'cards';
+      const files = mediaStore[p.id] || [];
+      const st = syncState[p.id] || { status: 'idle' };
+      const accept = isCards ? 'image/png,image/jpeg,image/webp' : 'video/mp4,video/quicktime,video/webm,image/png,image/jpeg';
+
+      let mediaHtml = '';
+      if (files.length) {
+        if (isCards) {
+          mediaHtml = `<div class="media-strip">` + files.map((f, idx) => `
+            <div class="thumb-card">
+              <img src="${f.url}" alt="${esc(f.name)}" onclick="openLightbox('${f.url}')" />
+              <button type="button" class="thumb-del" onclick="removeMedia('${p.id}',${idx})">✕</button>
+            </div>`).join('') + `</div>`;
+        } else {
+          mediaHtml = files.map((f, idx) => {
+            if (f.type.startsWith('video/')) {
+              return `
+                <div class="video-pill">
+                  <video src="${f.url}" controls playsinline></video>
+                  <div style="flex:1;min-width:0;">
+                    <div style="font-size:12px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(f.name)}</div>
+                    <div style="font-family:var(--font-mono);font-size:10px;color:var(--muted);margin-top:3px;">Reels готов к проверке</div>
+                  </div>
+                  <button type="button" class="round-btn" onclick="removeMedia('${p.id}',${idx})">✕</button>
+                </div>`;
+            }
+            return `
+              <div class="media-strip">
+                <div class="thumb-card">
+                  <img src="${f.url}" alt="${esc(f.name)}" onclick="openLightbox('${f.url}')" />
+                  <button type="button" class="thumb-del" onclick="removeMedia('${p.id}',${idx})">✕</button>
+                </div>
+              </div>`;
+          }).join('');
+        }
+      }
+
+      const syncBtnClass = st.status === 'syncing' ? 'syncing' : (st.status === 'ok' ? 'synced' : '');
+      const syncTitle = isCloudReady()
+        ? `Дублировать текст и файлы на ${cloudCfg.provider === 'gdrive' ? 'Google Диск' : 'Яндекс Диск'}`
+        : 'Подключить Google Диск / Яндекс Диск для бэкапа';
+
+      const syncLine = st.status === 'ok'
+        ? `<div class="sync-meta-line">
+            <span>✓ Продублировано (${esc(st.provider)} · ${esc(st.at)})</span>
+            ${st.url ? `<a class="sync-link" href="${esc(st.url)}" target="_blank" rel="noopener">Открыть папку ↗</a>` : ''}
+           </div>`
+        : (st.status === 'err'
+            ? `<div class="sync-meta-line" style="color:var(--burgundy);"><span>Ошибка диска: ${esc(st.error || 'проверьте настройки')}</span></div>`
+            : '');
+
+      return `
+        <div class="mod-unit" style="--stagger:${staggerIdx}" draggable="true" data-post="${p.id}" data-mod="upload">
+          <div class="neu-capsule">
+            <div class="upload-row">
+              <div class="upload-well"
+                   onclick="document.getElementById('fi-${p.id}').click()"
+                   ondragover="handleDropOver(event,this)"
+                   ondragleave="this.classList.remove('over')"
+                   ondrop="handleFileDrop(event,'${p.id}',this)">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="17 8 12 3 7 8"/>
+                  <line x1="12" y1="3" x2="12" y2="15"/>
+                </svg>
+                <span>${isCards ? (files.length ? `PNG карточек: ${files.length} · добавить` : 'upload PNG карточки') : (files.length ? `Файлов Reels: ${files.length} · заменить` : 'upload Reels / обложку')}</span>
+                <input type="file" id="fi-${p.id}" class="hidden-input" accept="${accept}" multiple onchange="handleFileSelect(event,'${p.id}')" />
+              </div>
+              <button type="button" class="upload-action-circle ${syncBtnClass}" title="${syncTitle}" onclick="syncPostToCloud('${p.id}')">
+                ${st.status === 'syncing'
+                  ? `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>`
+                  : `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 13v8"/><path d="m8 17 4-4 4 4"/><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/></svg>`}
+                ${st.status === 'ok' ? '<span class="sync-badge"></span>' : ''}
+              </button>
+            </div>
+            ${mediaHtml}
+            ${syncLine}
+          </div>
+        </div>`;
+    }
+
+    function renderWeek(animate = false) {
+      const w = weeks[currentWeek];
+      document.getElementById('weekLabel').textContent = w.label;
+      document.getElementById('prevWeekBtn').disabled = currentWeek === 0;
+      document.getElementById('nextWeekBtn').disabled = currentWeek === weeks.length - 1;
+      document.getElementById('dotsHint').textContent = `Неделя ${currentWeek + 1} из ${weeks.length} · Стрелки ← → или свайп · Кнопка облака дублирует на Диск`;
+
+      const grid = document.getElementById('weekGrid');
+      grid.classList.remove('anim-next', 'anim-prev', 'anim-fade');
+      if (animate) {
+        void grid.offsetWidth;
+        grid.classList.add(navDirection === 'next' ? 'anim-next' : (navDirection === 'prev' ? 'anim-prev' : 'anim-fade'));
+      }
+
+      grid.innerHTML = w.posts.map((p) => {
+        const order = p.moduleOrder || ['brief', 'author', 'upload'];
+        const mods = order.map((m, idx) => {
+          if (m === 'brief') return renderModuleBrief(p, idx);
+          if (m === 'author') return renderModuleAuthor(p, idx);
+          return renderModuleUpload(p, idx);
+        }).join('');
+        return `
+          <section class="post-column" data-col="${p.id}">
+            ${mods}
+            <div class="secret-row">
+              <button type="button" class="secret-btn" onclick="openEmergency('${p.id}')">• резерв главреда (готовый текст)</button>
+            </div>
+          </section>`;
+      }).join('');
+
+      // Render pagination dots
+      const dotsEl = document.getElementById('dotsCapsule');
+      dotsEl.innerHTML = weeks.map((wk, idx) => `
+        <button type="button" class="dot-btn ${idx === currentWeek ? 'active' : ''}" title="${wk.label}" onclick="setWeek(${idx})"></button>
+      `).join('');
+
+      attachModuleDrag();
+      updateCloudPill();
+    }
+
+    function setWeek(idx) {
+      if (idx < 0 || idx >= weeks.length || idx === currentWeek) return;
+      navDirection = idx > currentWeek ? 'next' : 'prev';
+      currentWeek = idx;
+      function getPinterestUrl() {
+      try {
+        const saved = localStorage.getItem(PINTEREST_KEY);
+        if (saved && saved.trim()) return saved.trim();
+      } catch (e) {}
+      return DEFAULT_PINTEREST_URL;
+    }
+
+    function updatePinterestUI() {
+      const a = document.getElementById('pinterestRefLink');
+      const t = document.getElementById('pinterestRefText');
+      if (!a || !t) return;
+      const url = getPinterestUrl();
+      if (url) {
+        a.href = url;
+        t.textContent = 'Референсы · Pinterest (ИИ-доска) ↗';
+      } else {
+        a.href = '#';
+        t.textContent = 'Референсы · Pinterest (вставить доску)';
+      }
+    }
+
+    function handlePinterestClick(e) {
+      const url = getPinterestUrl();
+      if (!url) {
+        e.preventDefault();
+        editPinterestLink();
+      }
+    }
+
+    function editPinterestLink() {
+      const cur = getPinterestUrl();
+      const next = prompt('Вставьте ссылку на Pinterest-доску с ИИ-референсами:', cur || 'https://ru.pinterest.com/');
+      if (next === null) return;
+      const cleaned = next.trim();
+      try { localStorage.setItem(PINTEREST_KEY, cleaned); } catch (e) {}
+      updatePinterestUI();
+      showToast(cleaned ? 'Доска Pinterest сохранена ✓' : 'Ссылка очищена');
+    }
+
+    updatePinterestUI();
+    renderWeek(true);
+    }
+
+    function shiftWeek(delta) {
+      setWeek(currentWeek + delta);
+    }
+
+    // ==================== DRAG & DROP MODULES INSIDE EACH POST ====================
+    let dragState = null;
+
+    function attachModuleDrag() {
+      document.querySelectorAll('.mod-unit').forEach((el) => {
+        el.addEventListener('dragstart', (e) => {
+          if (['TEXTAREA', 'INPUT'].includes(document.activeElement.tagName)) {
+            e.preventDefault();
+            return;
+          }
+          dragState = { postId: el.dataset.post, mod: el.dataset.mod };
+          el.classList.add('dragging');
+          e.dataTransfer.effectAllowed = 'move';
+          e.dataTransfer.setData('text/plain', el.dataset.mod);
+        });
+
+        el.addEventListener('dragend', () => {
+          el.classList.remove('dragging');
+          document.querySelectorAll('.mod-unit.drag-over').forEach(x => x.classList.remove('drag-over'));
+          dragState = null;
+        });
+
+        el.addEventListener('dragover', (e) => {
+          if (!dragState || dragState.postId !== el.dataset.post || dragState.mod === el.dataset.mod) return;
+          e.preventDefault();
+          el.classList.add('drag-over');
+        });
+
+        el.addEventListener('dragleave', () => el.classList.remove('drag-over'));
+
+        el.addEventListener('drop', (e) => {
+          if (!dragState || dragState.postId !== el.dataset.post || dragState.mod === el.dataset.mod) return;
+          e.preventDefault();
+          e.stopPropagation();
+          const p = findPost(dragState.postId);
+          if (!p) return;
+          const ord = [...(p.moduleOrder || ['brief', 'author', 'upload'])];
+          const from = ord.indexOf(dragState.mod);
+          const to = ord.indexOf(el.dataset.mod);
+          ord.splice(from, 1);
+          ord.splice(to, 0, dragState.mod);
+          p.moduleOrder = ord;
+          saveData();
+          renderWeek();
+          showToast('Блок перемещён');
+        });
+      });
+    }
+
+    function moveModule(postId, mod, dir) {
+      const p = findPost(postId);
+      if (!p) return;
+      const ord = [...(p.moduleOrder || ['brief', 'author', 'upload'])];
+      const i = ord.indexOf(mod);
+      const j = i + dir;
+      if (j < 0 || j >= ord.length) return;
+      [ord[i], ord[j]] = [ord[j], ord[i]];
+      p.moduleOrder = ord;
+      saveData();
+      renderWeek();
+    }
+
+    // ==================== FILE DROP ====================
+    function handleDropOver(e, el) {
+      if (dragState) return;
+      e.preventDefault();
+      e.stopPropagation();
+      el.classList.add('over');
+    }
+
+    function handleFileDrop(e, postId, el) {
+      el.classList.remove('over');
+      if (dragState) return;
+      e.preventDefault();
+      e.stopPropagation();
+      addFiles(postId, e.dataTransfer.files);
+    }
+
+    function handleFileSelect(e, postId) {
+      addFiles(postId, e.target.files);
+      e.target.value = '';
+    }
+
+    function addFiles(postId, list) {
+      if (!list || !list.length) return;
+      if (!mediaStore[postId]) mediaStore[postId] = [];
+      Array.from(list).forEach(f => {
+        mediaStore[postId].push({ name: f.name, type: f.type || 'image/png', url: URL.createObjectURL(f), file: f });
+      });
+      renderWeek(false);
+      showToast(`Загружено: ${list.length}`);
+      if (cloudCfg.autoSync && isCloudReady()) {
+        syncPostToCloud(postId);
+      }
+    }
+
+    // ==================== CLOUD SYNC: GOOGLE DRIVE & YANDEX DISK ====================
+    function openCloudModal() {
+      document.getElementById('gdriveUrlInput').value = cloudCfg.gdriveUrl || '';
+      document.getElementById('gdriveFolderInput').value = cloudCfg.gdriveFolder || 'Twiglles_AI_Content_Plan';
+      document.getElementById('yadiskTokenInput').value = cloudCfg.yadiskToken || '';
+      document.getElementById('yadiskFolderInput').value = cloudCfg.yadiskFolder || 'disk:/Twiglles_AI_Content_Plan';
+      document.getElementById('cloudAutoSync').checked = Boolean(cloudCfg.autoSync);
+      selectCloudProvider(cloudCfg.provider || 'gdrive');
+      document.getElementById('cloudModal').classList.add('open');
+    }
+
+    function closeCloudModal() {
+      document.getElementById('cloudModal').classList.remove('open');
+    }
+
+    function selectCloudProvider(prov) {
+      cloudCfg.provider = prov;
+      document.getElementById('tabGdrive').classList.toggle('active', prov === 'gdrive');
+      document.getElementById('tabYadisk').classList.toggle('active', prov === 'yadisk');
+      document.getElementById('panelGdrive').style.display = prov === 'gdrive' ? 'flex' : 'none';
+      document.getElementById('panelYadisk').style.display = prov === 'yadisk' ? 'flex' : 'none';
+    }
+
+    function saveCloudSettings() {
+      cloudCfg.gdriveUrl = document.getElementById('gdriveUrlInput').value.trim();
+      cloudCfg.gdriveFolder = document.getElementById('gdriveFolderInput').value.trim() || 'Twiglles_AI_Content_Plan';
+      cloudCfg.yadiskToken = document.getElementById('yadiskTokenInput').value.trim();
+      cloudCfg.yadiskFolder = document.getElementById('yadiskFolderInput').value.trim() || 'disk:/Twiglles_AI_Content_Plan';
+      cloudCfg.autoSync = document.getElementById('cloudAutoSync').checked;
+      saveCloudCfg();
+      closeCloudModal();
+      renderWeek(false);
+      showToast(isCloudReady() ? 'Диск подключён ✓' : 'Настройки сохранены');
+    }
+
+    function copyAppsScriptCode() {
+      navigator.clipboard.writeText(APPS_SCRIPT_TEMPLATE).then(() => showToast('Код Apps Script скопирован ✓'));
+    }
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const res = String(reader.result || '');
+          resolve(res.includes(',') ? res.split(',')[1] : res);
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function buildPostTextDoc(w, p) {
+      return [
+        `НЕДЕЛЯ: ${w.label}`,
+        `ПОСТ: ${p.code} (${p.format === 'cards' ? 'Карточки' : 'Reels'} · ${p.priority})`,
+        `ТЕМА: ${p.title}`,
+        `ДЕДЛАЙН ГЛАВРЕДУ: ${p.editorDeadline}`,
+        `ДЕДЛАЙН АВТОРУ: ${p.authorDeadline}`,
+        `ДАТА ВЫХОДА: ${p.publishDate}`,
+        '',
+        '--- СМЫСЛ / БРИФ ---',
+        p.idea,
+        '',
+        '--- ИСТОЧНИКИ ---',
+        ...(p.links || []).map(l => `${l.label}: ${l.url}`),
+        '',
+        '--- ТЕКСТ АВТОРА ---',
+        p.authorText || '(пока не заполнен)',
+        '',
+        '--- РЕЗЕРВ ГЛАВРЕДА ---',
+        p.fallbackText || ''
+      ].join('\n');
+    }
+
+    function safePathPart(s) {
+      return String(s || '').replace(/[\\/:*?"<>|]/g, '_').replace(/\s+/g, ' ').trim();
+    }
+
+    function findWeekByPost(postId) {
+      return weeks.find(w => w.posts.some(p => p.id === postId));
+    }
+
+    async function syncPostToCloud(postId) {
+      if (!isCloudReady()) {
+        openCloudModal();
+        showToast('Сначала укажите Google Диск или Яндекс Диск');
+        return;
+      }
+      const w = findWeekByPost(postId);
+      const p = findPost(postId);
+      if (!w || !p) return;
+
+      syncState[postId] = { status: 'syncing' };
+      renderWeek(false);
+
+      try {
+        if (cloudCfg.provider === 'gdrive') {
+          await uploadPostToGDrive(w, p);
+        } else {
+          await uploadPostToYaDisk(w, p);
+        }
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, '0');
+        const mm = String(now.getMinutes()).padStart(2, '0');
+        syncState[postId].status = 'ok';
+        syncState[postId].at = `${hh}:${mm}`;
+        syncState[postId].provider = cloudCfg.provider === 'gdrive' ? 'Google Диск' : 'Яндекс Диск';
+        showToast(`${p.code} продублирован на Диск ✓`);
+      } catch (err) {
+        syncState[postId] = { status: 'err', error: err.message || String(err) };
+        showToast('Ошибка загрузки на Диск');
+      }
+      renderWeek(false);
+    }
+
+    async function syncCurrentWeekToCloud() {
+      if (!isCloudReady()) {
+        showToast('Заполните URL или токен и сохраните');
+        return;
+      }
+      closeCloudModal();
+      const w = weeks[currentWeek];
+      for (const p of w.posts) {
+        await syncPostToCloud(p.id);
+      }
+    }
+
+    async function uploadPostToGDrive(w, p) {
+      const files = mediaStore[p.id] || [];
+      const encoded = [];
+      for (const item of files) {
+        if (!item.file) continue;
+        if (item.file.size > 22 * 1024 * 1024) {
+          throw new Error(`Файл ${item.name} > 22 МБ (для видео Reels используйте Яндекс Диск)`);
+        }
+        encoded.push({
+          name: item.name,
+          mimeType: item.type || item.file.type || 'application/octet-stream',
+          base64: await fileToBase64(item.file)
+        });
+      }
+
+      const payload = {
+        rootFolder: cloudCfg.gdriveFolder || 'Twiglles_AI_Content_Plan',
+        weekLabel: w.label,
+        postId: p.id,
+        code: p.code,
+        format: p.format,
+        priority: p.priority,
+        editorDeadline: p.editorDeadline,
+        publishDate: p.publishDate,
+        authorDeadline: p.authorDeadline,
+        title: p.title,
+        idea: p.idea,
+        authorText: p.authorText,
+        fallbackText: p.fallbackText,
+        files: encoded
+      };
+
+      const resp = await fetch(cloudCfg.gdriveUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      const json = await resp.json().catch(() => ({ ok: true }));
+      if (json && json.ok === false) throw new Error(json.error || 'Apps Script error');
+      syncState[p.id] = { status: 'ok', url: json.folderUrl || '' };
+    }
+
+    async function ensureYaFolder(path, token) {
+      const res = await fetch(`https://cloud-api.yandex.net/v1/disk/resources?path=${encodeURIComponent(path)}`, {
+        method: 'PUT',
+        headers: { Authorization: `OAuth ${token}` }
+      });
+      if (!res.ok && res.status !== 409) {
+        throw new Error(`Яндекс Диск mkdir ${res.status}`);
+      }
+    }
+
+    async function putYaFile(path, blob, token) {
+      const linkRes = await fetch(`https://cloud-api.yandex.net/v1/disk/resources/upload?path=${encodeURIComponent(path)}&overwrite=true`, {
+        headers: { Authorization: `OAuth ${token}` }
+      });
+      if (!linkRes.ok) throw new Error(`Яндекс Диск upload-url ${linkRes.status}`);
+      const { href } = await linkRes.json();
+      const putRes = await fetch(href, { method: 'PUT', body: blob });
+      if (!putRes.ok) throw new Error(`Яндекс Диск PUT ${putRes.status}`);
+    }
+
+    async function uploadPostToYaDisk(w, p) {
+      const token = cloudCfg.yadiskToken.trim();
+      const base = (cloudCfg.yadiskFolder || 'disk:/Twiglles_AI_Content_Plan').replace(/\/+$/, '');
+      const weekPath = `${base}/${safePathPart(w.label)}`;
+      const postPath = `${weekPath}/${safePathPart(`${p.code}_${p.title.slice(0, 38)}`)}`;
+
+      await ensureYaFolder(base, token);
+      await ensureYaFolder(weekPath, token);
+      await ensureYaFolder(postPath, token);
+
+      const textBlob = new Blob([buildPostTextDoc(w, p)], { type: 'text/plain;charset=utf-8' });
+      await putYaFile(`${postPath}/post_text.txt`, textBlob, token);
+
+      const files = mediaStore[p.id] || [];
+      for (const item of files) {
+        if (!item.file) continue;
+        await putYaFile(`${postPath}/${safePathPart(item.name)}`, item.file, token);
+      }
+      syncState[p.id] = { status: 'ok', url: 'https://disk.yandex.ru/client/disk' };
+    }
+
+    function removeMedia(postId, idx) {
+      if (!mediaStore[postId]) return;
+      mediaStore[postId].splice(idx, 1);
+      renderWeek();
+    }
+
+    // ==================== FIELDS & EMERGENCY BACKUP ====================
+    function updateField(postId, field, val, reRender = false) {
+      const p = findPost(postId);
+      if (!p) return;
+      p[field] = val;
+      saveData();
+      if (reRender) renderWeek();
+    }
+
+    function updateAuthorText(postId, val) {
+      const p = findPost(postId);
+      if (!p) return;
+      p.authorText = val;
+      saveData();
+    }
+
+    function openEmergency(postId) {
+      const p = findPost(postId);
+      if (!p) return;
+      activeEmergencyPostId = postId;
+      document.getElementById('emTitle').textContent = `Резерв · ${p.code} (${p.format === 'cards' ? 'Карточки' : 'Reels'})`;
+      document.getElementById('emPre').textContent = p.fallbackText;
+      document.getElementById('emModal').classList.add('open');
+    }
+
+    function closeEmergency() {
+      document.getElementById('emModal').classList.remove('open');
+      activeEmergencyPostId = null;
+    }
+
+    function copyCurrentEmergency() {
+      const p = findPost(activeEmergencyPostId);
+      if (!p) return;
+      navigator.clipboard.writeText(p.fallbackText).then(() => showToast('Скопировано ✓'));
+    }
+
+    function applyCurrentEmergency() {
+      const p = findPost(activeEmergencyPostId);
+      if (!p) return;
+      p.authorText = p.fallbackText;
+      saveData();
+      closeEmergency();
+      renderWeek();
+      showToast('Подставлено в окно автора ✓');
+    }
+
+    function openLightbox(src) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeLightbox() { document.getElementById('lightbox').classList.remove('open'); }
+
+    document.getElementById('prevWeekBtn').addEventListener('click', () => shiftWeek(-1));
+    document.getElementById('nextWeekBtn').addEventListener('click', () => shiftWeek(1));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { closeEmergency(); closeCloudModal(); closeLightbox(); return; }
+      if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+      if (e.key === 'ArrowLeft') shiftWeek(-1);
+      if (e.key === 'ArrowRight') shiftWeek(1);
+    });
+
+    // Touch swipe support for switching weeks
+    let touchStartX = 0;
+    document.getElementById('weekGrid').addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    document.getElementById('weekGrid').addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(dx) > 65) shiftWeek(dx < 0 ? 1 : -1);
+    }, { passive: true });
+
+    function getPinterestUrl() {
+      try {
+        const saved = localStorage.getItem(PINTEREST_KEY);
+        if (saved && saved.trim()) return saved.trim();
+      } catch (e) {}
+      return DEFAULT_PINTEREST_URL;
+    }
+
+    function updatePinterestUI() {
+      const a = document.getElementById('pinterestRefLink');
+      const t = document.getElementById('pinterestRefText');
+      if (!a || !t) return;
+      const url = getPinterestUrl();
+      if (url) {
+        a.href = url;
+        t.textContent = 'Референсы · Pinterest (ИИ-доска) ↗';
+      } else {
+        a.href = '#';
+        t.textContent = 'Референсы · Pinterest (вставить доску)';
+      }
+    }
+
+    function handlePinterestClick(e) {
+      const url = getPinterestUrl();
+      if (!url) {
+        e.preventDefault();
+        editPinterestLink();
+      }
+    }
+
+    function editPinterestLink() {
+      const cur = getPinterestUrl();
+      const next = prompt('Вставьте ссылку на Pinterest-доску с ИИ-референсами:', cur || 'https://ru.pinterest.com/');
+      if (next === null) return;
+      const cleaned = next.trim();
+      try { localStorage.setItem(PINTEREST_KEY, cleaned); } catch (e) {}
+      updatePinterestUI();
+      showToast(cleaned ? 'Доска Pinterest сохранена ✓' : 'Ссылка очищена');
+    }
+
+    updatePinterestUI();
+    renderWeek(true);
+  </script>
+</body>
+</html>
