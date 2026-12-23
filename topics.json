@@ -15,15 +15,19 @@
     "publishDate": "2026-12-28"
   },
   {
-    "title": "Что такое Context Engineering и почему контекст важнее промпта?",
-    "angle": "Одинаковый запрос на КП: без прайса и с действующими условиями и образцом результата.",
-    "ru": "Можно час подбирать идеальный промпт и получить предложение со старой ценой. Если у помощника нет актуального прайса, нужных условий и примера результата, формулировка запроса не заменит эти данные. Context Engineering — работа с тем, какую информацию ИИ получает в нужный момент: инструкции, документы, историю и результаты инструментов. Собери компактный пакет для одной задачи: цель, текущие данные, ограничения и образец. Убери противоречивые версии. Затем сравни два результата на одинаковом запросе. Хороший промпт остаётся полезным, но качество рабочего контекста часто определяет, можно ли использовать ответ.",
-    "en": "A polished prompt cannot replace an up-to-date price list. Context engineering manages the information available to AI: instructions, relevant documents, history and tool results. Provide a goal, current facts, constraints and an example. Remove conflicting versions and compare the results.",
-    "demo": "Два черновика КП рядом. Один запрос, разные исходные данные. Подсветить цену и источник.",
+    "title": "ChatGPT Skydive — как искусственный интеллект управляет компьютером?",
+    "angle": "Живое демо одной задачи: наблюдение за экраном, действия и изменение команды по ходу работы.",
+    "ru": "Разобрать Skydive на одной демонстрации: пользователь описывает задачу, помощник работает с интерфейсом компьютера, пользователь следит за результатом и направляет работу. Перед записью сверить доступность для аккаунта и платформы по официальной справке. Показать фактический результат, не обещать безошибочное выполнение любых задач.",
+    "en": "Demonstrate one desktop task with Skydive: describe it, watch the interface actions and steer the result. Verify account and platform availability before recording.",
+    "demo": "Своя запись экрана на учебных данных: исходная задача, последовательность действий и результат.",
     "refs": [
       [
-        "Anthropic · Context engineering",
-        "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents"
+        "OpenAI · Meet Skydive",
+        "https://openai.com/index/meet-skydive/"
+      ],
+      [
+        "OpenAI · Skydive Help",
+        "https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows"
       ]
     ],
     "number": 2,
@@ -71,30 +75,30 @@
     "publishDate": "2026-12-31"
   },
   {
-    "title": "Почему искусственный интеллект выдумывает информацию?",
-    "angle": "Хук: «ИИ назвал цену услуги, которой нет в прайсе». Правдоподобный ответ и проверка источника.",
-    "ru": "ИИ уверенно назвал цену услуги, которой нет в прайсе. Звучит как готовый ответ, но это выдумка. Языковая модель может продолжить текст правдоподобной фразой, даже когда фактов для ответа не хватает. В бизнесе такой ответ легко превращается в обещание клиенту. Цена должна приходить из действующего прайса, срок — из расписания, остаток — из склада. Проси источник и открывай его: ссылка тоже может оказаться выдуманной. Добавь вопросы, на которые в документах нет ответа. Хороший результат здесь — сообщить, что данных недостаточно, и передать вопрос человеку.",
-    "en": "AI just quoted a service missing from the price list. Language models can produce plausible text without enough supporting facts. Use current sources for prices, availability and deadlines. Open cited sources and test questions your documents cannot answer. Missing information should trigger clarification.",
-    "demo": "00–05: вымышленная цена. 05–18: пустой пункт в учебном прайсе. 18–35: объяснение. 35–50: источник и запрос уточнения.",
+    "title": "Что такое RAG и зачем он нужен бизнесу?",
+    "angle": "Ответ на вопрос о доставке по актуальным правилам; показать найденный пункт и вопрос без ответа.",
+    "ru": "Чтобы отвечать по правилам компании, ИИ сначала должен получить эти правила. RAG соединяет поиск по базе знаний и генерацию ответа: система находит подходящие фрагменты и передаёт их модели вместе с вопросом. Для старта выбери одну тему — условия доставки. Оставь действующие документы, назначь ответственного за обновления и проси ссылку на конкретный пункт. Отдельно проверь, нашла ли система нужный фрагмент и правильно ли его поняла. Если адрес вне описанной зоны, нельзя обещать доставку по аналогии. RAG помогает использовать внутренние знания, но не отменяет проверку ответов.",
+    "en": "RAG retrieves relevant passages before AI writes an answer. Start with current delivery rules and require a source reference. Check retrieval and answer accuracy separately. If the documents do not cover the address, ask for clarification instead of inventing a promise.",
+    "demo": "00–05: вопрос клиента о доставке. 05–18: поиск пункта в базе знаний. 18–35: ответ со ссылкой на правило. 35–50: адрес вне зоны → запрос уточнения.",
     "refs": [
       [
-        "IBM · AI hallucinations",
-        "https://www.ibm.com/think/topics/ai-hallucinations"
+        "IBM · RAG",
+        "https://www.ibm.com/think/topics/retrieval-augmented-generation"
       ]
     ],
     "number": 4,
     "publishDate": "2027-01-03"
   },
   {
-    "title": "Что такое RAG и зачем он нужен бизнесу?",
-    "angle": "Ответ на вопрос о доставке по актуальным правилам; показать найденный пункт и вопрос без ответа.",
-    "ru": "Чтобы отвечать по правилам компании, ИИ сначала должен получить эти правила. RAG соединяет поиск по базе знаний и генерацию ответа: система находит подходящие фрагменты и передаёт их модели вместе с вопросом. Для старта выбери одну тему — условия доставки. Оставь действующие документы, назначь ответственного за обновления и проси ссылку на конкретный пункт. Отдельно проверь, нашла ли система нужный фрагмент и правильно ли его поняла. Если адрес вне описанной зоны, нельзя обещать доставку по аналогии. RAG помогает использовать внутренние знания, но не отменяет проверку ответов.",
-    "en": "RAG retrieves relevant passages before AI writes an answer. Start with current delivery rules and require a source reference. Check retrieval and answer accuracy separately. If the documents do not cover the address, ask for clarification instead of inventing a promise.",
-    "demo": "Вопрос → найденный пункт правил → ответ со ссылкой. Отдельно показать адрес вне зоны действия документа.",
+    "title": "Почему искусственный интеллект выдумывает информацию, что такое галлюцинации?",
+    "angle": "Хук: «ИИ назвал цену услуги, которой нет в прайсе». Правдоподобный ответ и проверка источника.",
+    "ru": "ИИ уверенно назвал цену услуги, которой нет в прайсе. Звучит как готовый ответ, но это выдумка. Языковая модель может продолжить текст правдоподобной фразой, даже когда фактов для ответа не хватает. В бизнесе такой ответ легко превращается в обещание клиенту. Цена должна приходить из действующего прайса, срок — из расписания, остаток — из склада. Проси источник и открывай его: ссылка тоже может оказаться выдуманной. Добавь вопросы, на которые в документах нет ответа. Хороший результат здесь — сообщить, что данных недостаточно, и передать вопрос человеку.",
+    "en": "AI just quoted a service missing from the price list. Language models can produce plausible text without enough supporting facts. Use current sources for prices, availability and deadlines. Open cited sources and test questions your documents cannot answer. Missing information should trigger clarification.",
+    "demo": "Два ответа на один запрос: вымышленная цена без прайса и корректный ответ со ссылкой на действующий прайс.",
     "refs": [
       [
-        "IBM · RAG",
-        "https://www.ibm.com/think/topics/retrieval-augmented-generation"
+        "IBM · AI hallucinations",
+        "https://www.ibm.com/think/topics/ai-hallucinations"
       ]
     ],
     "number": 5,
@@ -172,23 +176,45 @@
     "publishDate": "2027-01-10"
   },
   {
-    "title": "ChatGPT Skydive — как искусственный интеллект управляет компьютером?",
-    "angle": "Живое демо одной задачи: наблюдение за экраном, действия и изменение команды по ходу работы.",
-    "ru": "Разобрать Skydive на одной демонстрации: пользователь описывает задачу, помощник работает с интерфейсом компьютера, пользователь следит за результатом и направляет работу. Перед записью сверить доступность для аккаунта и платформы по официальной справке. Показать фактический результат, не обещать безошибочное выполнение любых задач.",
-    "en": "Demonstrate one desktop task with Skydive: describe it, watch the interface actions and steer the result. Verify account and platform availability before recording.",
-    "demo": "Своя запись экрана на учебных данных: исходная задача, последовательность действий и результат.",
-    "refs": [
+    "title": "Что такое Context Engineering и почему контекст важнее промпта?",
+    "angle": "Одинаковый запрос на КП: без прайса и с действующими условиями и образцом результата.",
+    "ru": "Можно час подбирать идеальный промпт и получить предложение со старой ценой. Если у помощника нет актуального прайса, нужных условий и примера результата, формулировка запроса не заменит эти данные. Context Engineering — работа с тем, какую информацию ИИ получает в нужный момент: инструкции, документы, историю и результаты инструментов. Собери компактный пакет для одной задачи: цель, текущие данные, ограничения и образец. Убери противоречивые версии. Затем сравни два результата на одинаковом запросе. Хороший промпт остаётся полезным, но качество рабочего контекста часто определяет, можно ли использовать ответ.",
+    "en": "A polished prompt cannot replace an up-to-date price list. Context engineering manages the information available to AI: instructions, relevant documents, history and tool results. Provide a goal, current facts, constraints and an example. Remove conflicting versions and compare the results.",
+    "demo": "Два черновика КП рядом. Один запрос, разные исходные данные. Подсветить цену и источник.",
+    "slides": [
       [
-        "OpenAI · Meet Skydive",
-        "https://openai.com/index/meet-skydive/"
+        "CONTEXT > PROMPT",
+        "Идеальный промпт не заменит актуальный прайс и условия работы."
       ],
       [
-        "OpenAI · Skydive Help",
-        "https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows"
+        "WHAT IS CONTEXT?",
+        "Инструкции, документы, история диалога и результаты инструментов в момент ответа."
+      ],
+      [
+        "WHY PROMPTS FAIL",
+        "Без свежих данных и ограничений модель заполняет пробелы догадками."
+      ],
+      [
+        "COMPACT PACKAGE",
+        "Для одной задачи собери: цель, текущие факты, ограничения и образец результата."
+      ],
+      [
+        "CLEAN SOURCES",
+        "Убери противоречивые версии файлов и старые прайсы до запуска."
+      ],
+      [
+        "COMPARE OUTPUTS",
+        "Проверь два ответа на один запрос: без контекста и с рабочим пакетом данных."
+      ]
+    ],
+    "refs": [
+      [
+        "Anthropic · Context engineering",
+        "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents"
       ]
     ],
     "number": 9,
-    "publishDate": null
+    "publishDate": "2027-01-12"
   },
   {
     "title": "Claude Opus 5.6 — что нового и какие возможности открываются для бизнеса?",
@@ -203,6 +229,6 @@
       ]
     ],
     "number": 10,
-    "publishDate": null
+    "publishDate": "2027-01-14"
   }
 ]

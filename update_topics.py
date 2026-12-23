@@ -10,12 +10,12 @@ topics = [
       en='An AI agent can choose steps and use connected tools to complete a task. ChatGPT is a product that can also include agentic capabilities. Start with one workflow: look up an order, check its status and draft a reply. Define permissions and review the result.',
       demo='Один запрос → текст в чате / поиск заказа / черновик ответа. Показать подключённые инструменты и точку проверки сотрудником.',
       refs=[('Anthropic · Agents', 'https://www.anthropic.com/research/building-effective-agents')]),
- dict(title='Что такое Context Engineering и почему контекст важнее промпта?',
-      angle='Одинаковый запрос на КП: без прайса и с действующими условиями и образцом результата.',
-      ru='Можно час подбирать идеальный промпт и получить предложение со старой ценой. Если у помощника нет актуального прайса, нужных условий и примера результата, формулировка запроса не заменит эти данные. Context Engineering — работа с тем, какую информацию ИИ получает в нужный момент: инструкции, документы, историю и результаты инструментов. Собери компактный пакет для одной задачи: цель, текущие данные, ограничения и образец. Убери противоречивые версии. Затем сравни два результата на одинаковом запросе. Хороший промпт остаётся полезным, но качество рабочего контекста часто определяет, можно ли использовать ответ.',
-      en='A polished prompt cannot replace an up-to-date price list. Context engineering manages the information available to AI: instructions, relevant documents, history and tool results. Provide a goal, current facts, constraints and an example. Remove conflicting versions and compare the results.',
-      demo='Два черновика КП рядом. Один запрос, разные исходные данные. Подсветить цену и источник.',
-      refs=[('Anthropic · Context engineering', 'https://www.anthropic.com/research/effective-context-engineering-for-ai-agents')]),
+ dict(title='ChatGPT Skydive — как искусственный интеллект управляет компьютером?',
+      angle='Живое демо одной задачи: наблюдение за экраном, действия и изменение команды по ходу работы.',
+      ru='Разобрать Skydive на одной демонстрации: пользователь описывает задачу, помощник работает с интерфейсом компьютера, пользователь следит за результатом и направляет работу. Перед записью сверить доступность для аккаунта и платформы по официальной справке. Показать фактический результат, не обещать безошибочное выполнение любых задач.',
+      en='Demonstrate one desktop task with Skydive: describe it, watch the interface actions and steer the result. Verify account and platform availability before recording.',
+      demo='Своя запись экрана на учебных данных: исходная задача, последовательность действий и результат.',
+      refs=[('OpenAI · Meet Skydive', 'https://openai.com/index/meet-skydive/'), ('OpenAI · Skydive Help', 'https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows')]),
  dict(title='Что такое локальные нейросети и зачем они нужны бизнесу?',
       angle='Обработка учебного документа на своём компьютере: где полезен локальный запуск и что проверить.',
       ru='Локальная нейросеть выполняет вычисления на твоём компьютере или сервере компании. Это может быть полезно для документов, доступа без постоянного интернета и контроля инфраструктуры. Но слово «локальная» ещё не описывает всю цепочку данных: проверь приложение, поиск, плагины и журналирование. Для первого теста возьми учебные документы и одну задачу извлечения полей. Сравни точность, скорость и расходы. Железо, лицензия модели и обслуживание — часть выбора. Оценивай решение на собственной задаче.',
@@ -23,18 +23,18 @@ topics = [
       demo='Схема «документ → локальная модель → поля». Реальная запись на тестовых данных; цифры добавлять после замера.',
       slides=[('LOCAL AI, EXPLAINED', 'Модель считает на твоём компьютере или сервере компании.'), ('WHERE IT HELPS', 'Документы, работа без постоянного интернета, контроль инфраструктуры.'), ('CHECK THE DATA PATH', 'Проверь, где работают приложение, поиск и плагины, куда уходят журналы.'), ('HARDWARE AND LICENSES', 'Скорость зависит от модели и оборудования. Лицензия задаёт условия использования.'), ('ONE SMALL PILOT', 'Учебные документы → одна задача извлечения полей → ручная проверка.'), ('MEASURE THE RESULT', 'Сравни точность, время и стоимость обслуживания на своей задаче.')],
       refs=[('Ollama · Documentation', 'https://docs.ollama.com/')]),
- dict(title='Почему искусственный интеллект выдумывает информацию?',
-      angle='Хук: «ИИ назвал цену услуги, которой нет в прайсе». Правдоподобный ответ и проверка источника.',
-      ru='ИИ уверенно назвал цену услуги, которой нет в прайсе. Звучит как готовый ответ, но это выдумка. Языковая модель может продолжить текст правдоподобной фразой, даже когда фактов для ответа не хватает. В бизнесе такой ответ легко превращается в обещание клиенту. Цена должна приходить из действующего прайса, срок — из расписания, остаток — из склада. Проси источник и открывай его: ссылка тоже может оказаться выдуманной. Добавь вопросы, на которые в документах нет ответа. Хороший результат здесь — сообщить, что данных недостаточно, и передать вопрос человеку.',
-      en='AI just quoted a service missing from the price list. Language models can produce plausible text without enough supporting facts. Use current sources for prices, availability and deadlines. Open cited sources and test questions your documents cannot answer. Missing information should trigger clarification.',
-      demo='00–05: вымышленная цена. 05–18: пустой пункт в учебном прайсе. 18–35: объяснение. 35–50: источник и запрос уточнения.',
-      refs=[('IBM · AI hallucinations', 'https://www.ibm.com/think/topics/ai-hallucinations')]),
  dict(title='Что такое RAG и зачем он нужен бизнесу?',
       angle='Ответ на вопрос о доставке по актуальным правилам; показать найденный пункт и вопрос без ответа.',
       ru='Чтобы отвечать по правилам компании, ИИ сначала должен получить эти правила. RAG соединяет поиск по базе знаний и генерацию ответа: система находит подходящие фрагменты и передаёт их модели вместе с вопросом. Для старта выбери одну тему — условия доставки. Оставь действующие документы, назначь ответственного за обновления и проси ссылку на конкретный пункт. Отдельно проверь, нашла ли система нужный фрагмент и правильно ли его поняла. Если адрес вне описанной зоны, нельзя обещать доставку по аналогии. RAG помогает использовать внутренние знания, но не отменяет проверку ответов.',
       en='RAG retrieves relevant passages before AI writes an answer. Start with current delivery rules and require a source reference. Check retrieval and answer accuracy separately. If the documents do not cover the address, ask for clarification instead of inventing a promise.',
-      demo='Вопрос → найденный пункт правил → ответ со ссылкой. Отдельно показать адрес вне зоны действия документа.',
+      demo='00–05: вопрос клиента о доставке. 05–18: поиск пункта в базе знаний. 18–35: ответ со ссылкой на правило. 35–50: адрес вне зоны → запрос уточнения.',
       refs=[('IBM · RAG', 'https://www.ibm.com/think/topics/retrieval-augmented-generation')]),
+ dict(title='Почему искусственный интеллект выдумывает информацию, что такое галлюцинации?',
+      angle='Хук: «ИИ назвал цену услуги, которой нет в прайсе». Правдоподобный ответ и проверка источника.',
+      ru='ИИ уверенно назвал цену услуги, которой нет в прайсе. Звучит как готовый ответ, но это выдумка. Языковая модель может продолжить текст правдоподобной фразой, даже когда фактов для ответа не хватает. В бизнесе такой ответ легко превращается в обещание клиенту. Цена должна приходить из действующего прайса, срок — из расписания, остаток — из склада. Проси источник и открывай его: ссылка тоже может оказаться выдуманной. Добавь вопросы, на которые в документах нет ответа. Хороший результат здесь — сообщить, что данных недостаточно, и передать вопрос человеку.',
+      en='AI just quoted a service missing from the price list. Language models can produce plausible text without enough supporting facts. Use current sources for prices, availability and deadlines. Open cited sources and test questions your documents cannot answer. Missing information should trigger clarification.',
+      demo='Два ответа на один запрос: вымышленная цена без прайса и корректный ответ со ссылкой на действующий прайс.',
+      refs=[('IBM · AI hallucinations', 'https://www.ibm.com/think/topics/ai-hallucinations')]),
  dict(title='Что такое API и как через него подключить ИИ к бизнесу?',
       angle='Цепочка «письмо клиента → извлечение полей → черновик карточки CRM»: роль каждого API.',
       ru='API — способ, которым программы обмениваются запросами и результатами по заданным правилам. Вместо ручного копирования письма приложение может отправить текст модели, получить выделенные поля и передать их в CRM. Но API модели не даёт автоматически доступ ко всем системам бизнеса: у CRM и почты свои интерфейсы и разрешения. Начни с черновика карточки, оставь ссылку на исходное письмо и проверь дубли. Неуказанный бюджет должен остаться неизвестным. Затем решай, какие случаи можно записывать автоматически. Измеряй ошибки и время ручного переноса.',
@@ -54,12 +54,13 @@ topics = [
       en='An AI Skill packages instructions and supporting resources for a recurring task. For a weekly report, define inputs, checks, the output format and when to ask for clarification. Test several examples and assign an owner for updates. Skills still depend on the application, tools and permissions.',
       demo='00–05: повторяемый запрос. 05–18: папка SKILL.md и шаблон. 18–35: учебный отчёт. 35–50: нет периода → уточнение.',
       refs=[('Anthropic · Agent Skills', 'https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview')]),
- dict(title='ChatGPT Skydive — как искусственный интеллект управляет компьютером?',
-      angle='Живое демо одной задачи: наблюдение за экраном, действия и изменение команды по ходу работы.',
-      ru='Разобрать Skydive на одной демонстрации: пользователь описывает задачу, помощник работает с интерфейсом компьютера, пользователь следит за результатом и направляет работу. Перед записью сверить доступность для аккаунта и платформы по официальной справке. Показать фактический результат, не обещать безошибочное выполнение любых задач.',
-      en='Demonstrate one desktop task with Skydive: describe it, watch the interface actions and steer the result. Verify account and platform availability before recording.',
-      demo='Своя запись экрана на учебных данных: исходная задача, последовательность действий и результат.',
-      refs=[('OpenAI · Meet Skydive', 'https://openai.com/index/meet-skydive/'), ('OpenAI · Skydive Help', 'https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows')]),
+ dict(title='Что такое Context Engineering и почему контекст важнее промпта?',
+      angle='Одинаковый запрос на КП: без прайса и с действующими условиями и образцом результата.',
+      ru='Можно час подбирать идеальный промпт и получить предложение со старой ценой. Если у помощника нет актуального прайса, нужных условий и примера результата, формулировка запроса не заменит эти данные. Context Engineering — работа с тем, какую информацию ИИ получает в нужный момент: инструкции, документы, историю и результаты инструментов. Собери компактный пакет для одной задачи: цель, текущие данные, ограничения и образец. Убери противоречивые версии. Затем сравни два результата на одинаковом запросе. Хороший промпт остаётся полезным, но качество рабочего контекста часто определяет, можно ли использовать ответ.',
+      en='A polished prompt cannot replace an up-to-date price list. Context engineering manages the information available to AI: instructions, relevant documents, history and tool results. Provide a goal, current facts, constraints and an example. Remove conflicting versions and compare the results.',
+      demo='Два черновика КП рядом. Один запрос, разные исходные данные. Подсветить цену и источник.',
+      slides=[('CONTEXT > PROMPT', 'Идеальный промпт не заменит актуальный прайс и условия работы.'), ('WHAT IS CONTEXT?', 'Инструкции, документы, история диалога и результаты инструментов в момент ответа.'), ('WHY PROMPTS FAIL', 'Без свежих данных и ограничений модель заполняет пробелы догадками.'), ('COMPACT PACKAGE', 'Для одной задачи собери: цель, текущие факты, ограничения и образец результата.'), ('CLEAN SOURCES', 'Убери противоречивые версии файлов и старые прайсы до запуска.'), ('COMPARE OUTPUTS', 'Проверь два ответа на один запрос: без контекста и с рабочим пакетом данных.')],
+      refs=[('Anthropic · Context engineering', 'https://www.anthropic.com/research/effective-context-engineering-for-ai-agents')]),
  dict(title='Claude Opus 5.6 — что нового и какие возможности открываются для бизнеса?',
       angle='Официальный анонс через бизнес-задачи: документы, анализ, код и визуальная работа. Проверить один бриф.',
       ru='Взять официальный анонс Opus 5.6 от 21 декабря 2026 года и выделить изменения для работы с документами, анализом, кодом и визуальными задачами. Демонстрацию провести на одном брифе с проверяемым результатом. Отдельно указать: что заявляет Anthropic и что показал наш тест. Не выдавать бенчмарки поставщика за измеренный эффект для бизнеса.',
@@ -67,12 +68,26 @@ topics = [
       demo='Официальный анонс → один бриф → проверка результата. Время и правки фиксировать только после теста.',
       refs=[('Anthropic · Opus 5.6', 'https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6')]),
 ]
-slots = [('2026-12-28','post','P.01'),('2026-12-30','post','P.02'),('2026-12-31','cards','C.01'),('2027-01-03','reels','R.01'),('2027-01-04','post','P.03'),('2027-01-06','post','P.04'),('2027-01-07','cards','C.02'),('2027-01-10','reels','R.02')]
-weeks = [dict(weekNum=1,label='WEEK 01 · 28 ДЕК 2026 — 3 ЯНВ 2027',posts=[]),dict(weekNum=2,label='WEEK 02 · 4–10 ЯНВ 2027',posts=[])]
+slots = [
+    ('2026-12-28','post','P.01'),
+    ('2026-12-30','post','P.02'),
+    ('2026-12-31','cards','C.01'),
+    ('2027-01-03','reels','R.01'),
+    ('2027-01-04','post','P.03'),
+    ('2027-01-06','post','P.04'),
+    ('2027-01-07','cards','C.02'),
+    ('2027-01-10','reels','R.02'),
+    ('2027-01-12','cards','C.03'),
+    ('2027-01-14','post','P.05'),
+]
+weeks = [
+    dict(weekNum=1,label='WEEK 01 · 28 ДЕК 2026 — 3 ЯНВ 2027',posts=[]),
+    dict(weekNum=2,label='WEEK 02 · 4–10 ЯНВ 2027',posts=[]),
+    dict(weekNum=3,label='WEEK 03 · 11–17 ЯНВ 2027',posts=[]),
+]
 for i, t in enumerate(topics):
     t['number'] = i+1
-    t['publishDate'] = slots[i][0] if i < 8 else None
-    if i >= 8: continue
+    t['publishDate'] = slots[i][0]
     publish, fmt, code = slots[i]
     d = date.fromisoformat(publish)
     text = t['en']+'\n\n'+t['ru']
@@ -86,16 +101,16 @@ page = (ROOT / 'template.launch.html').read_text(encoding='utf-8')
 start = page.index('    const DEFAULT_WEEKS = ')
 end = page.index('    function formatLabel',start)
 page = page[:start]+'    const DEFAULT_WEEKS = '+json.dumps(weeks,ensure_ascii=False,indent=2)+';\n\n'+page[end:]
-page = page.replace('twiglles_minimal_weekly_plan_v5_launch_dec28', 'twiglles_minimal_weekly_plan_v6_user_topics')
+page = page.replace('twiglles_minimal_weekly_plan_v5_launch_dec28', 'twiglles_minimal_weekly_plan_v7_gdoc_plan')
 page = re.sub(r'const LEGACY_STORAGE_KEYS = \[[^;]+;', 'const LEGACY_STORAGE_KEYS = [];', page, count=1)
-page = page.replace('11–28 января — следующий этап.', 'Темы 1–8 — в календаре; 9–10 — в резерве без даты.')
+page = page.replace('11–28 января — следующий этап.', 'Все 10 тем распределены на 3 недели (28 дек — 14 янв).')
 page = page.replace('<span class="micro-pill" title="Запуск', '<button type="button" class="pill-btn" id="topicsButton" onclick="openTopicsCatalog()">Все 10 тем</button>\n        <span class="micro-pill" title="Запуск',1)
 items = []
 for t in topics:
     status = ('Выход '+date.fromisoformat(t['publishDate']).strftime('%d.%m.%Y')) if t['publishDate'] else 'Резерв · дата пока не назначена'
     refs = ' '.join(f'<a href="{escaping.escape(url,quote=True)}" target="_blank" rel="noopener">{escaping.escape(label)} ↗</a>' for label,url in t['refs'])
     items.append(f'<li><h3>{escaping.escape(t["title"])}</h3><p class="catalog-status">{status}</p><p>{escaping.escape(t["angle"])}</p><div class="catalog-sources">{refs}</div></li>')
-catalog = '<div class="modal-bg" id="topicsModal" role="dialog" aria-modal="true" aria-labelledby="topicsTitle" onclick="closeTopicsCatalog()"><div class="modal-box" onclick="event.stopPropagation()"><div class="modal-top"><div class="modal-title" id="topicsTitle">Ваш список · 10 тем</div><button type="button" class="round-btn" id="closeTopicsButton" aria-label="Закрыть список тем" onclick="closeTopicsCatalog()">✕</button></div><p>Первые восемь тем — в календаре двух недель. Skydive и Opus 5.6 сохранены в резерве без даты.</p><ol class="topics-catalog">'+''.join(items)+'</ol></div></div>\n\n'
+catalog = '<div class="modal-bg" id="topicsModal" role="dialog" aria-modal="true" aria-labelledby="topicsTitle" onclick="closeTopicsCatalog()"><div class="modal-box" onclick="event.stopPropagation()"><div class="modal-top"><div class="modal-title" id="topicsTitle">Ваш список · 10 тем</div><button type="button" class="round-btn" id="closeTopicsButton" aria-label="Закрыть список тем" onclick="closeTopicsCatalog()">✕</button></div><p>Все десять тем распределены по календарю на три недели (28 декабря 2026 — 14 января 2027).</p><ol class="topics-catalog">'+''.join(items)+'</ol></div></div>\n\n'
 page = page.replace('  <!-- EMERGENCY BACKUP MODAL -->', catalog+'  <!-- EMERGENCY BACKUP MODAL -->',1)
 page = page.replace('  </style>', '''
     #topicsModal .modal-box { max-width: 860px; }
@@ -132,9 +147,9 @@ page = page.replace('    const mediaStore', functions+'    const mediaStore',1)
 (ROOT/'index.html').write_text(page,encoding='utf-8')
 (ROOT/'schedule.json').write_text(json.dumps(weeks,ensure_ascii=False,indent=2),encoding='utf-8')
 (ROOT/'topics.json').write_text(json.dumps(topics,ensure_ascii=False,indent=2),encoding='utf-8')
-lines = ['# Twiglles AI · текущая версия', '', 'Запуск: 28.12.2026–28.01.2027. Заполнены первые две недели. В каждой — один Reels, одна карусель и два поста.', '', 'Источник: точный список из 10 тем пользователя в текущем чате. Прежняя подборка заменена. Темы 1–8 стоят в календаре по порядку списка, темы 9–10 доступны через «Все 10 тем» как резерв без даты.', '', '| Дата | Формат | Тема |', '|---|---|---|']
+lines = ['# Twiglles AI · текущая версия', '', 'Запуск: 28.12.2026–28.01.2027. Распределены все 10 тем на три недели (28.12.2026–14.01.2027) по актуальному Google Документу «Twiglles AI — контент-план».', '', '| Дата | Формат | Тема |', '|---|---|---|']
 for w in weeks:
     for p in w['posts']: lines.append(f"| {p['publishDate']} | {p['format']} | {p['title']} |")
-lines += ['', '## Резерв без даты', '', *[f"{t['number']}. {t['title']}" for t in topics[8:]], '', 'Тексты, задания, источники и резервные материалы обновлены под новые темы. Названия Skydive и Opus 5.6 подтверждены официальными страницами OpenAI и Anthropic 23.12.2026. Старые localStorage v4/v5 остаются архивом и не подменяют новую версию v6.', '', 'Файл: index.html. Данные: topics.json, schedule.json. Пересборка: python update_plan.py.', '', 'Публикация заблокирована правами GitHub: интеграция не может записывать файл, аккаунт Git Artemev009 не имеет доступа на запись в Twiglles/ai-plan. Сайт https://twiglles.github.io/ai-plan/ пока не обновлён. Готовая локальная версия проверяется verify_plan.py.']
+lines += ['', 'Тексты, задания, источники и резервные материалы обновлены под новый порядок и форматы. Старые localStorage v4/v5/v6 остаются архивом и не подменяют новую версию v7.', '', 'Файл: index.html. Данные: topics.json, schedule.json. Пересборка: python update_plan.py.', '', 'Опубликовано на GitHub Pages: https://artemev009.github.io/ai-plan/ (репозиторий https://github.com/Artemev009/ai-plan).']
 (ROOT/'PLAN.md').write_text('\n'.join(lines)+'\n',encoding='utf-8')
-print('Updated: 10 exact user topics; 8 calendar publications and 2 reserve topics.')
+print('Updated: 10 topics across 3 weeks from Google Doc.')
