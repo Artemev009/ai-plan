@@ -1,28 +1,38 @@
-# Twiglles AI — Минималистичный контент-план (GitHub Pages + Диск)
+# Twiglles AI — Контент-план
 
-Готовый статический пакет для публикации на **GitHub Pages** с дублированием текстов и загруженных PNG/видео на **Google Диск** или **Яндекс Диск**.
+Статическая страница контент-плана Twiglles AI, опубликованная через GitHub Pages.
 
-## 1. Как загрузить на GitHub Pages (3 минуты)
-1. Создайте новый репозиторий на GitHub (например, `twiglles-plan`).
-2. Загрузите в корень репозитория файлы `index.html` и `.nojekyll` из этой папки.
-3. Откройте **Settings → Pages → Source: Deploy from a branch → `main` / `/ (root)` → Save**.
-4. Через 1–2 минуты план откроется по ссылке `https://<ваш-логин>.github.io/twiglles-plan/`.
+- **Сайт:** https://artemev009.github.io/ai-plan/
+- **Репозиторий:** https://github.com/Artemev009/ai-plan
 
-## 2. Подключение Google Диска (лучший вариант для команды)
-Не требует хранения паролей или OAuth-токенов в браузере и не протухает.
-1. Откройте [script.google.com](https://script.google.com) → **Новый проект**.
-2. Скопируйте код из [google_drive_webhook.gs](google_drive_webhook.gs) (или прямо кнопкой внутри модалки `Диск: подключить` на сайте).
-3. Нажмите **Deploy → New deployment → Web app**:
-   - Execute as: **Me**
-   - Who has access: **Anyone**
-4. Скопируйте выданный URL (`https://script.google.com/macros/s/.../exec`) и вставьте в настройках `Диск: подключить` на странице.
-5. После нажатия кнопки облака справа от `upload` на вашем Google Диске автоматически создастся папка:
-   `Twiglles_AI_Content_Plan / WEEK 01 ... / C.01_... / post_text.txt + PNG`.
+> **Примечание о сохранении данных:** изменения на странице сейчас сохраняются в `localStorage` браузера отдельно у каждого посетителя (общего сервера/базы данных в этой версии нет).
 
-> Для тяжёлых видео Reels (> 22 МБ) используйте Яндекс Диск (прямой upload) или кладите ссылку на видео в поле автора.
+## Состав проекта
 
-## 3. Подключение Яндекс Диска (подходит и для тяжёлых видео)
-Яндекс Диск REST API работает прямо из браузера с GitHub Pages (CORS разрешён).
-1. Получите OAuth-токен на [Полигоне Яндекс Диска](https://yandex.ru/dev/disk/poligon/) (кнопка «Получить OAuth-токен»).
-2. В шапке контент-плана нажмите **Диск: подключить → Яндекс Диск**, вставьте токен и сохраните.
-3. **Важно по безопасности:** никогда не вписывайте OAuth-токен в `index.html` и не пушьте его на GitHub! Токен хранится только локально в `localStorage` вашего браузера.
+- `index.html` — готовая страница для публикации на GitHub Pages
+- `topics.json`, `schedule.json` — данные тем и расписания
+- `PLAN.md` — описание текущей версии плана
+- `template.launch.html`, `update_plan.py`, `update_topics.py` — исходники и скрипты для пересборки `index.html`
+- `verify_plan.py` — локальная проверка собранной страницы (Playwright)
+- `assets/`, `.nojekyll`, `google_drive_webhook.gs` — статические ресурсы и вспомогательные файлы
+
+## Как публиковать следующие обновления
+
+1. Внесите изменения в темы/расписание в `update_topics.py` (или в нужные исходники).
+2. Пересоберите страницу и данные:
+   ```bash
+   python update_plan.py
+   ```
+3. При необходимости проверьте страницу локально:
+   ```bash
+   python verify_plan.py
+   ```
+4. Зафиксируйте и отправьте изменения на GitHub (из папки репозитория):
+   ```bash
+   git add index.html PLAN.md topics.json schedule.json update_topics.py update_plan.py template.launch.html verify_plan.py README.md
+   git commit -m "Update content plan"
+   git push origin main
+   ```
+5. Через 1–2 минуты GitHub Pages автоматически обновит сайт по адресу https://artemev009.github.io/ai-plan/.
+
+> Не загружайте в репозиторий токены доступа, секреты, `__pycache__`, резервные копии и служебные скриншоты (`preview-*.png`).
