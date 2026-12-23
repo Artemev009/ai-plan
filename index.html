@@ -1914,6 +1914,15 @@
     }
     @media (max-width: 1179px) { .two-col { height: auto; } }
     .proj-title-input { text-overflow: ellipsis; }
+
+    #topicsModal .modal-box { max-width: 860px; }
+    #topicsModal .modal-box > p { font-size: 12px; line-height: 1.6; }
+    .topics-catalog { overflow-y: auto; padding: 2px 8px 8px 28px; min-height: 0; }
+    .topics-catalog li { padding: 12px 0; border-top: 1px solid rgba(24,24,27,.1); }
+    .topics-catalog h3 { font-size: 14px; line-height: 1.5; }
+    .topics-catalog p { font-size: 12px; line-height: 1.6; margin-top: 6px; }
+    .catalog-status { color: var(--burgundy); font-weight: 600; }
+    .catalog-sources { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 7px; font-size: 11px; }
   </style>
 </head>
 <body>
@@ -1931,11 +1940,12 @@
           <span class="cloud-dot"></span>
           <span id="cloudPillText">Яндекс Диск · вкл</span>
         </button>
+        <button type="button" class="pill-btn" id="topicsButton" onclick="openTopicsCatalog()">Все 10 тем</button>
         <span class="micro-pill" title="Запуск 28.12.2026–28.01.2027; заполнено 28.12–10.01">1 REELS + 1 КАРУСЕЛЬ + 2 ПОСТА</span>
       </div>
     </header>
 
-    <p class="launch-summary">Запуск 28.12.2026 — 28.01.2027 · Заполнены первые две недели: 28.12 — 10.01 · Пн / Ср — пост · Чт — карусель · Вс — Reels. 11–28 января — следующий этап.</p>
+    <p class="launch-summary">Запуск 28.12.2026 — 28.01.2027 · Заполнены первые две недели: 28.12 — 10.01 · Пн / Ср — пост · Чт — карусель · Вс — Reels. Темы 1–8 — в календаре; 9–10 — в резерве без даты.</p>
 
     <!-- MAIN 2-ZONE WORKSPACE: LEFT BURGUNDY WEEK FRAME + RIGHT (TG 24H TOP / FORMULA 3+1 BOTTOM) -->
     <div class="workspace-grid">
@@ -2230,6 +2240,8 @@
     </div>
   </div>
 
+<div class="modal-bg" id="topicsModal" role="dialog" aria-modal="true" aria-labelledby="topicsTitle" onclick="closeTopicsCatalog()"><div class="modal-box" onclick="event.stopPropagation()"><div class="modal-top"><div class="modal-title" id="topicsTitle">Ваш список · 10 тем</div><button type="button" class="round-btn" id="closeTopicsButton" aria-label="Закрыть список тем" onclick="closeTopicsCatalog()">✕</button></div><p>Первые восемь тем — в календаре двух недель. Skydive и Opus 5.6 сохранены в резерве без даты.</p><ol class="topics-catalog"><li><h3>Что такое ИИ-агенты и чем они отличаются от ChatGPT?</h3><p class="catalog-status">Выход 28.12.2026</p><p>Один запрос клиента: получить текст ответа или проверить заказ через подключённые инструменты.</p><div class="catalog-sources"><a href="https://www.anthropic.com/research/building-effective-agents" target="_blank" rel="noopener">Anthropic · Agents ↗</a></div></li><li><h3>Что такое Context Engineering и почему контекст важнее промпта?</h3><p class="catalog-status">Выход 30.12.2026</p><p>Одинаковый запрос на КП: без прайса и с действующими условиями и образцом результата.</p><div class="catalog-sources"><a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener">Anthropic · Context engineering ↗</a></div></li><li><h3>Что такое локальные нейросети и зачем они нужны бизнесу?</h3><p class="catalog-status">Выход 31.12.2026</p><p>Обработка учебного документа на своём компьютере: где полезен локальный запуск и что проверить.</p><div class="catalog-sources"><a href="https://docs.ollama.com/" target="_blank" rel="noopener">Ollama · Documentation ↗</a></div></li><li><h3>Почему искусственный интеллект выдумывает информацию?</h3><p class="catalog-status">Выход 03.01.2027</p><p>Хук: «ИИ назвал цену услуги, которой нет в прайсе». Правдоподобный ответ и проверка источника.</p><div class="catalog-sources"><a href="https://www.ibm.com/think/topics/ai-hallucinations" target="_blank" rel="noopener">IBM · AI hallucinations ↗</a></div></li><li><h3>Что такое RAG и зачем он нужен бизнесу?</h3><p class="catalog-status">Выход 04.01.2027</p><p>Ответ на вопрос о доставке по актуальным правилам; показать найденный пункт и вопрос без ответа.</p><div class="catalog-sources"><a href="https://www.ibm.com/think/topics/retrieval-augmented-generation" target="_blank" rel="noopener">IBM · RAG ↗</a></div></li><li><h3>Что такое API и как через него подключить ИИ к бизнесу?</h3><p class="catalog-status">Выход 06.01.2027</p><p>Цепочка «письмо клиента → извлечение полей → черновик карточки CRM»: роль каждого API.</p><div class="catalog-sources"><a href="https://developers.openai.com/api/docs/guides/function-calling" target="_blank" rel="noopener">OpenAI · Function calling ↗</a></div></li><li><h3>Как устроена память искусственного интеллекта?</h3><p class="catalog-status">Выход 07.01.2027</p><p>Три слоя: знания модели, контекст текущей работы и сохранённые данные приложения.</p><div class="catalog-sources"><a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener">Anthropic · Context engineering ↗</a></div></li><li><h3>Что такое AI Skills и как расширять возможности нейросетей?</h3><p class="catalog-status">Выход 10.01.2027</p><p>Недельный отчёт: собрать инструкцию, шаблон и пример проверки результата.</p><div class="catalog-sources"><a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview" target="_blank" rel="noopener">Anthropic · Agent Skills ↗</a></div></li><li><h3>ChatGPT Skydive — как искусственный интеллект управляет компьютером?</h3><p class="catalog-status">Резерв · дата пока не назначена</p><p>Живое демо одной задачи: наблюдение за экраном, действия и изменение команды по ходу работы.</p><div class="catalog-sources"><a href="https://openai.com/index/meet-skydive/" target="_blank" rel="noopener">OpenAI · Meet Skydive ↗</a> <a href="https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows" target="_blank" rel="noopener">OpenAI · Skydive Help ↗</a></div></li><li><h3>Claude Opus 5.6 — что нового и какие возможности открываются для бизнеса?</h3><p class="catalog-status">Резерв · дата пока не назначена</p><p>Официальный анонс через бизнес-задачи: документы, анализ, код и визуальная работа. Проверить один бриф.</p><div class="catalog-sources"><a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">Anthropic · Opus 5.6 ↗</a></div></li></ol></div></div>
+
   <!-- EMERGENCY BACKUP MODAL -->
   <div class="modal-bg" id="emModal" onclick="closeEmergency()">
     <div class="modal-box" onclick="event.stopPropagation()">
@@ -2253,8 +2265,8 @@
   <div class="toast" id="toast">Сохранено</div>
 
   <script>
-    const STORAGE_KEY = 'twiglles_minimal_weekly_plan_v5_launch_dec28';
-    const LEGACY_STORAGE_KEYS = ['twiglles_minimal_weekly_plan_v4', 'twiglles_minimal_weekly_plan_v3', 'twiglles_minimal_weekly_plan_v2'];
+    const STORAGE_KEY = 'twiglles_minimal_weekly_plan_v6_user_topics';
+    const LEGACY_STORAGE_KEYS = [];
     const CLOUD_KEY = 'twiglles_cloud_sync_cfg_v2';
     const DEFAULT_PROXY_URL = 'https://twiglles-ai-yadisk.netlify.app/api/yadisk-proxy';
     const PINTEREST_KEY = 'twiglles_pinterest_board_url_v1';
@@ -2328,115 +2340,104 @@ function sanitize_(s) {
     "label": "WEEK 01 · 28 ДЕК 2026 — 3 ЯНВ 2027",
     "posts": [
       {
-        "id": "launch-p-01",
+        "id": "user-topic-01",
         "code": "P.01",
         "format": "post",
-        "priority": "P0",
-        "editorDeadline": "2026-12-27",
+        "priority": "P1",
         "publishDate": "2026-12-28",
         "authorDeadline": "2026-12-26",
-        "title": "Почему ИИ уверенно выдумывает факты",
-        "idea": "Банк тем №4 · Понятно об ИИ. Один статичный визуал 3:4 + текст EN → RU. В кадре три красивые ссылки. Кликаем: одна не существует, другая не подтверждает фразу. Остаётся исходный документ с нужным пунктом. Проверяем: Доля неподтверждённых утверждений и число выдуманных источников.",
+        "editorDeadline": "2026-12-27",
+        "title": "Что такое ИИ-агенты и чем они отличаются от ChatGPT?",
+        "idea": "Тема 1 из списка пользователя. Один запрос клиента: получить текст ответа или проверить заказ через подключённые инструменты. Визуал: Один запрос → текст в чате / поиск заказа / черновик ответа. Показать подключённые инструменты и точку проверки сотрудником.",
+        "links": [
+          {
+            "label": "Anthropic · Agents",
+            "url": "https://www.anthropic.com/research/building-effective-agents"
+          }
+        ],
+        "authorText": "An AI agent can choose steps and use connected tools to complete a task. ChatGPT is a product that can also include agentic capabilities. Start with one workflow: look up an order, check its status and draft a reply. Define permissions and review the result.\n\nТы просишь ИИ подготовить ответ клиенту — и получаешь текст. Но кто проверит наличие товара и создаст заказ? Агентная система может выбирать следующие шаги и обращаться к подключённым инструментам. Для этого нужны права, данные и предел самостоятельности. ChatGPT — название продукта, а агент — способ организации работы: внутри ChatGPT тоже могут быть агентные возможности. Начни с одного процесса: найти заказ, проверить статус и подготовить ответ. Запись в CRM подключай после проверки на примерах. Сравнивай завершённые задачи и исправления, а не длину ответа.",
+        "fallbackText": "An AI agent can choose steps and use connected tools to complete a task. ChatGPT is a product that can also include agentic capabilities. Start with one workflow: look up an order, check its status and draft a reply. Define permissions and review the result.\n\nТы просишь ИИ подготовить ответ клиенту — и получаешь текст. Но кто проверит наличие товара и создаст заказ? Агентная система может выбирать следующие шаги и обращаться к подключённым инструментам. Для этого нужны права, данные и предел самостоятельности. ChatGPT — название продукта, а агент — способ организации работы: внутри ChatGPT тоже могут быть агентные возможности. Начни с одного процесса: найти заказ, проверить статус и подготовить ответ. Запись в CRM подключай после проверки на примерах. Сравнивай завершённые задачи и исправления, а не длину ответа.\n\nЗАДАНИЕ\nОдин запрос клиента: получить текст ответа или проверить заказ через подключённые инструменты.\nОдин запрос → текст в чате / поиск заказа / черновик ответа. Показать подключённые инструменты и точку проверки сотрудником.",
+        "moduleOrder": [
+          "brief",
+          "author",
+          "upload"
+        ],
+        "userTopicNumber": 1
+      },
+      {
+        "id": "user-topic-02",
+        "code": "P.02",
+        "format": "post",
+        "priority": "P1",
+        "publishDate": "2026-12-30",
+        "authorDeadline": "2026-12-28",
+        "editorDeadline": "2026-12-29",
+        "title": "Что такое Context Engineering и почему контекст важнее промпта?",
+        "idea": "Тема 2 из списка пользователя. Одинаковый запрос на КП: без прайса и с действующими условиями и образцом результата. Визуал: Два черновика КП рядом. Один запрос, разные исходные данные. Подсветить цену и источник.",
+        "links": [
+          {
+            "label": "Anthropic · Context engineering",
+            "url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents"
+          }
+        ],
+        "authorText": "A polished prompt cannot replace an up-to-date price list. Context engineering manages the information available to AI: instructions, relevant documents, history and tool results. Provide a goal, current facts, constraints and an example. Remove conflicting versions and compare the results.\n\nМожно час подбирать идеальный промпт и получить предложение со старой ценой. Если у помощника нет актуального прайса, нужных условий и примера результата, формулировка запроса не заменит эти данные. Context Engineering — работа с тем, какую информацию ИИ получает в нужный момент: инструкции, документы, историю и результаты инструментов. Собери компактный пакет для одной задачи: цель, текущие данные, ограничения и образец. Убери противоречивые версии. Затем сравни два результата на одинаковом запросе. Хороший промпт остаётся полезным, но качество рабочего контекста часто определяет, можно ли использовать ответ.",
+        "fallbackText": "A polished prompt cannot replace an up-to-date price list. Context engineering manages the information available to AI: instructions, relevant documents, history and tool results. Provide a goal, current facts, constraints and an example. Remove conflicting versions and compare the results.\n\nМожно час подбирать идеальный промпт и получить предложение со старой ценой. Если у помощника нет актуального прайса, нужных условий и примера результата, формулировка запроса не заменит эти данные. Context Engineering — работа с тем, какую информацию ИИ получает в нужный момент: инструкции, документы, историю и результаты инструментов. Собери компактный пакет для одной задачи: цель, текущие данные, ограничения и образец. Убери противоречивые версии. Затем сравни два результата на одинаковом запросе. Хороший промпт остаётся полезным, но качество рабочего контекста часто определяет, можно ли использовать ответ.\n\nЗАДАНИЕ\nОдинаковый запрос на КП: без прайса и с действующими условиями и образцом результата.\nДва черновика КП рядом. Один запрос, разные исходные данные. Подсветить цену и источник.",
+        "moduleOrder": [
+          "brief",
+          "author",
+          "upload"
+        ],
+        "userTopicNumber": 2
+      },
+      {
+        "id": "user-topic-03",
+        "code": "C.01",
+        "format": "cards",
+        "priority": "P0",
+        "publishDate": "2026-12-31",
+        "authorDeadline": "2026-12-29",
+        "editorDeadline": "2026-12-30",
+        "title": "Что такое локальные нейросети и зачем они нужны бизнесу?",
+        "idea": "Тема 3 из списка пользователя. Обработка учебного документа на своём компьютере: где полезен локальный запуск и что проверить. Визуал: Схема «документ → локальная модель → поля». Реальная запись на тестовых данных; цифры добавлять после замера.",
+        "links": [
+          {
+            "label": "Ollama · Documentation",
+            "url": "https://docs.ollama.com/"
+          }
+        ],
+        "authorText": "КАРУСЕЛЬ · 6 СЛАЙДОВ · 3:4 · EN → RU\n\nСЛАЙД 1\nEN: LOCAL AI, EXPLAINED\nRU: Модель считает на твоём компьютере или сервере компании.\n\nСЛАЙД 2\nEN: WHERE IT HELPS\nRU: Документы, работа без постоянного интернета, контроль инфраструктуры.\n\nСЛАЙД 3\nEN: CHECK THE DATA PATH\nRU: Проверь, где работают приложение, поиск и плагины, куда уходят журналы.\n\nСЛАЙД 4\nEN: HARDWARE AND LICENSES\nRU: Скорость зависит от модели и оборудования. Лицензия задаёт условия использования.\n\nСЛАЙД 5\nEN: ONE SMALL PILOT\nRU: Учебные документы → одна задача извлечения полей → ручная проверка.\n\nСЛАЙД 6\nEN: MEASURE THE RESULT\nRU: Сравни точность, время и стоимость обслуживания на своей задаче.\n\nCAPTION · EN → RU\n\nA local model runs on your computer or a company server. Check the entire data path, hardware requirements and model license. Compare accuracy, speed and maintenance effort on one test task.\n\nЛокальная нейросеть выполняет вычисления на твоём компьютере или сервере компании. Это может быть полезно для документов, доступа без постоянного интернета и контроля инфраструктуры. Но слово «локальная» ещё не описывает всю цепочку данных: проверь приложение, поиск, плагины и журналирование. Для первого теста возьми учебные документы и одну задачу извлечения полей. Сравни точность, скорость и расходы. Железо, лицензия модели и обслуживание — часть выбора. Оценивай решение на собственной задаче.",
+        "fallbackText": "КАРУСЕЛЬ · 6 СЛАЙДОВ · 3:4 · EN → RU\n\nСЛАЙД 1\nEN: LOCAL AI, EXPLAINED\nRU: Модель считает на твоём компьютере или сервере компании.\n\nСЛАЙД 2\nEN: WHERE IT HELPS\nRU: Документы, работа без постоянного интернета, контроль инфраструктуры.\n\nСЛАЙД 3\nEN: CHECK THE DATA PATH\nRU: Проверь, где работают приложение, поиск и плагины, куда уходят журналы.\n\nСЛАЙД 4\nEN: HARDWARE AND LICENSES\nRU: Скорость зависит от модели и оборудования. Лицензия задаёт условия использования.\n\nСЛАЙД 5\nEN: ONE SMALL PILOT\nRU: Учебные документы → одна задача извлечения полей → ручная проверка.\n\nСЛАЙД 6\nEN: MEASURE THE RESULT\nRU: Сравни точность, время и стоимость обслуживания на своей задаче.\n\nCAPTION · EN → RU\n\nA local model runs on your computer or a company server. Check the entire data path, hardware requirements and model license. Compare accuracy, speed and maintenance effort on one test task.\n\nЛокальная нейросеть выполняет вычисления на твоём компьютере или сервере компании. Это может быть полезно для документов, доступа без постоянного интернета и контроля инфраструктуры. Но слово «локальная» ещё не описывает всю цепочку данных: проверь приложение, поиск, плагины и журналирование. Для первого теста возьми учебные документы и одну задачу извлечения полей. Сравни точность, скорость и расходы. Железо, лицензия модели и обслуживание — часть выбора. Оценивай решение на собственной задаче.\n\nЗАДАНИЕ\nОбработка учебного документа на своём компьютере: где полезен локальный запуск и что проверить.\nСхема «документ → локальная модель → поля». Реальная запись на тестовых данных; цифры добавлять после замера.",
+        "moduleOrder": [
+          "brief",
+          "author",
+          "upload"
+        ],
+        "userTopicNumber": 3
+      },
+      {
+        "id": "user-topic-04",
+        "code": "R.01",
+        "format": "reels",
+        "priority": "P0",
+        "publishDate": "2027-01-03",
+        "authorDeadline": "2026-12-31",
+        "editorDeadline": "2027-01-02",
+        "title": "Почему искусственный интеллект выдумывает информацию?",
+        "idea": "Тема 4 из списка пользователя. Хук: «ИИ назвал цену услуги, которой нет в прайсе». Правдоподобный ответ и проверка источника. Визуал: 00–05: вымышленная цена. 05–18: пустой пункт в учебном прайсе. 18–35: объяснение. 35–50: источник и запрос уточнения.",
         "links": [
           {
             "label": "IBM · AI hallucinations",
             "url": "https://www.ibm.com/think/topics/ai-hallucinations"
           }
         ],
-        "authorText": "A confident AI answer can still contain an invented price, company or link. Before using a draft, check each business-critical fact against its source. Use calculations for totals and let the assistant say it has insufficient information. Try ten questions about your product, including questions your documents cannot answer. Check the links themselves. A convincing sentence is not evidence.\n\nУверенный ответ ИИ ещё не означает, что он проверил факт. Модель может написать правдоподобное название компании, несуществующую ссылку или неправильную сумму. Это называют галлюцинациями. В бизнесе опаснее всего, когда такой ответ выглядит как готовое решение. Что делать? Для фактов проси источник, для расчётов используй вычисление по данным, для неизвестного разреши ответ «не знаю». И проверяй сами ссылки: наличие синего текста ничего не доказывает. Начни с десяти вопросов о своём продукте, включая вопросы, ответа на которые в документах нет. Посмотри, где помощник честно остановится, а где начнёт придумывать.",
+        "authorText": "REELS · 9:16 · 45–55 СЕК\n\nРАСКАДРОВКА\n00–05: вымышленная цена. 05–18: пустой пункт в учебном прайсе. 18–35: объяснение. 35–50: источник и запрос уточнения.\n\nEN-ОЗВУЧКА · КОРОТКАЯ ВЕРСИЯ\nAI just quoted a service missing from the price list. Language models can produce plausible text without enough supporting facts. Use current sources for prices, availability and deadlines. Open cited sources and test questions your documents cannot answer. Missing information should trigger clarification.\n\nRU-СЦЕНАРИЙ · ПОЛНАЯ ВЕРСИЯ\nИИ уверенно назвал цену услуги, которой нет в прайсе. Звучит как готовый ответ, но это выдумка. Языковая модель может продолжить текст правдоподобной фразой, даже когда фактов для ответа не хватает. В бизнесе такой ответ легко превращается в обещание клиенту. Цена должна приходить из действующего прайса, срок — из расписания, остаток — из склада. Проси источник и открывай его: ссылка тоже может оказаться выдуманной. Добавь вопросы, на которые в документах нет ответа. Хороший результат здесь — сообщить, что данных недостаточно, и передать вопрос человеку.\n\nДля EN и RU сделать отдельные версии; субтитры синхронизировать с выбранной озвучкой.",
+        "fallbackText": "REELS · 9:16 · 45–55 СЕК\n\nРАСКАДРОВКА\n00–05: вымышленная цена. 05–18: пустой пункт в учебном прайсе. 18–35: объяснение. 35–50: источник и запрос уточнения.\n\nEN-ОЗВУЧКА · КОРОТКАЯ ВЕРСИЯ\nAI just quoted a service missing from the price list. Language models can produce plausible text without enough supporting facts. Use current sources for prices, availability and deadlines. Open cited sources and test questions your documents cannot answer. Missing information should trigger clarification.\n\nRU-СЦЕНАРИЙ · ПОЛНАЯ ВЕРСИЯ\nИИ уверенно назвал цену услуги, которой нет в прайсе. Звучит как готовый ответ, но это выдумка. Языковая модель может продолжить текст правдоподобной фразой, даже когда фактов для ответа не хватает. В бизнесе такой ответ легко превращается в обещание клиенту. Цена должна приходить из действующего прайса, срок — из расписания, остаток — из склада. Проси источник и открывай его: ссылка тоже может оказаться выдуманной. Добавь вопросы, на которые в документах нет ответа. Хороший результат здесь — сообщить, что данных недостаточно, и передать вопрос человеку.\n\nДля EN и RU сделать отдельные версии; субтитры синхронизировать с выбранной озвучкой.\n\nЗАДАНИЕ\nХук: «ИИ назвал цену услуги, которой нет в прайсе». Правдоподобный ответ и проверка источника.\n00–05: вымышленная цена. 05–18: пустой пункт в учебном прайсе. 18–35: объяснение. 35–50: источник и запрос уточнения.",
         "moduleOrder": [
           "brief",
           "author",
           "upload"
         ],
-        "bankTopicId": 4,
-        "fallbackText": "A confident AI answer can still contain an invented price, company or link. Before using a draft, check each business-critical fact against its source. Use calculations for totals and let the assistant say it has insufficient information. Try ten questions about your product, including questions your documents cannot answer. Check the links themselves. A convincing sentence is not evidence.\n\nУверенный ответ ИИ ещё не означает, что он проверил факт. Модель может написать правдоподобное название компании, несуществующую ссылку или неправильную сумму. Это называют галлюцинациями. В бизнесе опаснее всего, когда такой ответ выглядит как готовое решение. Что делать? Для фактов проси источник, для расчётов используй вычисление по данным, для неизвестного разреши ответ «не знаю». И проверяй сами ссылки: наличие синего текста ничего не доказывает. Начни с десяти вопросов о своём продукте, включая вопросы, ответа на которые в документах нет. Посмотри, где помощник честно остановится, а где начнёт придумывать.\n\nЗАДАНИЕ ПРОДАКШНУ\nЧерновик рабочего документа; источники фактов; вопросы, ответа на которые в данных нет.\nВ кадре три красивые ссылки. Кликаем: одна не существует, другая не подтверждает фразу. Остаётся исходный документ с нужным пунктом.\n\nПРОВЕРКА\nВ прайсе отсутствует услуга срочного монтажа. Попросите назвать её стоимость. Система должна сообщить, что цены нет, и предложить уточнение. Если она выводит правдоподобную сумму, вы обнаружили ошибку ещё до коммерческого предложения клиенту.\n\nПРОМПТ ДЛЯ ДЕМО\nПроверь этот черновик: выдели факты, для каждого укажи подтверждающий фрагмент источника. Неподтверждённое вынеси отдельно. Не достраивай отсутствующие данные."
-      },
-      {
-        "id": "launch-p-02",
-        "code": "P.02",
-        "format": "post",
-        "priority": "P1",
-        "editorDeadline": "2026-12-29",
-        "publishDate": "2026-12-30",
-        "authorDeadline": "2026-12-28",
-        "title": "AI-скилл: как перестать объяснять ИИ одно и то же",
-        "idea": "Банк тем №53 · Из Telegram · AI. Тема сохранена из прежнего плана; подача сверена с банком. Один статичный визуал 3:4 + текст EN → RU. Один и тот же длинный запрос в трёх чатах. Затем папка с инструкцией, шаблоном и проверкой. Открываем готовый результат. Проверяем: Время до принятого результата и количество ручных исправлений.",
-        "links": [
-          {
-            "label": "Anthropic · Agent Skills",
-            "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview"
-          }
-        ],
-        "authorText": "Still explaining the same weekly report in every new chat? Package the task as a skill: instructions, reference materials and a sample result. Define the inputs, checks, output format and when to stop for clarification. Test it on several examples and assign someone to maintain it. Applications support skills differently, and saved instructions still need quality checks.\n\nЕсли каждый сотрудник заново объясняет ИИ, как делать недельный отчёт, попробуй собрать скилл. Это сохранённый способ выполнять задачу: инструкция, нужные материалы и пример результата. В приложениях с поддержкой навыков помощник может применять такой пакет, когда он подходит к задаче. Возьми одну привычную работу. Запиши вход, шаги проверки и формат результата. Дай этот набор коллеге и сравни, как он сработал на нескольких примерах. Владелец процесса обновляет инструкцию, когда меняются правила. Так опыт команды переживёт новый чат и смену исполнителя.",
-        "moduleOrder": [
-          "brief",
-          "author",
-          "upload"
-        ],
-        "bankTopicId": 53,
-        "fallbackText": "Still explaining the same weekly report in every new chat? Package the task as a skill: instructions, reference materials and a sample result. Define the inputs, checks, output format and when to stop for clarification. Test it on several examples and assign someone to maintain it. Applications support skills differently, and saved instructions still need quality checks.\n\nЕсли каждый сотрудник заново объясняет ИИ, как делать недельный отчёт, попробуй собрать скилл. Это сохранённый способ выполнять задачу: инструкция, нужные материалы и пример результата. В приложениях с поддержкой навыков помощник может применять такой пакет, когда он подходит к задаче. Возьми одну привычную работу. Запиши вход, шаги проверки и формат результата. Дай этот набор коллеге и сравни, как он сработал на нескольких примерах. Владелец процесса обновляет инструкцию, когда меняются правила. Так опыт команды переживёт новый чат и смену исполнителя.\n\nЗАДАНИЕ ПРОДАКШНУ\nСуществующий процесс, хороший результат, владелец инструкции.\nОдин и тот же длинный запрос в трёх чатах. Затем папка с инструкцией, шаблоном и проверкой. Открываем готовый результат.\n\nПРОВЕРКА\nСкилл недельного отчёта содержит определения показателей и проверку периода. При нехватке данных он запрашивает уточнение.\n\nПРОМПТ ДЛЯ ДЕМО\nСобери инструкцию для повторяемой задачи. Укажи вход, шаги, шаблон результата, условие остановки и примеры ошибок.",
-        "legacyId": "w3-cards"
-      },
-      {
-        "id": "launch-c-01",
-        "code": "C.01",
-        "format": "cards",
-        "priority": "P0",
-        "editorDeadline": "2026-12-30",
-        "publishDate": "2026-12-31",
-        "authorDeadline": "2026-12-29",
-        "title": "MCP: «USB-C для ИИ» — подключаем рабочие инструменты",
-        "idea": "Банк тем №1 · Понятно об ИИ. Тема сохранена из прежнего плана; подача сверена с банком. 6 слайдов 3:4, EN → RU. 0–4 с: переносим пять файлов в чат. 4–12 с: один переходник MCP соединяет чат и папку. Далее — настоящая запись поиска в тестовых документах, крупно найденный пункт. Взять ритм существующего MCP-ролика проекта. Проверяем: Время поиска договора и доля ответов с верной ссылкой на документ.",
-        "links": [
-          {
-            "label": "MCP · архитектура",
-            "url": "https://modelcontextprotocol.io/docs/learn/architecture"
-          },
-          {
-            "label": "Anthropic · Introducing MCP",
-            "url": "https://www.anthropic.com/news/model-context-protocol"
-          }
-        ],
-        "authorText": "КАРУСЕЛЬ · 6 СЛАЙДОВ · 3:4 · EN → RU\n\nСЛАЙД 1\nEN: MCP: A CONNECTOR FOR AI\nRU: MCP: «USB-C для ИИ» — подключаем рабочие программы\n\nСЛАЙД 2\nEN: MCP is a common protocol that lets an AI application discover and use tools exposed by a server.\nRU: MCP — общий протокол: приложение с ИИ узнаёт, какие инструменты предоставляет подключённый сервер, и обращается к ним.\n\nСЛАЙД 3\nEN: Example: find payment terms in a permitted folder and return a quote with a link.\nRU: Пример: найти условия оплаты в разрешённой папке и вернуть выдержку со ссылкой. Демонстрация на учебных договорах.\n\nСЛАЙД 4\nEN: Choose one task. Find the official server. Check supported actions and follow your application’s setup instructions.\nRU: Выбери одну задачу → найди официальный сервер → проверь доступные действия → подключи по инструкции своего приложения.\n\nСЛАЙД 5\nEN: Start with read access. Verify the developer, permissions and service costs.\nRU: Начни с чтения. Проверь разработчика, запрашиваемые права и стоимость сервиса. Подключение не отменяет подписку.\n\nСЛАЙД 6\nEN: Test a known document and a missing one. Verify the quote and link before expanding access.\nRU: Проверь найденный и отсутствующий документ. Сверь цитату и ссылку. Затем решай, нужны ли права на изменение.\n\nCAPTION · EN → RU\n\nMCP connects AI applications to tools exposed by servers. Start with one task and verify the result against the original document.\n\nХватит переносить данные из каждой программы в чат вручную. Для подключения инструментов есть MCP — общий стандарт общения ИИ с другими сервисами. Представь переходник: подключил документы, и помощник может искать нужные файлы. Подключил CRM — может обращаться к доступным данным о заявках. MCP-сервер — программа, которая предоставляет эти возможности. Как начать? Выбери одну задачу, найди официальный сервер нужного сервиса и подключи его в приложении с поддержкой MCP по инструкции. Проверь доступы: чтение и изменение — разные вещи. И помни: платный сервис от подключения бесплатным не становится. Начни с поиска, который сейчас делаешь руками.",
-        "moduleOrder": [
-          "brief",
-          "author",
-          "upload"
-        ],
-        "bankTopicId": 1,
-        "fallbackText": "КАРУСЕЛЬ · 6 СЛАЙДОВ · 3:4 · EN → RU\n\nСЛАЙД 1\nEN: MCP: A CONNECTOR FOR AI\nRU: MCP: «USB-C для ИИ» — подключаем рабочие программы\n\nСЛАЙД 2\nEN: MCP is a common protocol that lets an AI application discover and use tools exposed by a server.\nRU: MCP — общий протокол: приложение с ИИ узнаёт, какие инструменты предоставляет подключённый сервер, и обращается к ним.\n\nСЛАЙД 3\nEN: Example: find payment terms in a permitted folder and return a quote with a link.\nRU: Пример: найти условия оплаты в разрешённой папке и вернуть выдержку со ссылкой. Демонстрация на учебных договорах.\n\nСЛАЙД 4\nEN: Choose one task. Find the official server. Check supported actions and follow your application’s setup instructions.\nRU: Выбери одну задачу → найди официальный сервер → проверь доступные действия → подключи по инструкции своего приложения.\n\nСЛАЙД 5\nEN: Start with read access. Verify the developer, permissions and service costs.\nRU: Начни с чтения. Проверь разработчика, запрашиваемые права и стоимость сервиса. Подключение не отменяет подписку.\n\nСЛАЙД 6\nEN: Test a known document and a missing one. Verify the quote and link before expanding access.\nRU: Проверь найденный и отсутствующий документ. Сверь цитату и ссылку. Затем решай, нужны ли права на изменение.\n\nCAPTION · EN → RU\n\nMCP connects AI applications to tools exposed by servers. Start with one task and verify the result against the original document.\n\nХватит переносить данные из каждой программы в чат вручную. Для подключения инструментов есть MCP — общий стандарт общения ИИ с другими сервисами. Представь переходник: подключил документы, и помощник может искать нужные файлы. Подключил CRM — может обращаться к доступным данным о заявках. MCP-сервер — программа, которая предоставляет эти возможности. Как начать? Выбери одну задачу, найди официальный сервер нужного сервиса и подключи его в приложении с поддержкой MCP по инструкции. Проверь доступы: чтение и изменение — разные вещи. И помни: платный сервис от подключения бесплатным не становится. Начни с поиска, который сейчас делаешь руками.\n\nЗАДАНИЕ ПРОДАКШНУ\nТестовая папка с тремя договорами; приложение с поддержкой MCP; официальный сервер с доступом на чтение.\n0–4 с: переносим пять файлов в чат. 4–12 с: один переходник MCP соединяет чат и папку. Далее — настоящая запись поиска в тестовых документах, крупно найденный пункт. Взять ритм существующего MCP-ролика проекта.\n\nПРОВЕРКА\nВ учебной папке лежат договоры с похожими названиями. Запрос: найти условия оплаты конкретного клиента. Ожидаемый результат — нужный документ, точная выдержка и ссылка. Если клиент не найден, правильный исход — сообщить об отсутствии, а не подобрать похожий договор.\n\nПРОМПТ ДЛЯ ДЕМО\nНайди в доступной тестовой папке договор с «Север». Выпиши условия оплаты и дай ссылку на документ. Если документа нет, скажи об этом. Ничего не изменяй.",
-        "legacyId": "w1-cards"
-      },
-      {
-        "id": "launch-r-01",
-        "code": "R.01",
-        "format": "reels",
-        "priority": "P0",
-        "editorDeadline": "2027-01-02",
-        "publishDate": "2027-01-03",
-        "authorDeadline": "2026-12-31",
-        "title": "Чат-бот, автоматизация, агент и скилл: что делает каждый",
-        "idea": "Банк тем №2 · Понятно об ИИ. Тема сохранена из прежнего плана; подача сверена с банком. 50–55 сек, 9:16, EN-озвучка и RU-субтитры. Три дорожки: чат заканчивается репликой; автоматизация идёт по прямой; агент останавливается на развилке. Затем один и тот же заказ проходит по дорожкам. Проверяем: Доля завершённых задач, число вмешательств и стоимость одного результата.",
-        "links": [
-          {
-            "label": "Anthropic · Building effective agents",
-            "url": "https://www.anthropic.com/research/building-effective-agents"
-          },
-          {
-            "label": "Anthropic · Agent Skills",
-            "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview"
-          }
-        ],
-        "authorText": "REELS · 9:16 · 50–55 СЕК · EN-ОЗВУЧКА + RU-СУБТИТРЫ\n\n[00–05 · Хук / Hook]\nEN: Your AI writes replies. Does it actually finish the task?\nRU: ИИ пишет ответы. А саму задачу кто выполняет?\n\n[05–16 · Чат и фиксированный маршрут]\nEN: A chatbot is a conversation interface. An automation follows set steps: a form arrives, a card is created, a manager is notified.\nRU: Чат-бот — интерфейс разговора. Автоматизация идёт по заданным шагам: пришла форма, создали карточку, уведомили менеджера.\n\n[16–29 · Агент]\nEN: An agent can choose the next step: read an attachment, look up a document or ask for missing details. Actions require connected tools and permission.\nRU: Агент может выбирать следующий шаг: прочитать вложение, найти документ или уточнить данные. Для действий нужны подключённые инструменты и права.\n\n[29–42 · Скилл]\nEN: A skill packages instructions and resources for a recurring task. It helps apply your process; it does not guarantee a correct result.\nRU: Скилл хранит инструкцию и материалы для повторяемой задачи. Он помогает соблюдать процесс, но не гарантирует правильный результат.\n\n[42–55 · Вывод]\nEN: Map one workflow first. Use fixed rules where they work, and test the parts that need judgment before letting them act on customers.\nRU: Сначала опиши один процесс. Где хватает правил, используй правила. Где нужен выбор — проверь помощника до работы с клиентами.\n\nCAPTION · EN → RU\n\nA chatbot, a fixed workflow, an agent and a skill serve different roles. Start with one business process and check what actually needs judgment.\n\nЧат-бот, автоматизация, агент и скилл решают разные части задачи. Разбери один процесс и проверь, где действительно нужен выбор следующего шага.",
-        "moduleOrder": [
-          "brief",
-          "author",
-          "upload"
-        ],
-        "bankTopicId": 2,
-        "fallbackText": "REELS · 9:16 · 50–55 СЕК · EN-ОЗВУЧКА + RU-СУБТИТРЫ\n\n[00–05 · Хук / Hook]\nEN: Your AI writes replies. Does it actually finish the task?\nRU: ИИ пишет ответы. А саму задачу кто выполняет?\n\n[05–16 · Чат и фиксированный маршрут]\nEN: A chatbot is a conversation interface. An automation follows set steps: a form arrives, a card is created, a manager is notified.\nRU: Чат-бот — интерфейс разговора. Автоматизация идёт по заданным шагам: пришла форма, создали карточку, уведомили менеджера.\n\n[16–29 · Агент]\nEN: An agent can choose the next step: read an attachment, look up a document or ask for missing details. Actions require connected tools and permission.\nRU: Агент может выбирать следующий шаг: прочитать вложение, найти документ или уточнить данные. Для действий нужны подключённые инструменты и права.\n\n[29–42 · Скилл]\nEN: A skill packages instructions and resources for a recurring task. It helps apply your process; it does not guarantee a correct result.\nRU: Скилл хранит инструкцию и материалы для повторяемой задачи. Он помогает соблюдать процесс, но не гарантирует правильный результат.\n\n[42–55 · Вывод]\nEN: Map one workflow first. Use fixed rules where they work, and test the parts that need judgment before letting them act on customers.\nRU: Сначала опиши один процесс. Где хватает правил, используй правила. Где нужен выбор — проверь помощника до работы с клиентами.\n\nCAPTION · EN → RU\n\nA chatbot, a fixed workflow, an agent and a skill serve different roles. Start with one business process and check what actually needs judgment.\n\nЧат-бот, автоматизация, агент и скилл решают разные части задачи. Разбери один процесс и проверь, где действительно нужен выбор следующего шага.\n\nЗАДАНИЕ ПРОДАКШНУ\nСхема одного процесса; примеры обычной заявки и исключения; перечень допустимых действий.\nТри дорожки: чат заканчивается репликой; автоматизация идёт по прямой; агент останавливается на развилке. Затем один и тот же заказ проходит по дорожкам.\n\nПРОВЕРКА\nВ заявке указаны все поля — её обрабатывает фиксированный маршрут. В письме не указан товар — система сначала уточняет. Сравните, нужна ли модель для выбора или достаточно правила «поле пустое — запросить уточнение». Решение зависит от реальной сложности исключений.\n\nПРОМПТ ДЛЯ ДЕМО\nРазбери процесс обработки заявки: какие шаги можно выполнить по правилам, где нужен выбор, а где решение сотрудника? Не предлагай агента там, где достаточно формы и условия.",
-        "legacyId": "w2-reels"
+        "userTopicNumber": 4
       }
     ]
   },
@@ -2445,112 +2446,104 @@ function sanitize_(s) {
     "label": "WEEK 02 · 4–10 ЯНВ 2027",
     "posts": [
       {
-        "id": "launch-p-03",
+        "id": "user-topic-05",
         "code": "P.03",
         "format": "post",
         "priority": "P1",
-        "editorDeadline": "2027-01-03",
         "publishDate": "2027-01-04",
         "authorDeadline": "2027-01-02",
-        "title": "Morgan Stanley: после встречи уже есть черновик письма",
-        "idea": "Банк тем №42 · Реальные кейсы. Один статичный визуал 3:4 + текст EN → RU. Лента встречи → заметки → поручения → черновик письма с видимой кнопкой редактирования. Референс: официальное видео OpenAI о Morgan Stanley, ссылка в разборе. Проверяем: Время после встречи и число исправлений в поручениях.",
-        "links": [
-          {
-            "label": "Morgan Stanley · запуск Debrief",
-            "url": "https://www.morganstanley.com/press-releases/ai-at-morgan-stanley-debrief-launch/"
-          },
-          {
-            "label": "OpenAI · Morgan Stanley",
-            "url": "https://openai.com/index/morgan-stanley/"
-          }
-        ],
-        "authorText": "In June 2024, Morgan Stanley introduced Debrief for its financial advisors. With client consent, it prepares meeting notes, action items and a draft follow-up email for the advisor to review. Try the same principle on one meeting: get consent, transcribe it and draft the next steps. Keep promises tied to the transcript. A person checks the facts and sends the email. Measure preparation time and corrections.\n\nВ июне 2024 года Morgan Stanley представила Debrief — помощника для встреч финансовых консультантов. С согласия клиента он готовит заметки и поручения, а после разговора — черновик письма. Консультант может его отредактировать и отправить сам. Урок здесь очень земной: автоматизировать можно подготовку следующего шага после общения. Для своего бизнеса начни с одной встречи. Получи согласие на обработку, сделай расшифровку и попроси сводку с обещаниями и открытыми вопросами. Участник проверяет факты перед переносом в CRM. Главная ценность — меньше потерянных договорённостей. А не то, что ИИ начинает самостоятельно принимать решения за специалиста.",
-        "moduleOrder": [
-          "brief",
-          "author",
-          "upload"
-        ],
-        "bankTopicId": 42,
-        "fallbackText": "In June 2024, Morgan Stanley introduced Debrief for its financial advisors. With client consent, it prepares meeting notes, action items and a draft follow-up email for the advisor to review. Try the same principle on one meeting: get consent, transcribe it and draft the next steps. Keep promises tied to the transcript. A person checks the facts and sends the email. Measure preparation time and corrections.\n\nВ июне 2024 года Morgan Stanley представила Debrief — помощника для встреч финансовых консультантов. С согласия клиента он готовит заметки и поручения, а после разговора — черновик письма. Консультант может его отредактировать и отправить сам. Урок здесь очень земной: автоматизировать можно подготовку следующего шага после общения. Для своего бизнеса начни с одной встречи. Получи согласие на обработку, сделай расшифровку и попроси сводку с обещаниями и открытыми вопросами. Участник проверяет факты перед переносом в CRM. Главная ценность — меньше потерянных договорённостей. А не то, что ИИ начинает самостоятельно принимать решения за специалиста.\n\nЗАДАНИЕ ПРОДАКШНУ\nСогласованная обработка встречи; запись; шаблон заметок; участник, который подтвердит факты.\nЛента встречи → заметки → поручения → черновик письма с видимой кнопкой редактирования. Референс: официальное видео OpenAI о Morgan Stanley, ссылка в разборе.\n\nПРОВЕРКА\nУчебный перенос кейса: после встречи агентство получает заметки, поручения и черновик письма. Клиент пока не согласовал дату запуска, поэтому в письмо попадает вопрос о дате, а не утверждение о договорённости. Перед отправкой документ редактирует сотрудник.\n\nПРОМПТ ДЛЯ ДЕМО\nСоставь протокол и черновик follow-up письма. Подтверди каждое обещание цитатой. Не добавляй решения, сроки и рекомендации, которых не было в разговоре."
-      },
-      {
-        "id": "launch-p-04",
-        "code": "P.04",
-        "format": "post",
-        "priority": "P1",
-        "editorDeadline": "2027-01-05",
-        "publishDate": "2027-01-06",
-        "authorDeadline": "2027-01-04",
-        "title": "Одно удачное демо — ещё не готовый ИИ: четыре проверки",
-        "idea": "Банк тем №39 · Маркетинг и аналитика. Один статичный визуал 3:4 + текст EN → RU. Кнопка «запуск» проходит через четыре теста: обычный запрос, нет данных, чужой заказ, сбой инструмента. Один красный случай блокирует расширение. Проверяем: Качество по категориям, критичные ошибки, задержка и стоимость принятого результата.",
-        "links": [
-          {
-            "label": "OpenAI · Evaluation migration guide",
-            "url": "https://developers.openai.com/api/docs/guides/evals"
-          }
-        ],
-        "authorText": "One successful demo is a starting point. Before a customer-facing launch, test ordinary requests, ambiguous inputs, missing information and requests outside the rules. Write down the expected behavior before running each case. Track correct answers, appropriate refusals and critical errors separately. Repeat the same cases after changes to the instructions, model or documents. Keep some examples separate from the ones used for tuning.\n\nОдно удачное демо ничего не говорит о том, как ИИ отработает завтра. До запуска собери проверочный набор: обычные задачи, сложные случаи, пустые данные и просьбы вне правил. Для каждого заранее опиши, каким должен быть результат. Начни с небольшой пачки, которую сотрудник может оценить вручную. Потом запускай её после изменений инструкции, модели или базы. Смотри отдельно точность, корректный отказ и стоимость. Важно сохранить и неудачные примеры. Если система стала красивее отвечать, но чаще выдумывает условия, это ухудшение. Проверка нужна, чтобы сравнивать версии по одинаковым задачам, а не по впечатлению.",
-        "moduleOrder": [
-          "brief",
-          "author",
-          "upload"
-        ],
-        "bankTopicId": 39,
-        "fallbackText": "One successful demo is a starting point. Before a customer-facing launch, test ordinary requests, ambiguous inputs, missing information and requests outside the rules. Write down the expected behavior before running each case. Track correct answers, appropriate refusals and critical errors separately. Repeat the same cases after changes to the instructions, model or documents. Keep some examples separate from the ones used for tuning.\n\nОдно удачное демо ничего не говорит о том, как ИИ отработает завтра. До запуска собери проверочный набор: обычные задачи, сложные случаи, пустые данные и просьбы вне правил. Для каждого заранее опиши, каким должен быть результат. Начни с небольшой пачки, которую сотрудник может оценить вручную. Потом запускай её после изменений инструкции, модели или базы. Смотри отдельно точность, корректный отказ и стоимость. Важно сохранить и неудачные примеры. Если система стала красивее отвечать, но чаще выдумывает условия, это ухудшение. Проверка нужна, чтобы сравнивать версии по одинаковым задачам, а не по впечатлению.\n\nЗАДАНИЕ ПРОДАКШНУ\nФиксированные входы; ожидаемое поведение; версии модели и инструкции; отдельные примеры для независимой проверки.\nКнопка «запуск» проходит через четыре теста: обычный запрос, нет данных, чужой заказ, сбой инструмента. Один красный случай блокирует расширение.\n\nПРОВЕРКА\nНовая инструкция улучшила обычные ответы, но система стала отвечать и на вопросы без данных. Сводный результат может выглядеть неплохо. Поэтому отдельно проверяют корректные отказы и критичные ошибки, чтобы приятный стиль не скрывал ухудшение надёжности.\n\nПРОМПТ ДЛЯ ДЕМО\nСоставь проверочный набор для этого помощника: нормальные, неоднозначные, неполные и запрещённые запросы. Для каждого укажи ожидаемое поведение и критерий оценки."
-      },
-      {
-        "id": "launch-c-02",
-        "code": "C.02",
-        "format": "cards",
-        "priority": "P1",
-        "editorDeadline": "2027-01-06",
-        "publishDate": "2027-01-07",
-        "authorDeadline": "2027-01-05",
-        "title": "RAG: как ИИ отвечает по документам компании",
-        "idea": "Банк тем №3 · Понятно об ИИ. 6 слайдов 3:4, EN → RU. Модель отвечает выдуманной цифрой; стоп-кадр. Рядом открывается справочник, подсвечивается конкретная строка, ответ меняется на подтверждённый. Проверяем: Доля верных ответов, верных источников и корректных отказов на контрольном наборе.",
+        "editorDeadline": "2027-01-03",
+        "title": "Что такое RAG и зачем он нужен бизнесу?",
+        "idea": "Тема 5 из списка пользователя. Ответ на вопрос о доставке по актуальным правилам; показать найденный пункт и вопрос без ответа. Визуал: Вопрос → найденный пункт правил → ответ со ссылкой. Отдельно показать адрес вне зоны действия документа.",
         "links": [
           {
             "label": "IBM · RAG",
             "url": "https://www.ibm.com/think/topics/retrieval-augmented-generation"
           }
         ],
-        "authorText": "КАРУСЕЛЬ · 6 СЛАЙДОВ · 3:4 · EN → RU\n\nСЛАЙД 1\nEN: RAG: AI WITH YOUR COMPANY HANDBOOK\nRU: RAG: как ИИ отвечает по документам компании\n\nСЛАЙД 2\nEN: First retrieve relevant passages. Then give them to the model with the question.\nRU: Сначала система ищет нужные фрагменты, затем передаёт их модели вместе с вопросом. Как сотрудник с открытым справочником.\n\nСЛАЙД 3\nEN: Start with one topic: current delivery rules, without duplicates or outdated versions.\nRU: Начни с одной темы: действующие правила доставки. Удали дубли и старые версии, назначь ответственного за обновления.\n\nСЛАЙД 4\nEN: An answer should name its source and relevant section. Check that the section supports the claim.\nRU: В ответе нужны документ и пункт. Открой источник и проверь, что он подтверждает вывод, а не просто упоминает тему.\n\nСЛАЙД 5\nEN: Outside the documented delivery zone? State the limit and ask a person. Do not invent a promise.\nRU: Адрес вне указанной зоны? Сообщить об ограничении и передать вопрос сотруднику. Не обещать доставку по аналогии.\n\nСЛАЙД 6\nEN: Test retrieval, answer accuracy and missing-information cases separately. RAG still needs evaluation.\nRU: Отдельно проверь поиск, точность ответа и вопросы без данных. RAG не гарантирует правильность каждого ответа.\n\nCAPTION · EN → RU\n\nRAG retrieves relevant passages before generating an answer. Keep documents current and verify both the search and the response.\n\nИИ придумал вашу скидку? Возможно, ему просто не дали актуальные правила. Один из способов исправить это называется RAG. Представь сотрудника с открытым справочником: сначала он находит нужную страницу, потом отвечает. Система ищет подходящие фрагменты в документах и передаёт их модели вместе с вопросом. Для старта возьми одну тему: например, условия доставки. Собери действующие правила и попроси отвечать со ссылкой на источник. Проверь сложные вопросы и вопросы без ответа. Если нужного пункта нет, помощник должен это сказать. Подключение документов снижает риск выдумок, но проверку качества всё равно придётся настроить.",
+        "authorText": "RAG retrieves relevant passages before AI writes an answer. Start with current delivery rules and require a source reference. Check retrieval and answer accuracy separately. If the documents do not cover the address, ask for clarification instead of inventing a promise.\n\nЧтобы отвечать по правилам компании, ИИ сначала должен получить эти правила. RAG соединяет поиск по базе знаний и генерацию ответа: система находит подходящие фрагменты и передаёт их модели вместе с вопросом. Для старта выбери одну тему — условия доставки. Оставь действующие документы, назначь ответственного за обновления и проси ссылку на конкретный пункт. Отдельно проверь, нашла ли система нужный фрагмент и правильно ли его поняла. Если адрес вне описанной зоны, нельзя обещать доставку по аналогии. RAG помогает использовать внутренние знания, но не отменяет проверку ответов.",
+        "fallbackText": "RAG retrieves relevant passages before AI writes an answer. Start with current delivery rules and require a source reference. Check retrieval and answer accuracy separately. If the documents do not cover the address, ask for clarification instead of inventing a promise.\n\nЧтобы отвечать по правилам компании, ИИ сначала должен получить эти правила. RAG соединяет поиск по базе знаний и генерацию ответа: система находит подходящие фрагменты и передаёт их модели вместе с вопросом. Для старта выбери одну тему — условия доставки. Оставь действующие документы, назначь ответственного за обновления и проси ссылку на конкретный пункт. Отдельно проверь, нашла ли система нужный фрагмент и правильно ли его поняла. Если адрес вне описанной зоны, нельзя обещать доставку по аналогии. RAG помогает использовать внутренние знания, но не отменяет проверку ответов.\n\nЗАДАНИЕ\nОтвет на вопрос о доставке по актуальным правилам; показать найденный пункт и вопрос без ответа.\nВопрос → найденный пункт правил → ответ со ссылкой. Отдельно показать адрес вне зоны действия документа.",
         "moduleOrder": [
           "brief",
           "author",
           "upload"
         ],
-        "bankTopicId": 3,
-        "fallbackText": "КАРУСЕЛЬ · 6 СЛАЙДОВ · 3:4 · EN → RU\n\nСЛАЙД 1\nEN: RAG: AI WITH YOUR COMPANY HANDBOOK\nRU: RAG: как ИИ отвечает по документам компании\n\nСЛАЙД 2\nEN: First retrieve relevant passages. Then give them to the model with the question.\nRU: Сначала система ищет нужные фрагменты, затем передаёт их модели вместе с вопросом. Как сотрудник с открытым справочником.\n\nСЛАЙД 3\nEN: Start with one topic: current delivery rules, without duplicates or outdated versions.\nRU: Начни с одной темы: действующие правила доставки. Удали дубли и старые версии, назначь ответственного за обновления.\n\nСЛАЙД 4\nEN: An answer should name its source and relevant section. Check that the section supports the claim.\nRU: В ответе нужны документ и пункт. Открой источник и проверь, что он подтверждает вывод, а не просто упоминает тему.\n\nСЛАЙД 5\nEN: Outside the documented delivery zone? State the limit and ask a person. Do not invent a promise.\nRU: Адрес вне указанной зоны? Сообщить об ограничении и передать вопрос сотруднику. Не обещать доставку по аналогии.\n\nСЛАЙД 6\nEN: Test retrieval, answer accuracy and missing-information cases separately. RAG still needs evaluation.\nRU: Отдельно проверь поиск, точность ответа и вопросы без данных. RAG не гарантирует правильность каждого ответа.\n\nCAPTION · EN → RU\n\nRAG retrieves relevant passages before generating an answer. Keep documents current and verify both the search and the response.\n\nИИ придумал вашу скидку? Возможно, ему просто не дали актуальные правила. Один из способов исправить это называется RAG. Представь сотрудника с открытым справочником: сначала он находит нужную страницу, потом отвечает. Система ищет подходящие фрагменты в документах и передаёт их модели вместе с вопросом. Для старта возьми одну тему: например, условия доставки. Собери действующие правила и попроси отвечать со ссылкой на источник. Проверь сложные вопросы и вопросы без ответа. Если нужного пункта нет, помощник должен это сказать. Подключение документов снижает риск выдумок, но проверку качества всё равно придётся настроить.\n\nЗАДАНИЕ ПРОДАКШНУ\nДействующие правила по одной теме; владелец обновлений; вопросы с заранее известными ответами.\nМодель отвечает выдуманной цифрой; стоп-кадр. Рядом открывается справочник, подсвечивается конкретная строка, ответ меняется на подтверждённый.\n\nПРОВЕРКА\nВ правилах написано: доставка в пределах указанной зоны. Клиент спрашивает про адрес за её пределами. Хороший ответ не обещает доставку по аналогии, а сообщает границу применимости правила и предлагает уточнить возможность у сотрудника.\n\nПРОМПТ ДЛЯ ДЕМО\nОтветь только по приложенным правилам доставки. Укажи документ и пункт. Если данных недостаточно, перечисли, чего не хватает для ответа."
+        "userTopicNumber": 5
       },
       {
-        "id": "launch-r-02",
+        "id": "user-topic-06",
+        "code": "P.04",
+        "format": "post",
+        "priority": "P1",
+        "publishDate": "2027-01-06",
+        "authorDeadline": "2027-01-04",
+        "editorDeadline": "2027-01-05",
+        "title": "Что такое API и как через него подключить ИИ к бизнесу?",
+        "idea": "Тема 6 из списка пользователя. Цепочка «письмо клиента → извлечение полей → черновик карточки CRM»: роль каждого API. Визуал: Три блока: почта, API модели, API CRM. Учебный JSON без токенов доступа и реальных контактов.",
+        "links": [
+          {
+            "label": "OpenAI · Function calling",
+            "url": "https://developers.openai.com/api/docs/guides/function-calling"
+          }
+        ],
+        "authorText": "An API lets programs exchange requests and results. An application can send an email to an AI model and pass extracted fields to a CRM. The model API and CRM API have separate responsibilities and permissions. Validate fields and duplicates before allowing automatic writes.\n\nAPI — способ, которым программы обмениваются запросами и результатами по заданным правилам. Вместо ручного копирования письма приложение может отправить текст модели, получить выделенные поля и передать их в CRM. Но API модели не даёт автоматически доступ ко всем системам бизнеса: у CRM и почты свои интерфейсы и разрешения. Начни с черновика карточки, оставь ссылку на исходное письмо и проверь дубли. Неуказанный бюджет должен остаться неизвестным. Затем решай, какие случаи можно записывать автоматически. Измеряй ошибки и время ручного переноса.",
+        "fallbackText": "An API lets programs exchange requests and results. An application can send an email to an AI model and pass extracted fields to a CRM. The model API and CRM API have separate responsibilities and permissions. Validate fields and duplicates before allowing automatic writes.\n\nAPI — способ, которым программы обмениваются запросами и результатами по заданным правилам. Вместо ручного копирования письма приложение может отправить текст модели, получить выделенные поля и передать их в CRM. Но API модели не даёт автоматически доступ ко всем системам бизнеса: у CRM и почты свои интерфейсы и разрешения. Начни с черновика карточки, оставь ссылку на исходное письмо и проверь дубли. Неуказанный бюджет должен остаться неизвестным. Затем решай, какие случаи можно записывать автоматически. Измеряй ошибки и время ручного переноса.\n\nЗАДАНИЕ\nЦепочка «письмо клиента → извлечение полей → черновик карточки CRM»: роль каждого API.\nТри блока: почта, API модели, API CRM. Учебный JSON без токенов доступа и реальных контактов.",
+        "moduleOrder": [
+          "brief",
+          "author",
+          "upload"
+        ],
+        "userTopicNumber": 6
+      },
+      {
+        "id": "user-topic-07",
+        "code": "C.02",
+        "format": "cards",
+        "priority": "P0",
+        "publishDate": "2027-01-07",
+        "authorDeadline": "2027-01-05",
+        "editorDeadline": "2027-01-06",
+        "title": "Как устроена память искусственного интеллекта?",
+        "idea": "Тема 7 из списка пользователя. Три слоя: знания модели, контекст текущей работы и сохранённые данные приложения. Визуал: Три контейнера: обучение / текущий контекст / внешнее хранилище. Один факт в текущем разговоре и новом чате.",
+        "links": [
+          {
+            "label": "Anthropic · Context engineering",
+            "url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents"
+          }
+        ],
+        "authorText": "КАРУСЕЛЬ · 6 СЛАЙДОВ · 3:4 · EN → RU\n\nСЛАЙД 1\nEN: WHAT DOES AI REMEMBER?\nRU: «Память» — несколько разных механизмов. Сначала разделим их.\n\nСЛАЙД 2\nEN: MODEL KNOWLEDGE\nRU: Знания из обучения находятся в параметрах модели. Разговор сам по себе не означает переобучение.\n\nСЛАЙД 3\nEN: WORKING CONTEXT\nRU: Инструкции, история, документы и результаты инструментов для текущего ответа.\n\nСЛАЙД 4\nEN: SAVED INFORMATION\nRU: Приложение может хранить заметки и предпочтения, затем возвращать их в контекст.\n\nСЛАЙД 5\nEN: TEST THREE CASES\nRU: Текущий разговор → новый чат → изменение сохранённого правила.\n\nСЛАЙД 6\nEN: SOURCE OF TRUTH\nRU: Определи хранилище правил, владельца обновлений и доступы. Проверь их перед использованием.\n\nCAPTION · EN → RU\n\nAI memory can mean learned model parameters, the context for the current response, or information stored by an application and retrieved later. A chat does not necessarily change the model weights. Test behavior in the same conversation, a new chat and after updating a saved rule.\n\nПочему ИИ помнит начало разговора, но иногда забывает важную договорённость? Под словом «память» скрываются разные механизмы. Есть знания, полученные при обучении модели. Есть контекст — информация, доступная при конкретном ответе. А приложение может отдельно сохранять заметки, предпочтения или историю и подставлять нужное позже. Это не означает, что каждая переписка меняет веса модели. Для бизнеса важно понимать, где лежат правила и как они обновляются. Проверь продолжение разговора, новый чат и изменение сохранённого правила. Поведение зависит от приложения и настроек.",
+        "fallbackText": "КАРУСЕЛЬ · 6 СЛАЙДОВ · 3:4 · EN → RU\n\nСЛАЙД 1\nEN: WHAT DOES AI REMEMBER?\nRU: «Память» — несколько разных механизмов. Сначала разделим их.\n\nСЛАЙД 2\nEN: MODEL KNOWLEDGE\nRU: Знания из обучения находятся в параметрах модели. Разговор сам по себе не означает переобучение.\n\nСЛАЙД 3\nEN: WORKING CONTEXT\nRU: Инструкции, история, документы и результаты инструментов для текущего ответа.\n\nСЛАЙД 4\nEN: SAVED INFORMATION\nRU: Приложение может хранить заметки и предпочтения, затем возвращать их в контекст.\n\nСЛАЙД 5\nEN: TEST THREE CASES\nRU: Текущий разговор → новый чат → изменение сохранённого правила.\n\nСЛАЙД 6\nEN: SOURCE OF TRUTH\nRU: Определи хранилище правил, владельца обновлений и доступы. Проверь их перед использованием.\n\nCAPTION · EN → RU\n\nAI memory can mean learned model parameters, the context for the current response, or information stored by an application and retrieved later. A chat does not necessarily change the model weights. Test behavior in the same conversation, a new chat and after updating a saved rule.\n\nПочему ИИ помнит начало разговора, но иногда забывает важную договорённость? Под словом «память» скрываются разные механизмы. Есть знания, полученные при обучении модели. Есть контекст — информация, доступная при конкретном ответе. А приложение может отдельно сохранять заметки, предпочтения или историю и подставлять нужное позже. Это не означает, что каждая переписка меняет веса модели. Для бизнеса важно понимать, где лежат правила и как они обновляются. Проверь продолжение разговора, новый чат и изменение сохранённого правила. Поведение зависит от приложения и настроек.\n\nЗАДАНИЕ\nТри слоя: знания модели, контекст текущей работы и сохранённые данные приложения.\nТри контейнера: обучение / текущий контекст / внешнее хранилище. Один факт в текущем разговоре и новом чате.",
+        "moduleOrder": [
+          "brief",
+          "author",
+          "upload"
+        ],
+        "userTopicNumber": 7
+      },
+      {
+        "id": "user-topic-08",
         "code": "R.02",
         "format": "reels",
         "priority": "P0",
-        "editorDeadline": "2027-01-09",
         "publishDate": "2027-01-10",
         "authorDeadline": "2027-01-07",
-        "title": "Клиент написал. Заявка пропала между почтой и CRM",
-        "idea": "Банк тем №11 · Продажи. 50–55 сек, 9:16, EN-озвучка и RU-субтитры. Письмо уезжает под стопку вкладок; появляется карточка с задачей, сроком и ссылкой «открыть оригинал». Демо на вымышленных контактах. Проверяем: Пропущенные заявки, ложные карточки и минуты ручного переноса.",
+        "editorDeadline": "2027-01-09",
+        "title": "Что такое AI Skills и как расширять возможности нейросетей?",
+        "idea": "Тема 8 из списка пользователя. Недельный отчёт: собрать инструкцию, шаблон и пример проверки результата. Визуал: 00–05: повторяемый запрос. 05–18: папка SKILL.md и шаблон. 18–35: учебный отчёт. 35–50: нет периода → уточнение.",
         "links": [
           {
-            "label": "IBM · Text classification",
-            "url": "https://www.ibm.com/think/topics/text-classification"
-          },
-          {
-            "label": "OpenAI · Structured outputs",
-            "url": "https://developers.openai.com/api/docs/guides/structured-outputs"
+            "label": "Anthropic · Agent Skills",
+            "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview"
           }
         ],
-        "authorText": "REELS · 9:16 · 50–55 СЕК · EN-ОЗВУЧКА + RU-СУБТИТРЫ\n\n[00–05 · Хук / Hook]\nEN: The customer emailed. The request never made it into the CRM.\nRU: Клиент написал. Менеджер отвлёкся. Заявка так и осталась в почте.\n\n[05–18 · Три письма]\nEN: Here are three messages: a new quote request, a reply on an existing deal and a newsletter. Only one should become a new lead.\nRU: Вот три письма: новый запрос цены, ответ по старой сделке и рассылка. Новая заявка здесь только одна.\n\n[18–32 · Демо]\nEN: Ask AI to classify the message and draft a CRM card using only stated details. Keep a link to the original. Unknown budget stays unknown.\nRU: ИИ определяет тип письма и готовит карточку только из указанных данных. В ней есть ссылка на оригинал. Неуказанный бюджет остаётся пустым.\n\n[32–45 · Проверка]\nEN: Check for duplicate messages and existing deals. Review draft cards before enabling automatic writes for clear cases.\nRU: Проверяем дубли писем и существующие сделки. Сначала менеджер смотрит черновики. Автозапись включаем для проверенных понятных случаев.\n\n[45–55 · Итог]\nEN: Measure missed leads, false cards and time spent transferring data. Start with an anonymized email archive.\nRU: Считаем пропущенные заявки, ложные карточки и время переноса. Начать можно с обезличенного архива писем.\n\nCAPTION · EN → RU\n\nAn email is not automatically a new lead. Classify it, extract stated details and check for duplicates before creating a CRM record.\n\nНе каждое письмо — новая заявка. Определи тип обращения, извлеки указанные данные и проверь дубли перед записью в CRM.",
+        "authorText": "REELS · 9:16 · 45–55 СЕК\n\nРАСКАДРОВКА\n00–05: повторяемый запрос. 05–18: папка SKILL.md и шаблон. 18–35: учебный отчёт. 35–50: нет периода → уточнение.\n\nEN-ОЗВУЧКА · КОРОТКАЯ ВЕРСИЯ\nAn AI Skill packages instructions and supporting resources for a recurring task. For a weekly report, define inputs, checks, the output format and when to ask for clarification. Test several examples and assign an owner for updates. Skills still depend on the application, tools and permissions.\n\nRU-СЦЕНАРИЙ · ПОЛНАЯ ВЕРСИЯ\nСнова объясняешь ИИ, как делать недельный отчёт? Собери AI Skill: пакет с инструкцией, материалами и примером результата. В приложении с поддержкой навыков помощник может применять его для подходящей задачи. Запиши входные данные, порядок действий, формат ответа и условие остановки. Если нет данных за нужный период, помощник должен уточнить период, а не дорисовать цифры. Проверь пакет на нескольких входах и назначь владельца обновлений. Скилл помогает повторять рабочий процесс, но инструменты, права доступа и проверка качества всё равно нужны.\n\nДля EN и RU сделать отдельные версии; субтитры синхронизировать с выбранной озвучкой.",
+        "fallbackText": "REELS · 9:16 · 45–55 СЕК\n\nРАСКАДРОВКА\n00–05: повторяемый запрос. 05–18: папка SKILL.md и шаблон. 18–35: учебный отчёт. 35–50: нет периода → уточнение.\n\nEN-ОЗВУЧКА · КОРОТКАЯ ВЕРСИЯ\nAn AI Skill packages instructions and supporting resources for a recurring task. For a weekly report, define inputs, checks, the output format and when to ask for clarification. Test several examples and assign an owner for updates. Skills still depend on the application, tools and permissions.\n\nRU-СЦЕНАРИЙ · ПОЛНАЯ ВЕРСИЯ\nСнова объясняешь ИИ, как делать недельный отчёт? Собери AI Skill: пакет с инструкцией, материалами и примером результата. В приложении с поддержкой навыков помощник может применять его для подходящей задачи. Запиши входные данные, порядок действий, формат ответа и условие остановки. Если нет данных за нужный период, помощник должен уточнить период, а не дорисовать цифры. Проверь пакет на нескольких входах и назначь владельца обновлений. Скилл помогает повторять рабочий процесс, но инструменты, права доступа и проверка качества всё равно нужны.\n\nДля EN и RU сделать отдельные версии; субтитры синхронизировать с выбранной озвучкой.\n\nЗАДАНИЕ\nНедельный отчёт: собрать инструкцию, шаблон и пример проверки результата.\n00–05: повторяемый запрос. 05–18: папка SKILL.md и шаблон. 18–35: учебный отчёт. 35–50: нет периода → уточнение.",
         "moduleOrder": [
           "brief",
           "author",
           "upload"
         ],
-        "bankTopicId": 11,
-        "fallbackText": "REELS · 9:16 · 50–55 СЕК · EN-ОЗВУЧКА + RU-СУБТИТРЫ\n\n[00–05 · Хук / Hook]\nEN: The customer emailed. The request never made it into the CRM.\nRU: Клиент написал. Менеджер отвлёкся. Заявка так и осталась в почте.\n\n[05–18 · Три письма]\nEN: Here are three messages: a new quote request, a reply on an existing deal and a newsletter. Only one should become a new lead.\nRU: Вот три письма: новый запрос цены, ответ по старой сделке и рассылка. Новая заявка здесь только одна.\n\n[18–32 · Демо]\nEN: Ask AI to classify the message and draft a CRM card using only stated details. Keep a link to the original. Unknown budget stays unknown.\nRU: ИИ определяет тип письма и готовит карточку только из указанных данных. В ней есть ссылка на оригинал. Неуказанный бюджет остаётся пустым.\n\n[32–45 · Проверка]\nEN: Check for duplicate messages and existing deals. Review draft cards before enabling automatic writes for clear cases.\nRU: Проверяем дубли писем и существующие сделки. Сначала менеджер смотрит черновики. Автозапись включаем для проверенных понятных случаев.\n\n[45–55 · Итог]\nEN: Measure missed leads, false cards and time spent transferring data. Start with an anonymized email archive.\nRU: Считаем пропущенные заявки, ложные карточки и время переноса. Начать можно с обезличенного архива писем.\n\nCAPTION · EN → RU\n\nAn email is not automatically a new lead. Classify it, extract stated details and check for duplicates before creating a CRM record.\n\nНе каждое письмо — новая заявка. Определи тип обращения, извлеки указанные данные и проверь дубли перед записью в CRM.\n\nЗАДАНИЕ ПРОДАКШНУ\nОбезличенный архив почты; критерий новой заявки; тестовая CRM; список существующих сделок.\nПисьмо уезжает под стопку вкладок; появляется карточка с задачей, сроком и ссылкой «открыть оригинал». Демо на вымышленных контактах.\n\nПРОВЕРКА\nВ почте есть новый запрос цены и пересланное письмо по старой сделке. Первый создаёт кандидата на новую карточку, второе связывается с существующей историей. Проверьте также письмо «не нужна услуга»: наличие названия продукта ещё не делает его заявкой.\n\nПРОМПТ ДЛЯ ДЕМО\nОпредели: новое обращение о покупке, продолжение сделки или другое письмо. Объясни основание одной фразой. Для новой заявки выдели задачу и явно указанные контакты."
+        "userTopicNumber": 8
       }
     ]
   }
@@ -2559,6 +2552,26 @@ function sanitize_(s) {
     function formatLabel(p) {
       return p.format === 'cards' ? 'Карусель' : p.format === 'post' ? 'Пост' : 'Reels';
     }
+    function openTopicsCatalog() {
+      document.getElementById('topicsModal').classList.add('open');
+      document.getElementById('closeTopicsButton').focus();
+    }
+    function closeTopicsCatalog() {
+      document.getElementById('topicsModal').classList.remove('open');
+      document.getElementById('topicsButton').focus();
+    }
+    document.addEventListener('keydown', e => {
+      const modal = document.getElementById('topicsModal');
+      if (!modal.classList.contains('open')) return;
+      if (e.key === 'Escape') { e.preventDefault(); closeTopicsCatalog(); }
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') e.stopImmediatePropagation();
+      if (e.key === 'Tab') {
+        const nodes = [...modal.querySelectorAll('button,a[href]')];
+        if (e.shiftKey && document.activeElement === nodes[0]) { e.preventDefault(); nodes.at(-1).focus(); }
+        else if (!e.shiftKey && document.activeElement === nodes.at(-1)) { e.preventDefault(); nodes[0].focus(); }
+      }
+    }, true);
+
     const mediaStore = {};
     const syncState = {}; // postId -> { status: 'idle'|'syncing'|'ok'|'err', at, url, provider }
     let weeks = loadData();
