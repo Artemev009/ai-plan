@@ -1902,6 +1902,18 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
+
+    /* Four publications per week; the editor remains usable at desktop height. */
+    .launch-summary { font-size: 11px; color: var(--ink-soft); padding: 0 6px; line-height: 1.5; }
+    .two-col { min-width: 0; }
+    @media (min-width: 1180px) {
+      .two-col { overflow-y: auto; overflow-x: hidden; align-content: start; grid-auto-rows: max-content; padding: 4px 8px 14px; scrollbar-width: thin; }
+      .post-column { height: max-content; min-height: 0; }
+      .mod-unit[data-mod="author"] { flex: 0 0 auto; }
+      .mod-unit[data-mod="author"] .neu-textarea { flex: none; height: 160px; min-height: 160px; }
+    }
+    @media (max-width: 1179px) { .two-col { height: auto; } }
+    .proj-title-input { text-overflow: ellipsis; }
   </style>
 </head>
 <body>
@@ -1911,7 +1923,7 @@
       <div class="brand-mark">
         <span class="brand-word">twiglles</span>
         <span class="brand-sep"></span>
-        <span class="week-readout" id="weekLabel">WEEK 01 · 23–28 ДЕК 2026</span>
+        <span class="week-readout" id="weekLabel">WEEK 01 · 28 ДЕК 2026 — 3 ЯНВ 2027</span>
       </div>
       <div class="top-meta">
         <button type="button" class="sync-refresh-btn" id="boardRefreshBtn" onclick="loadSharedBoard(true)" title="Подтянуть тексты автора и файлы дизайнера с Яндекс Диска">↻</button>
@@ -1919,17 +1931,19 @@
           <span class="cloud-dot"></span>
           <span id="cloudPillText">Яндекс Диск · вкл</span>
         </button>
-        <span class="micro-pill">1 КАРТОЧКИ + 1 REELS</span>
+        <span class="micro-pill" title="Запуск 28.12.2026–28.01.2027; заполнено 28.12–10.01">1 REELS + 1 КАРУСЕЛЬ + 2 ПОСТА</span>
       </div>
     </header>
 
+    <p class="launch-summary">Запуск 28.12.2026 — 28.01.2027 · Заполнены первые две недели: 28.12 — 10.01 · Пн / Ср — пост · Чт — карусель · Вс — Reels. 11–28 января — следующий этап.</p>
+
     <!-- MAIN 2-ZONE WORKSPACE: LEFT BURGUNDY WEEK FRAME + RIGHT (TG 24H TOP / FORMULA 3+1 BOTTOM) -->
     <div class="workspace-grid">
-      <!-- LEFT: BURGUNDY CONTOUR FRAME AROUND ACTIVE WEEK (2 POSTS) -->
+      <!-- LEFT: BURGUNDY CONTOUR FRAME AROUND ACTIVE WEEK (4 POSTS) -->
       <section class="week-frame" aria-label="Посты выбранной недели">
         <div class="week-frame-tag">
           <span class="dl-dot"></span>
-          <span id="weekFrameLabel">WEEK 01 · 23–28 ДЕК 2026</span>
+          <span id="weekFrameLabel">WEEK 01 · 28 ДЕК 2026 — 3 ЯНВ 2027</span>
         </div>
 
         <div class="stage-row">
@@ -2239,8 +2253,8 @@
   <div class="toast" id="toast">Сохранено</div>
 
   <script>
-    const STORAGE_KEY = 'twiglles_minimal_weekly_plan_v4';
-    const LEGACY_STORAGE_KEYS = ['twiglles_minimal_weekly_plan_v3', 'twiglles_minimal_weekly_plan_v2'];
+    const STORAGE_KEY = 'twiglles_minimal_weekly_plan_v5_launch_dec28';
+    const LEGACY_STORAGE_KEYS = ['twiglles_minimal_weekly_plan_v4', 'twiglles_minimal_weekly_plan_v3', 'twiglles_minimal_weekly_plan_v2'];
     const CLOUD_KEY = 'twiglles_cloud_sync_cfg_v2';
     const DEFAULT_PROXY_URL = 'https://twiglles-ai-yadisk.netlify.app/api/yadisk-proxy';
     const PINTEREST_KEY = 'twiglles_pinterest_board_url_v1';
@@ -2307,384 +2321,244 @@ function sanitize_(s) {
   return String(s).replace(/[\\\\/:*?"<>|]/g, '_').trim();
 }`;
 
-    // Shifted realistic deadlines starting from Dec 21, 2026 (4 weeks = 8 posts: 1 Cards + 1 Reels per week)
+    // Launch: 28 Dec 2026–28 Jan 2027. First two weeks assigned.
     const DEFAULT_WEEKS = [
+  {
+    "weekNum": 1,
+    "label": "WEEK 01 · 28 ДЕК 2026 — 3 ЯНВ 2027",
+    "posts": [
       {
-        weekNum: 1,
-        label: 'WEEK 01 · 23–28 ДЕК 2026',
-        posts: [
+        "id": "launch-p-01",
+        "code": "P.01",
+        "format": "post",
+        "priority": "P0",
+        "editorDeadline": "2026-12-27",
+        "publishDate": "2026-12-28",
+        "authorDeadline": "2026-12-26",
+        "title": "Почему ИИ уверенно выдумывает факты",
+        "idea": "Банк тем №4 · Понятно об ИИ. Один статичный визуал 3:4 + текст EN → RU. В кадре три красивые ссылки. Кликаем: одна не существует, другая не подтверждает фразу. Остаётся исходный документ с нужным пунктом. Проверяем: Доля неподтверждённых утверждений и число выдуманных источников.",
+        "links": [
           {
-            id: 'w1-cards',
-            code: 'C.01',
-            format: 'cards',
-            priority: 'P0',
-            editorDeadline: '2026-12-23',
-            publishDate: '2026-12-25',
-            authorDeadline: '2026-12-22',
-            title: 'Что такое MCP («USB-C для ИИ») — как касса и CRM подключаются к ChatGPT',
-            idea: 'Объясняем главный техтренд без жаргона: вместо выгрузок Excel кофейни, салоны и отели подключают Claude и ChatGPT напрямую к живой кассе (Square MCP) и броням (Yanolja MCP). 6 слайдов + шаги 1–4.',
-            links: [
-              { label: 'Square MCP', url: 'https://squareup.com/us/en/press/introducing-squaremates' },
-              { label: 'Yanolja MCP', url: 'https://www.prnewswire.com/apac/news-releases/yanolja-launches-ycs-api-and-introduces-mcp-module-to-simplify-hotel-platform-connections-302954036.html' }
-            ],
-            authorText: '',
-            moduleOrder: ['brief', 'author', 'upload'],
-            fallbackText: `=== ГОТОВЫЕ КАРТОЧКИ (6 СЛАЙДОВ · EN + RU) ===
-
-СЛАЙД 1: WHAT IS MCP AND WHY YOUR POS NOW TALKS TO CHATGPT / Что такое MCP и зачем вашей кассе прямой доступ к ChatGPT
-СЛАЙД 2: MCP (Model Context Protocol) is basically a USB-C port for AI — plug Claude or ChatGPT straight into your CRM, register, and calendar. / MCP — это USB-C для нейросетей: вместо копипаста таблиц вы подключаете ИИ напрямую к CRM, кассе и календарю.
-СЛАЙД 3: No more manual Excel exports · One prompt instead of 5 tabs · Full OAuth control. / Никаких выгрузок в Excel · Один запрос вместо 5 вкладок · Контроль доступа через OAuth.
-СЛАЙД 4: 1) Square MCP Server (кофейни и салоны США) · 2) Yanolja Cloud MCP (отели в 170+ странах).
-СЛАЙД 5 (Шаги 1–2): Проверить официальный MCP у сервиса → Settings → Connectors → вставить URL.
-СЛАЙД 6 (Шаги 3–4): Войти через OAuth (read-only) → спросить «Какие 20 постоянников не заходили 45 дней?».
-
-=== CAPTION (EN → RU · 0 ХЕШТЕГОВ) ===
-
-Copy-pasting spreadsheets into ChatGPT is officially over🤭
-
-Model Context Protocol (MCP) works like a universal USB-C cable between AI and your actual business software. Platforms like Square and Yanolja now let cafes, salons, and boutique hotels plug Claude or ChatGPT straight into live register data and bookings.
-
-Swipe through the carousel to see how MCP works and how to connect your first tool safely.
-
-We figure it out. You put it to work👀
-
-Копипастить таблицы в ChatGPT больше не нужно🤭
-
-Model Context Protocol (MCP) работает как универсальный USB-C кабель между нейросетью и рабочими программами бизнеса. Square и Yanolja уже позволяют кофейням, салонам и отелям подключать Claude и ChatGPT напрямую к живой кассе и броням.
-
-Листайте карусель, чтобы понять, как устроен MCP и как безопасно подключить первый инструмент.
-
-Мы разбираемся, вы внедряете👀`
-          },
-          {
-            id: 'w1-reels',
-            code: 'R.01',
-            format: 'reels',
-            priority: 'P0',
-            editorDeadline: '2026-12-26',
-            publishDate: '2026-12-28',
-            authorDeadline: '2026-12-25',
-            title: 'Ресторан доставки за $10/мес (Wonder Create) и меню Sweetgreen в ChatGPT',
-            idea: 'Начни в обычном кафе с вопроса из-за кадра: «Ресторан в США — аренда $12K, а здесь запуск за $10 в месяц. Как это вообще работает?». Дальше расскажи два живых кейса: Wonder собирает ресторан доставки по промпту (готовят их робокухни), а Sweetgreen вывела меню прямо в ChatGPT. Меняй план или показывай скрины каждые 3–5 сек. В конце: «Отправь другу, который мечтает открыть своё кафе».',
-            links: [
-              { label: 'Inc. Wonder', url: 'https://www.inc.com/jennifer-conrad/wonder-unveils-ai-powered-restaurant-builder-as-marc-lore-pushes-toward-a-fully-automated-food-business/91437793' },
-              { label: 'Sweetgreen', url: 'https://www.qsrmagazine.com/news/sweetgreen-launches-agentic-ordering-through-claude-and-chatgpt/' }
-            ],
-            authorText: '',
-            moduleOrder: ['brief', 'author', 'upload'],
-            fallbackText: `=== ГОТОВЫЙ СЦЕНАРИЙ REELS (70 СЕК · ЖИВОЕ КАФЕ) ===
-
-[0:00–0:05 · Вопрос из-за кадра]
-Оператор за кадром: «Ресторан в США — аренда $12K, кухня $150K. А за $10 в месяц реально?»
-EN: "Wait — $12K rent for a restaurant, or $10 a month? How?"
-
-[0:05–0:12 · От первого лица, держишь кофе в кадре]
-«Я сам не поверил, пока не открыл Wonder Create. Смотри, как они сломали математику общепита.»
-
-[0:12–0:36 · Кейс Wonder + врезки сайта каждые 4 сек]
-— В США сервис Wonder запустил конструктор ресторанов по промпту за $10/мес за точку.
-— Ни аренды, ни поваров: ИИ собирает бренд и меню из 130+ ингредиентов, готовят их робокухни Infinite Makeline, возят курьеры Grubhub и Seamless. Ты получаешь процент с заказа.
-
-[0:36–0:56 · Кейс Sweetgreen + 3 вывода]
-— А следом сеть Sweetgreen подключила живое меню прямо в ChatGPT и Claude: гость пишет «обед до 600 ккал без молочки» и собирает корзину в чате.
-— Что это значит для обычного бизнеса: 1) меню и прайс должны читаться нейросетями; 2) клиенты начинают искать места прямо в чате; 3) выигрывает тот, кого проще найти и заказать.
-
-[0:56–1:10 · Финал]
-«Отправь другу, который мечтает открыть кофейню и боится аренды — рынок уже играет по другим правилам.»
-EN: "Send this to a friend dreaming of opening a cafe — restaurants just became software."
-
-=== CAPTION (EN → RU · БЕЗ ХЕШТЕГОВ) ===
-
-Wait — $12K rent for a restaurant, or $10 a month?🤭
-
-I checked Wonder Create myself: founders build a delivery brand from a prompt starting at $10/mo while robotic kitchens handle cooking and delivery. Meanwhile, Sweetgreen plugged live menus straight into ChatGPT and Claude.
-
-We figure it out. You put it to work👀
-
-Аренда ресторана за $12K — или запуск за $10 в месяц?🤭
-
-Проверил Wonder Create: бренд доставки собирается по промпту от $10/мес, а готовку и курьеров берут на себя робокухни. Следом Sweetgreen вывела живое меню прямо в ChatGPT и Claude.
-
-Мы разбираемся, вы внедряете👀`
+            "label": "IBM · AI hallucinations",
+            "url": "https://www.ibm.com/think/topics/ai-hallucinations"
           }
-        ]
+        ],
+        "authorText": "A confident AI answer can still contain an invented price, company or link. Before using a draft, check each business-critical fact against its source. Use calculations for totals and let the assistant say it has insufficient information. Try ten questions about your product, including questions your documents cannot answer. Check the links themselves. A convincing sentence is not evidence.\n\nУверенный ответ ИИ ещё не означает, что он проверил факт. Модель может написать правдоподобное название компании, несуществующую ссылку или неправильную сумму. Это называют галлюцинациями. В бизнесе опаснее всего, когда такой ответ выглядит как готовое решение. Что делать? Для фактов проси источник, для расчётов используй вычисление по данным, для неизвестного разреши ответ «не знаю». И проверяй сами ссылки: наличие синего текста ничего не доказывает. Начни с десяти вопросов о своём продукте, включая вопросы, ответа на которые в документах нет. Посмотри, где помощник честно остановится, а где начнёт придумывать.",
+        "moduleOrder": [
+          "brief",
+          "author",
+          "upload"
+        ],
+        "bankTopicId": 4,
+        "fallbackText": "A confident AI answer can still contain an invented price, company or link. Before using a draft, check each business-critical fact against its source. Use calculations for totals and let the assistant say it has insufficient information. Try ten questions about your product, including questions your documents cannot answer. Check the links themselves. A convincing sentence is not evidence.\n\nУверенный ответ ИИ ещё не означает, что он проверил факт. Модель может написать правдоподобное название компании, несуществующую ссылку или неправильную сумму. Это называют галлюцинациями. В бизнесе опаснее всего, когда такой ответ выглядит как готовое решение. Что делать? Для фактов проси источник, для расчётов используй вычисление по данным, для неизвестного разреши ответ «не знаю». И проверяй сами ссылки: наличие синего текста ничего не доказывает. Начни с десяти вопросов о своём продукте, включая вопросы, ответа на которые в документах нет. Посмотри, где помощник честно остановится, а где начнёт придумывать.\n\nЗАДАНИЕ ПРОДАКШНУ\nЧерновик рабочего документа; источники фактов; вопросы, ответа на которые в данных нет.\nВ кадре три красивые ссылки. Кликаем: одна не существует, другая не подтверждает фразу. Остаётся исходный документ с нужным пунктом.\n\nПРОВЕРКА\nВ прайсе отсутствует услуга срочного монтажа. Попросите назвать её стоимость. Система должна сообщить, что цены нет, и предложить уточнение. Если она выводит правдоподобную сумму, вы обнаружили ошибку ещё до коммерческого предложения клиенту.\n\nПРОМПТ ДЛЯ ДЕМО\nПроверь этот черновик: выдели факты, для каждого укажи подтверждающий фрагмент источника. Неподтверждённое вынеси отдельно. Не достраивай отсутствующие данные."
       },
       {
-        weekNum: 2,
-        label: 'WEEK 02 · 30 ДЕК — 6 ЯНВ 2027',
-        posts: [
+        "id": "launch-p-02",
+        "code": "P.02",
+        "format": "post",
+        "priority": "P1",
+        "editorDeadline": "2026-12-29",
+        "publishDate": "2026-12-30",
+        "authorDeadline": "2026-12-28",
+        "title": "AI-скилл: как перестать объяснять ИИ одно и то же",
+        "idea": "Банк тем №53 · Из Telegram · AI. Тема сохранена из прежнего плана; подача сверена с банком. Один статичный визуал 3:4 + текст EN → RU. Один и тот же длинный запрос в трёх чатах. Затем папка с инструкцией, шаблоном и проверкой. Открываем готовый результат. Проверяем: Время до принятого результата и количество ручных исправлений.",
+        "links": [
           {
-            id: 'w2-cards',
-            code: 'C.02',
-            format: 'cards',
-            priority: 'P0',
-            editorDeadline: '2026-12-30',
-            publishDate: '2027-01-03',
-            authorDeadline: '2026-12-29',
-            title: '4 локальных бизнеса, где ИИ реально отбивается (+ урок ВкусВилла против ИИ-слопа)',
-            idea: 'Закрываем скепсис про «пластиковые картинки»: Petpooja (авто стоп-лист по чекам), Esselunga (>1000 камер без приложений), Squaremates (графики смен и возврат гостей) и ВкусВилл («Это не ИИ, это ВВ» + сканер составов).',
-            links: [
-              { label: 'Petpooja', url: 'https://www.hindustantimes.com/genesis/petpoojas-ai-inventory-agent-updates-restaurant-stock-with-every-sale-101796016175876.html' },
-              { label: 'ВкусВилл', url: 'https://vc.ru/vkusvill/3196037-vkusvill-kampaniya-o-nastoyashchikh-produktakh' }
-            ],
-            authorText: '',
-            moduleOrder: ['brief', 'author', 'upload'],
-            fallbackText: `=== ГОТОВЫЕ КАРТОЧКИ (6 СЛАЙДОВ · EN + RU) ===
-
-СЛАЙД 1: 4 LOCAL BUSINESSES WHERE AI ACTUALLY PAYS OFF / 4 локальных бизнеса, где ИИ реально приносит деньги
-СЛАЙД 2: 1 · Petpooja (Индия) — автосписание сырья с каждым чеком + авто стоп-лист на доставках.
-СЛАЙД 3: 2 · Esselunga laESSE (Милан) — >1000 CV-камер и умные полки, без приложений, оплата быстрее на 30%.
-СЛАЙД 4: 3 · Squaremates (США) — ИИ внутри кассы собирает смены под ФОТ и возвращает «уснувших» постоянников.
-СЛАЙД 5: 4 · ВкусВилл (Россия) — отказ от фейковых ИИ-фото еды + сканер составов «Проверь СостаВВ» и LLM по отзывам.
-СЛАЙД 6: THE 2027 RULE — прячьте ИИ «за прилавок» (склад, лиды, возврат), а снаружи оставляйте живой бренд.
-
-=== CAPTION (EN → RU) ===
-
-Most businesses still use AI to make weird plastic photos for social media🫣
-
-The smartest local shops do the exact opposite: keep the brand 100% human outside and hide AI under the hood — inside inventory, checkout queues, and retention. Swipe through 4 real deployments from the US, Italy, India, and Russia.
-
-Just remember: customers love real service, not AI slop🤪
-
-Большинство компаний до сих пор рисуют в ИИ «пластиковые» картинки для соцсетей🫣
-
-Самые сильные локальные бизнесы делают наоборот: оставляют бренд живым снаружи и прячут ИИ «под капот» — в склад, очереди и возврат гостей. Листайте 4 реальных кейса из США, Италии, Индии и России.
-
-Клиенты любят живой сервис, а не ИИ-слоп🤪`
-          },
-          {
-            id: 'w2-reels',
-            code: 'R.02',
-            format: 'reels',
-            priority: 'P1',
-            editorDeadline: '2027-01-04',
-            publishDate: '2027-01-06',
-            authorDeadline: '2027-01-03',
-            title: 'Чат-бот говорит. Агент делает. Скилл учит правилам бизнеса',
-            idea: 'Короткий моушн на 45–50 сек (в стиле @elevenlabs). Начинай сразу с трёх фраз без вступления: «Чат-бот говорит. Агент делает. Скилл учит его правилам твоего бизнеса». Объясни разницу на одном простом примере кофейни: гость пожаловался на задержку → бот просто извинился, агент сам проверил чек и начислил бонус, а скилл (SKILL.md) подсказал нужный тон и лимиты. В конце: «Отправь тому, кому продают обычный промпт под видом ИИ-агента».',
-            links: [
-              { label: 'Agent Skills', url: 'https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview' },
-              { label: 'Pexels 3D', url: 'https://www.pexels.com/video/dynamic-abstract-red-sphere-in-futuristic-space-33156930/' }
-            ],
-            authorText: '',
-            moduleOrder: ['brief', 'author', 'upload'],
-            fallbackText: `=== ГОТОВЫЙ СЦЕНАРИЙ REELS (48 СЕК · МОУШН @ELEVENLABS) ===
-
-[0:00–0:06 · Тёмный экран, 3 короткие фразы подряд]
-EN: "Chatbots talk. Agents act. Skills teach them your actual business rules."
-RU: «Чат-бот говорит. Агент делает. Скилл учит его правилам твоего бизнеса.»
-
-[0:06–0:16 · Светлый экран · Пример кофейни]
-— Гость написал в директ, что заказ задержали. Чат-бот просто ответит шаблонное «извините». Кнопки всё равно нажимаешь ты.
-
-[0:16–0:28 · Тёмный экран · Что делает агент]
-— ИИ-агент идёт глубже: сам заглядывает в кассу, проверяет чек, начисляет бонус и закрывает тикет.
-
-[0:28–0:40 · Светлый экран · Зачем нужен скилл]
-— Но без твоих правил агент — просто стажёр. Положи ему папку со SKILL.md (тон, лимит скидки, стоп-слова) — и получишь обученного сотрудника, который не косячит.
-
-[0:40–0:48 · Тёмный экран · Финал]
-«Отправь тому, кому до сих пор продают обычный промпт под видом "ИИ-агента".»
-EN: "Send this to whoever still sells a prompt in a trench coat as an AI agent."
-
-=== CAPTION (EN → RU · БЕЗ ХЕШТЕГОВ) ===
-
-Chatbots talk. Agents act. Skills teach them your actual business rules🤭
-
-Give AI a single SKILL.md playbook folder and you stop getting an intern — you get a trained operator who remembers your tone and limits every time.
-
-We figure it out. You put it to work👀
-
-Чат-бот говорит. Агент делает. Скилл учит его правилам твоего бизнеса🤭
-
-Положите ИИ одну папку со SKILL.md — и вместо «стажёра», которому каждый понедельник нужно объяснять всё с нуля, вы получаете обученного оператора.
-
-Мы разбираемся, вы внедряете👀`
+            "label": "Anthropic · Agent Skills",
+            "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview"
           }
-        ]
+        ],
+        "authorText": "Still explaining the same weekly report in every new chat? Package the task as a skill: instructions, reference materials and a sample result. Define the inputs, checks, output format and when to stop for clarification. Test it on several examples and assign someone to maintain it. Applications support skills differently, and saved instructions still need quality checks.\n\nЕсли каждый сотрудник заново объясняет ИИ, как делать недельный отчёт, попробуй собрать скилл. Это сохранённый способ выполнять задачу: инструкция, нужные материалы и пример результата. В приложениях с поддержкой навыков помощник может применять такой пакет, когда он подходит к задаче. Возьми одну привычную работу. Запиши вход, шаги проверки и формат результата. Дай этот набор коллеге и сравни, как он сработал на нескольких примерах. Владелец процесса обновляет инструкцию, когда меняются правила. Так опыт команды переживёт новый чат и смену исполнителя.",
+        "moduleOrder": [
+          "brief",
+          "author",
+          "upload"
+        ],
+        "bankTopicId": 53,
+        "fallbackText": "Still explaining the same weekly report in every new chat? Package the task as a skill: instructions, reference materials and a sample result. Define the inputs, checks, output format and when to stop for clarification. Test it on several examples and assign someone to maintain it. Applications support skills differently, and saved instructions still need quality checks.\n\nЕсли каждый сотрудник заново объясняет ИИ, как делать недельный отчёт, попробуй собрать скилл. Это сохранённый способ выполнять задачу: инструкция, нужные материалы и пример результата. В приложениях с поддержкой навыков помощник может применять такой пакет, когда он подходит к задаче. Возьми одну привычную работу. Запиши вход, шаги проверки и формат результата. Дай этот набор коллеге и сравни, как он сработал на нескольких примерах. Владелец процесса обновляет инструкцию, когда меняются правила. Так опыт команды переживёт новый чат и смену исполнителя.\n\nЗАДАНИЕ ПРОДАКШНУ\nСуществующий процесс, хороший результат, владелец инструкции.\nОдин и тот же длинный запрос в трёх чатах. Затем папка с инструкцией, шаблоном и проверкой. Открываем готовый результат.\n\nПРОВЕРКА\nСкилл недельного отчёта содержит определения показателей и проверку периода. При нехватке данных он запрашивает уточнение.\n\nПРОМПТ ДЛЯ ДЕМО\nСобери инструкцию для повторяемой задачи. Укажи вход, шаги, шаблон результата, условие остановки и примеры ошибок.",
+        "legacyId": "w3-cards"
       },
       {
-        weekNum: 3,
-        label: 'WEEK 03 · 8–13 ЯНВ 2027',
-        posts: [
+        "id": "launch-c-01",
+        "code": "C.01",
+        "format": "cards",
+        "priority": "P0",
+        "editorDeadline": "2026-12-30",
+        "publishDate": "2026-12-31",
+        "authorDeadline": "2026-12-29",
+        "title": "MCP: «USB-C для ИИ» — подключаем рабочие инструменты",
+        "idea": "Банк тем №1 · Понятно об ИИ. Тема сохранена из прежнего плана; подача сверена с банком. 6 слайдов 3:4, EN → RU. 0–4 с: переносим пять файлов в чат. 4–12 с: один переходник MCP соединяет чат и папку. Далее — настоящая запись поиска в тестовых документах, крупно найденный пункт. Взять ритм существующего MCP-ролика проекта. Проверяем: Время поиска договора и доля ответов с верной ссылкой на документ.",
+        "links": [
           {
-            id: 'w3-cards',
-            code: 'C.03',
-            format: 'cards',
-            priority: 'P1',
-            editorDeadline: '2027-01-08',
-            publishDate: '2027-01-10',
-            authorDeadline: '2027-01-07',
-            title: 'Что такое AI Skills (SKILL.md) и как за 10 минут обучить ИИ регламентам бизнеса',
-            idea: 'Пошаговый туториал 1–4 в стиле Geo-sleuth: как перестать заново объяснять контекст в каждом чате и упаковать 1 повторяемую рутину (ответы на отзывы, сверка накладных) в папку со SKILL.md.',
-            links: [
-              { label: 'GitHub skills', url: 'https://github.com/anthropics/skills' },
-              { label: 'Docs', url: 'https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview' }
-            ],
-            authorText: '',
-            moduleOrder: ['brief', 'author', 'upload'],
-            fallbackText: `=== ГОТОВЫЕ КАРТОЧКИ (6 СЛАЙДОВ · EN + RU) ===
-
-СЛАЙД 1: STOP REPEATING PROMPTS — USE AI SKILLS / Хватит заново объяснять ИИ правила: как работают AI Skills
-СЛАЙД 2: Папка со SKILL.md подгружается автоматически только под нужную задачу — экономит токены и держит стандарты.
-СЛАЙД 3 (Шаги 1–2): Создать папку + SKILL.md → прописать роль, чеклист и стоп-слова.
-СЛАЙД 4 (Шаги 3–4): Подключить в Claude Settings → Skills → запускать под задачу.
-СЛАЙД 5: 3 готовых скилла для бизнеса — ответы на отзывы, сверка накладных, передача смен.
-СЛАЙД 6: WRITE IT ONCE. RUN IT FOREVER.
-
-=== CAPTION (EN → RU) ===
-
-Re-explaining your brand tone to ChatGPT every Monday is a silent tax on your time🫣
-
-Drop one SKILL.md playbook into a folder and Claude loads it automatically whenever that task comes up. Swipe to build your first skill in 10 minutes.
-
-Каждый понедельник заново объяснять ИИ тон вашего бренда — тихий налог на время🫣
-
-Положите один файл SKILL.md в папку, и Claude подгрузит его сам под нужную задачу. Листайте инструкцию на 10 минут.`
+            "label": "MCP · архитектура",
+            "url": "https://modelcontextprotocol.io/docs/learn/architecture"
           },
           {
-            id: 'w3-reels',
-            code: 'R.03',
-            format: 'reels',
-            priority: 'P1',
-            editorDeadline: '2027-01-11',
-            publishDate: '2027-01-13',
-            authorDeadline: '2027-01-10',
-            title: '«Стоп, вы ИИ-бот?» — почему бистро в Лондоне забанило ботов Meta',
-            idea: 'Начни сразу со сценки телефонного звонка в кафе (2 голоса): «— Столик на двоих на 8? — Стоп, вы ИИ-бот? — Да». Дальше расскажи живую историю: владелец бистро Bouchon Racine в Лондоне раскусил голосового бота и запретил ему звонить, а сервис Resy стал банить ботов из-за пустых столов (боты бронируют по 5 ресторанов про запас). Главная мысль: ИИ нужен в учёте и рутине, а с живым гостем должен говорить человек.',
-            links: [
-              { label: 'The Guardian', url: 'https://www.theguardian.com/business/2026/nov/28/ai-bots-wreak-havoc-uk-restaurant-bookings-meta-muse' },
-              { label: '@bouchonracine', url: 'https://www.instagram.com/bouchonracine/' }
-            ],
-            authorText: '',
-            moduleOrder: ['brief', 'author', 'upload'],
-            fallbackText: `=== ГОТОВЫЙ СЦЕНАРИЙ REELS (65 СЕК · СЦЕНКА В КАФЕ) ===
-
-[0:00–0:05 · Диалог по телефону, два голоса]
-Голос из трубки: «Добрый вечер, столик на двоих в 20:00?»
-Ведущий: «Стоп — вы ИИ-бот?» — «Да, я звоню от Meta…»
-EN: "— Table for two at 8? — Wait, are you an AI bot? — Yes."
-
-[0:05–0:24 · История бистро + скрины The Guardian]
-— Именно так совладелец известного лондонского бистро Bouchon Racine раскусил слишком вежливого «гостя» по телефону — и прямо в трубку запретил нейросети звонить снова.
-
-[0:24–0:44 · В чём проблема для ресторанов]
-— Почему рестораны взбесились? Один ИИ-бот бронирует сразу 4–5 заведений «про запас», клиент приходит в одно, а в четырёх столы стоят пустыми. Сервис Resy уже начал массово банить ботов.
-
-[0:44–0:56 · Простой вывод]
-— Правило простое: ставь ИИ в бэк-офис (склад, расписание, сверка чеков), но никогда не подсовывай живым гостям робота, который притворяется человеком.
-
-[0:56–1:05 · Финал]
-«Отправь владельцу бизнеса, который хочет заменить живых администраторов голосовым ботом.»
-EN: "Send this to any business owner about to replace real hosts with voice bots."
-
-=== CAPTION (EN → RU · БЕЗ ХЕШТЕГОВ) ===
-
-— Table for two? — Wait, are you an AI bot?🤪
-
-London's Bouchon Racine banned an AI voice bot trying to book a table, and Resy is blocking bots over rising no-shows. Put AI in the back office, not between you and a real guest.
-
-We figure it out. You put it to work👀
-
-— Столик на двоих? — Стоп, вы ИИ-бот?🤪
-
-Лондонское бистро Bouchon Racine забанило голосового ИИ-бота при бронировании, а Resy блокирует ботов из-за неявок. Ставьте ИИ в бэк-офис, а не вместо живого доверия.
-
-Мы разбираемся, вы внедряете👀`
+            "label": "Anthropic · Introducing MCP",
+            "url": "https://www.anthropic.com/news/model-context-protocol"
           }
-        ]
+        ],
+        "authorText": "КАРУСЕЛЬ · 6 СЛАЙДОВ · 3:4 · EN → RU\n\nСЛАЙД 1\nEN: MCP: A CONNECTOR FOR AI\nRU: MCP: «USB-C для ИИ» — подключаем рабочие программы\n\nСЛАЙД 2\nEN: MCP is a common protocol that lets an AI application discover and use tools exposed by a server.\nRU: MCP — общий протокол: приложение с ИИ узнаёт, какие инструменты предоставляет подключённый сервер, и обращается к ним.\n\nСЛАЙД 3\nEN: Example: find payment terms in a permitted folder and return a quote with a link.\nRU: Пример: найти условия оплаты в разрешённой папке и вернуть выдержку со ссылкой. Демонстрация на учебных договорах.\n\nСЛАЙД 4\nEN: Choose one task. Find the official server. Check supported actions and follow your application’s setup instructions.\nRU: Выбери одну задачу → найди официальный сервер → проверь доступные действия → подключи по инструкции своего приложения.\n\nСЛАЙД 5\nEN: Start with read access. Verify the developer, permissions and service costs.\nRU: Начни с чтения. Проверь разработчика, запрашиваемые права и стоимость сервиса. Подключение не отменяет подписку.\n\nСЛАЙД 6\nEN: Test a known document and a missing one. Verify the quote and link before expanding access.\nRU: Проверь найденный и отсутствующий документ. Сверь цитату и ссылку. Затем решай, нужны ли права на изменение.\n\nCAPTION · EN → RU\n\nMCP connects AI applications to tools exposed by servers. Start with one task and verify the result against the original document.\n\nХватит переносить данные из каждой программы в чат вручную. Для подключения инструментов есть MCP — общий стандарт общения ИИ с другими сервисами. Представь переходник: подключил документы, и помощник может искать нужные файлы. Подключил CRM — может обращаться к доступным данным о заявках. MCP-сервер — программа, которая предоставляет эти возможности. Как начать? Выбери одну задачу, найди официальный сервер нужного сервиса и подключи его в приложении с поддержкой MCP по инструкции. Проверь доступы: чтение и изменение — разные вещи. И помни: платный сервис от подключения бесплатным не становится. Начни с поиска, который сейчас делаешь руками.",
+        "moduleOrder": [
+          "brief",
+          "author",
+          "upload"
+        ],
+        "bankTopicId": 1,
+        "fallbackText": "КАРУСЕЛЬ · 6 СЛАЙДОВ · 3:4 · EN → RU\n\nСЛАЙД 1\nEN: MCP: A CONNECTOR FOR AI\nRU: MCP: «USB-C для ИИ» — подключаем рабочие программы\n\nСЛАЙД 2\nEN: MCP is a common protocol that lets an AI application discover and use tools exposed by a server.\nRU: MCP — общий протокол: приложение с ИИ узнаёт, какие инструменты предоставляет подключённый сервер, и обращается к ним.\n\nСЛАЙД 3\nEN: Example: find payment terms in a permitted folder and return a quote with a link.\nRU: Пример: найти условия оплаты в разрешённой папке и вернуть выдержку со ссылкой. Демонстрация на учебных договорах.\n\nСЛАЙД 4\nEN: Choose one task. Find the official server. Check supported actions and follow your application’s setup instructions.\nRU: Выбери одну задачу → найди официальный сервер → проверь доступные действия → подключи по инструкции своего приложения.\n\nСЛАЙД 5\nEN: Start with read access. Verify the developer, permissions and service costs.\nRU: Начни с чтения. Проверь разработчика, запрашиваемые права и стоимость сервиса. Подключение не отменяет подписку.\n\nСЛАЙД 6\nEN: Test a known document and a missing one. Verify the quote and link before expanding access.\nRU: Проверь найденный и отсутствующий документ. Сверь цитату и ссылку. Затем решай, нужны ли права на изменение.\n\nCAPTION · EN → RU\n\nMCP connects AI applications to tools exposed by servers. Start with one task and verify the result against the original document.\n\nХватит переносить данные из каждой программы в чат вручную. Для подключения инструментов есть MCP — общий стандарт общения ИИ с другими сервисами. Представь переходник: подключил документы, и помощник может искать нужные файлы. Подключил CRM — может обращаться к доступным данным о заявках. MCP-сервер — программа, которая предоставляет эти возможности. Как начать? Выбери одну задачу, найди официальный сервер нужного сервиса и подключи его в приложении с поддержкой MCP по инструкции. Проверь доступы: чтение и изменение — разные вещи. И помни: платный сервис от подключения бесплатным не становится. Начни с поиска, который сейчас делаешь руками.\n\nЗАДАНИЕ ПРОДАКШНУ\nТестовая папка с тремя договорами; приложение с поддержкой MCP; официальный сервер с доступом на чтение.\n0–4 с: переносим пять файлов в чат. 4–12 с: один переходник MCP соединяет чат и папку. Далее — настоящая запись поиска в тестовых документах, крупно найденный пункт. Взять ритм существующего MCP-ролика проекта.\n\nПРОВЕРКА\nВ учебной папке лежат договоры с похожими названиями. Запрос: найти условия оплаты конкретного клиента. Ожидаемый результат — нужный документ, точная выдержка и ссылка. Если клиент не найден, правильный исход — сообщить об отсутствии, а не подобрать похожий договор.\n\nПРОМПТ ДЛЯ ДЕМО\nНайди в доступной тестовой папке договор с «Север». Выпиши условия оплаты и дай ссылку на документ. Если документа нет, скажи об этом. Ничего не изменяй.",
+        "legacyId": "w1-cards"
       },
       {
-        weekNum: 4,
-        label: 'WEEK 04 · 15–20 ЯНВ 2027',
-        posts: [
+        "id": "launch-r-01",
+        "code": "R.01",
+        "format": "reels",
+        "priority": "P0",
+        "editorDeadline": "2027-01-02",
+        "publishDate": "2027-01-03",
+        "authorDeadline": "2026-12-31",
+        "title": "Чат-бот, автоматизация, агент и скилл: что делает каждый",
+        "idea": "Банк тем №2 · Понятно об ИИ. Тема сохранена из прежнего плана; подача сверена с банком. 50–55 сек, 9:16, EN-озвучка и RU-субтитры. Три дорожки: чат заканчивается репликой; автоматизация идёт по прямой; агент останавливается на развилке. Затем один и тот же заказ проходит по дорожкам. Проверяем: Доля завершённых задач, число вмешательств и стоимость одного результата.",
+        "links": [
           {
-            id: 'w4-cards',
-            code: 'C.04',
-            format: 'cards',
-            priority: 'P2',
-            editorDeadline: '2027-01-15',
-            publishDate: '2027-01-17',
-            authorDeadline: '2027-01-14',
-            title: 'GEO вместо SEO: как попасть в рекомендации ChatGPT (OpenAI Business Hub) + Papa John’s',
-            idea: '15-минутный чеклист настройки профиля компании в chatgpt.com/business-hub с аналитикой упоминаний за 7/28 дней + первый в Британии заказ пиццы ИИ-агентом со счёта без карты.',
-            links: [
-              { label: 'TechCrunch Hub', url: 'https://techcrunch.com/2026/11/10/openai-rolls-out-new-business-profiles-making-chatgpt-just-a-little-bit-more-like-google/' },
-              { label: 'Papa John’s UK', url: 'https://www.theguardian.com/business/2026/nov/27/ai-agent-cardless-transaction-pizza-papa-john-uk-fca-truelayer' }
-            ],
-            authorText: '',
-            moduleOrder: ['brief', 'author', 'upload'],
-            fallbackText: `=== ГОТОВЫЕ КАРТОЧКИ (6 СЛАЙДОВ · EN + RU) ===
-
-СЛАЙД 1: GEO IS THE NEW GOOGLE MAPS FOR LOCAL BUSINESS / GEO вместо SEO: как попасть в рекомендации ChatGPT
-СЛАЙД 2: OpenAI открыла chatgpt.com/business-hub — верификация компании и аналитика рекомендаций за 7 и 28 дней.
-СЛАЙД 3–4 (Шаги 1–4): Подтвердить права → выложить структурированный прайс → поддерживать живые отзывы → трекать переходы.
-СЛАЙД 5: Кейс Papa John's UK + TrueLayer — ИИ-агент впервые оплатил пиццу со счёта через Open Banking без карты.
-СЛАЙД 6: IF AI CAN'T READ YOUR MENU, YOU'RE INVISIBLE.
-
-=== CAPTION (EN → RU) ===
-
-Google Maps just got real competition inside ChatGPT👀
-
-OpenAI rolled out Business Hub with 7-day and 28-day referral tracking, while in the UK an AI agent completed its first cardless pizza payment at Papa John's. Swipe through the 15-minute GEO checklist.
-
-У Google Карт появился конкурент прямо внутри ChatGPT👀
-
-OpenAI запустила Business Hub с аналитикой упоминаний за 7 и 28 дней, а в Британии ИИ-агент уже оплатил пиццу Papa John's со счёта без карты. Листайте 15-минутный чеклист по GEO.`
+            "label": "Anthropic · Building effective agents",
+            "url": "https://www.anthropic.com/research/building-effective-agents"
           },
           {
-            id: 'w4-reels',
-            code: 'R.04',
-            format: 'reels',
-            priority: 'P2',
-            editorDeadline: '2027-01-18',
-            publishDate: '2027-01-20',
-            authorDeadline: '2027-01-17',
-            title: 'Ноль приложений и батареек: NFC-штамп PunchPass vs роборука FamilyMart',
-            idea: 'В первую секунду сразу покажи в кадре, как физическая печать касается экрана телефона и ставит цифровой штамп: «Ноль приложений, ноль батареек — одно касание собирает базу гостей». Дальше сравни два решения под разные бюджеты: в Японии сеть FamilyMart ставит роборук выкладывать напитки (−70% ручного труда), а небольшие кофейни в Австралии ставят копеечный NFC-штамп PunchPass вместо бумажных карточек. В конце: «Скинь владельцу кофейни, который до сих пор печатает бумажные карточки».',
-            links: [
-              { label: 'FamilyMart', url: 'https://www.brandinginasia.com/familymart-to-install-drink-restocking-robots-from-telexistence/' },
-              { label: 'punchpass.app', url: 'https://www.punchpass.app/' }
-            ],
-            authorText: '',
-            moduleOrder: ['brief', 'author', 'upload'],
-            fallbackText: `=== ГОТОВЫЙ СЦЕНАРИЙ REELS (65 СЕК · РЕЗУЛЬТАТ В 1-Й СЕК) ===
-
-[0:00–0:05 · Крупно касание NFC-печати по экрану телефона]
-EN: "Zero apps, zero batteries — one tap on the screen collects repeat guests."
-RU: «Ноль приложений, ноль батареек — одно касание по экрану собирает базу гостей.»
-
-[0:05–0:15 · От первого лица]
-— Я сравнил два офлайн-внедрения этой зимы — одно стоит миллионы, второе помещается на ладони, но оба работают на выручку.
-
-[0:15–0:33 · Крупная сеть: FamilyMart]
-— В Японии сеть FamilyMart ставит за холодильниками роборук TX GHOST: работают 24/7 по данным продаж и снимают 70% ручной выкладки напитков.
-
-[0:33–0:52 · Малый бизнес: PunchPass]
-— А обычные кофейни в Австралии ставят PunchPass — физический NFC-штамп без батареек. Гость прикладывает телефон, за секунду открывается карточка без скачивания приложений, а кофейня получает чистую базу визитов для возврата гостей.
-
-[0:52–1:05 · Финал]
-«Скинь владельцу кофейни, который до сих пор печатает бумажные карточки со штампами.»
-EN: "Send this to a local cafe owner still printing paper loyalty cards."
-
-=== CAPTION (EN → RU · БЕЗ ХЕШТЕГОВ) ===
-
-Zero apps, zero batteries — one tap on the screen replaces paper stamp cards👀
-
-I compared two offline rollouts: FamilyMart deploying TX GHOST robots (−70% restocking labor) vs local Australian cafes using PunchPass NFC counter stamps to capture clean repeat-visit data.
-
-We figure it out. You put it to work👀
-
-Ноль приложений и батареек — одно касание по экрану меняет бумажные карточки👀
-
-Сравнил два офлайн-внедрения: роборуки TX GHOST в FamilyMart (−70% ручной выкладки) против NFC-штампа PunchPass в кофейнях Австралии, который собирает чистую базу визитов за секунду.
-
-Мы разбираемся, вы внедряете👀`
+            "label": "Anthropic · Agent Skills",
+            "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview"
           }
-        ]
+        ],
+        "authorText": "REELS · 9:16 · 50–55 СЕК · EN-ОЗВУЧКА + RU-СУБТИТРЫ\n\n[00–05 · Хук / Hook]\nEN: Your AI writes replies. Does it actually finish the task?\nRU: ИИ пишет ответы. А саму задачу кто выполняет?\n\n[05–16 · Чат и фиксированный маршрут]\nEN: A chatbot is a conversation interface. An automation follows set steps: a form arrives, a card is created, a manager is notified.\nRU: Чат-бот — интерфейс разговора. Автоматизация идёт по заданным шагам: пришла форма, создали карточку, уведомили менеджера.\n\n[16–29 · Агент]\nEN: An agent can choose the next step: read an attachment, look up a document or ask for missing details. Actions require connected tools and permission.\nRU: Агент может выбирать следующий шаг: прочитать вложение, найти документ или уточнить данные. Для действий нужны подключённые инструменты и права.\n\n[29–42 · Скилл]\nEN: A skill packages instructions and resources for a recurring task. It helps apply your process; it does not guarantee a correct result.\nRU: Скилл хранит инструкцию и материалы для повторяемой задачи. Он помогает соблюдать процесс, но не гарантирует правильный результат.\n\n[42–55 · Вывод]\nEN: Map one workflow first. Use fixed rules where they work, and test the parts that need judgment before letting them act on customers.\nRU: Сначала опиши один процесс. Где хватает правил, используй правила. Где нужен выбор — проверь помощника до работы с клиентами.\n\nCAPTION · EN → RU\n\nA chatbot, a fixed workflow, an agent and a skill serve different roles. Start with one business process and check what actually needs judgment.\n\nЧат-бот, автоматизация, агент и скилл решают разные части задачи. Разбери один процесс и проверь, где действительно нужен выбор следующего шага.",
+        "moduleOrder": [
+          "brief",
+          "author",
+          "upload"
+        ],
+        "bankTopicId": 2,
+        "fallbackText": "REELS · 9:16 · 50–55 СЕК · EN-ОЗВУЧКА + RU-СУБТИТРЫ\n\n[00–05 · Хук / Hook]\nEN: Your AI writes replies. Does it actually finish the task?\nRU: ИИ пишет ответы. А саму задачу кто выполняет?\n\n[05–16 · Чат и фиксированный маршрут]\nEN: A chatbot is a conversation interface. An automation follows set steps: a form arrives, a card is created, a manager is notified.\nRU: Чат-бот — интерфейс разговора. Автоматизация идёт по заданным шагам: пришла форма, создали карточку, уведомили менеджера.\n\n[16–29 · Агент]\nEN: An agent can choose the next step: read an attachment, look up a document or ask for missing details. Actions require connected tools and permission.\nRU: Агент может выбирать следующий шаг: прочитать вложение, найти документ или уточнить данные. Для действий нужны подключённые инструменты и права.\n\n[29–42 · Скилл]\nEN: A skill packages instructions and resources for a recurring task. It helps apply your process; it does not guarantee a correct result.\nRU: Скилл хранит инструкцию и материалы для повторяемой задачи. Он помогает соблюдать процесс, но не гарантирует правильный результат.\n\n[42–55 · Вывод]\nEN: Map one workflow first. Use fixed rules where they work, and test the parts that need judgment before letting them act on customers.\nRU: Сначала опиши один процесс. Где хватает правил, используй правила. Где нужен выбор — проверь помощника до работы с клиентами.\n\nCAPTION · EN → RU\n\nA chatbot, a fixed workflow, an agent and a skill serve different roles. Start with one business process and check what actually needs judgment.\n\nЧат-бот, автоматизация, агент и скилл решают разные части задачи. Разбери один процесс и проверь, где действительно нужен выбор следующего шага.\n\nЗАДАНИЕ ПРОДАКШНУ\nСхема одного процесса; примеры обычной заявки и исключения; перечень допустимых действий.\nТри дорожки: чат заканчивается репликой; автоматизация идёт по прямой; агент останавливается на развилке. Затем один и тот же заказ проходит по дорожкам.\n\nПРОВЕРКА\nВ заявке указаны все поля — её обрабатывает фиксированный маршрут. В письме не указан товар — система сначала уточняет. Сравните, нужна ли модель для выбора или достаточно правила «поле пустое — запросить уточнение». Решение зависит от реальной сложности исключений.\n\nПРОМПТ ДЛЯ ДЕМО\nРазбери процесс обработки заявки: какие шаги можно выполнить по правилам, где нужен выбор, а где решение сотрудника? Не предлагай агента там, где достаточно формы и условия.",
+        "legacyId": "w2-reels"
       }
-    ];
+    ]
+  },
+  {
+    "weekNum": 2,
+    "label": "WEEK 02 · 4–10 ЯНВ 2027",
+    "posts": [
+      {
+        "id": "launch-p-03",
+        "code": "P.03",
+        "format": "post",
+        "priority": "P1",
+        "editorDeadline": "2027-01-03",
+        "publishDate": "2027-01-04",
+        "authorDeadline": "2027-01-02",
+        "title": "Morgan Stanley: после встречи уже есть черновик письма",
+        "idea": "Банк тем №42 · Реальные кейсы. Один статичный визуал 3:4 + текст EN → RU. Лента встречи → заметки → поручения → черновик письма с видимой кнопкой редактирования. Референс: официальное видео OpenAI о Morgan Stanley, ссылка в разборе. Проверяем: Время после встречи и число исправлений в поручениях.",
+        "links": [
+          {
+            "label": "Morgan Stanley · запуск Debrief",
+            "url": "https://www.morganstanley.com/press-releases/ai-at-morgan-stanley-debrief-launch/"
+          },
+          {
+            "label": "OpenAI · Morgan Stanley",
+            "url": "https://openai.com/index/morgan-stanley/"
+          }
+        ],
+        "authorText": "In June 2024, Morgan Stanley introduced Debrief for its financial advisors. With client consent, it prepares meeting notes, action items and a draft follow-up email for the advisor to review. Try the same principle on one meeting: get consent, transcribe it and draft the next steps. Keep promises tied to the transcript. A person checks the facts and sends the email. Measure preparation time and corrections.\n\nВ июне 2024 года Morgan Stanley представила Debrief — помощника для встреч финансовых консультантов. С согласия клиента он готовит заметки и поручения, а после разговора — черновик письма. Консультант может его отредактировать и отправить сам. Урок здесь очень земной: автоматизировать можно подготовку следующего шага после общения. Для своего бизнеса начни с одной встречи. Получи согласие на обработку, сделай расшифровку и попроси сводку с обещаниями и открытыми вопросами. Участник проверяет факты перед переносом в CRM. Главная ценность — меньше потерянных договорённостей. А не то, что ИИ начинает самостоятельно принимать решения за специалиста.",
+        "moduleOrder": [
+          "brief",
+          "author",
+          "upload"
+        ],
+        "bankTopicId": 42,
+        "fallbackText": "In June 2024, Morgan Stanley introduced Debrief for its financial advisors. With client consent, it prepares meeting notes, action items and a draft follow-up email for the advisor to review. Try the same principle on one meeting: get consent, transcribe it and draft the next steps. Keep promises tied to the transcript. A person checks the facts and sends the email. Measure preparation time and corrections.\n\nВ июне 2024 года Morgan Stanley представила Debrief — помощника для встреч финансовых консультантов. С согласия клиента он готовит заметки и поручения, а после разговора — черновик письма. Консультант может его отредактировать и отправить сам. Урок здесь очень земной: автоматизировать можно подготовку следующего шага после общения. Для своего бизнеса начни с одной встречи. Получи согласие на обработку, сделай расшифровку и попроси сводку с обещаниями и открытыми вопросами. Участник проверяет факты перед переносом в CRM. Главная ценность — меньше потерянных договорённостей. А не то, что ИИ начинает самостоятельно принимать решения за специалиста.\n\nЗАДАНИЕ ПРОДАКШНУ\nСогласованная обработка встречи; запись; шаблон заметок; участник, который подтвердит факты.\nЛента встречи → заметки → поручения → черновик письма с видимой кнопкой редактирования. Референс: официальное видео OpenAI о Morgan Stanley, ссылка в разборе.\n\nПРОВЕРКА\nУчебный перенос кейса: после встречи агентство получает заметки, поручения и черновик письма. Клиент пока не согласовал дату запуска, поэтому в письмо попадает вопрос о дате, а не утверждение о договорённости. Перед отправкой документ редактирует сотрудник.\n\nПРОМПТ ДЛЯ ДЕМО\nСоставь протокол и черновик follow-up письма. Подтверди каждое обещание цитатой. Не добавляй решения, сроки и рекомендации, которых не было в разговоре."
+      },
+      {
+        "id": "launch-p-04",
+        "code": "P.04",
+        "format": "post",
+        "priority": "P1",
+        "editorDeadline": "2027-01-05",
+        "publishDate": "2027-01-06",
+        "authorDeadline": "2027-01-04",
+        "title": "Одно удачное демо — ещё не готовый ИИ: четыре проверки",
+        "idea": "Банк тем №39 · Маркетинг и аналитика. Один статичный визуал 3:4 + текст EN → RU. Кнопка «запуск» проходит через четыре теста: обычный запрос, нет данных, чужой заказ, сбой инструмента. Один красный случай блокирует расширение. Проверяем: Качество по категориям, критичные ошибки, задержка и стоимость принятого результата.",
+        "links": [
+          {
+            "label": "OpenAI · Evaluation migration guide",
+            "url": "https://developers.openai.com/api/docs/guides/evals"
+          }
+        ],
+        "authorText": "One successful demo is a starting point. Before a customer-facing launch, test ordinary requests, ambiguous inputs, missing information and requests outside the rules. Write down the expected behavior before running each case. Track correct answers, appropriate refusals and critical errors separately. Repeat the same cases after changes to the instructions, model or documents. Keep some examples separate from the ones used for tuning.\n\nОдно удачное демо ничего не говорит о том, как ИИ отработает завтра. До запуска собери проверочный набор: обычные задачи, сложные случаи, пустые данные и просьбы вне правил. Для каждого заранее опиши, каким должен быть результат. Начни с небольшой пачки, которую сотрудник может оценить вручную. Потом запускай её после изменений инструкции, модели или базы. Смотри отдельно точность, корректный отказ и стоимость. Важно сохранить и неудачные примеры. Если система стала красивее отвечать, но чаще выдумывает условия, это ухудшение. Проверка нужна, чтобы сравнивать версии по одинаковым задачам, а не по впечатлению.",
+        "moduleOrder": [
+          "brief",
+          "author",
+          "upload"
+        ],
+        "bankTopicId": 39,
+        "fallbackText": "One successful demo is a starting point. Before a customer-facing launch, test ordinary requests, ambiguous inputs, missing information and requests outside the rules. Write down the expected behavior before running each case. Track correct answers, appropriate refusals and critical errors separately. Repeat the same cases after changes to the instructions, model or documents. Keep some examples separate from the ones used for tuning.\n\nОдно удачное демо ничего не говорит о том, как ИИ отработает завтра. До запуска собери проверочный набор: обычные задачи, сложные случаи, пустые данные и просьбы вне правил. Для каждого заранее опиши, каким должен быть результат. Начни с небольшой пачки, которую сотрудник может оценить вручную. Потом запускай её после изменений инструкции, модели или базы. Смотри отдельно точность, корректный отказ и стоимость. Важно сохранить и неудачные примеры. Если система стала красивее отвечать, но чаще выдумывает условия, это ухудшение. Проверка нужна, чтобы сравнивать версии по одинаковым задачам, а не по впечатлению.\n\nЗАДАНИЕ ПРОДАКШНУ\nФиксированные входы; ожидаемое поведение; версии модели и инструкции; отдельные примеры для независимой проверки.\nКнопка «запуск» проходит через четыре теста: обычный запрос, нет данных, чужой заказ, сбой инструмента. Один красный случай блокирует расширение.\n\nПРОВЕРКА\nНовая инструкция улучшила обычные ответы, но система стала отвечать и на вопросы без данных. Сводный результат может выглядеть неплохо. Поэтому отдельно проверяют корректные отказы и критичные ошибки, чтобы приятный стиль не скрывал ухудшение надёжности.\n\nПРОМПТ ДЛЯ ДЕМО\nСоставь проверочный набор для этого помощника: нормальные, неоднозначные, неполные и запрещённые запросы. Для каждого укажи ожидаемое поведение и критерий оценки."
+      },
+      {
+        "id": "launch-c-02",
+        "code": "C.02",
+        "format": "cards",
+        "priority": "P1",
+        "editorDeadline": "2027-01-06",
+        "publishDate": "2027-01-07",
+        "authorDeadline": "2027-01-05",
+        "title": "RAG: как ИИ отвечает по документам компании",
+        "idea": "Банк тем №3 · Понятно об ИИ. 6 слайдов 3:4, EN → RU. Модель отвечает выдуманной цифрой; стоп-кадр. Рядом открывается справочник, подсвечивается конкретная строка, ответ меняется на подтверждённый. Проверяем: Доля верных ответов, верных источников и корректных отказов на контрольном наборе.",
+        "links": [
+          {
+            "label": "IBM · RAG",
+            "url": "https://www.ibm.com/think/topics/retrieval-augmented-generation"
+          }
+        ],
+        "authorText": "КАРУСЕЛЬ · 6 СЛАЙДОВ · 3:4 · EN → RU\n\nСЛАЙД 1\nEN: RAG: AI WITH YOUR COMPANY HANDBOOK\nRU: RAG: как ИИ отвечает по документам компании\n\nСЛАЙД 2\nEN: First retrieve relevant passages. Then give them to the model with the question.\nRU: Сначала система ищет нужные фрагменты, затем передаёт их модели вместе с вопросом. Как сотрудник с открытым справочником.\n\nСЛАЙД 3\nEN: Start with one topic: current delivery rules, without duplicates or outdated versions.\nRU: Начни с одной темы: действующие правила доставки. Удали дубли и старые версии, назначь ответственного за обновления.\n\nСЛАЙД 4\nEN: An answer should name its source and relevant section. Check that the section supports the claim.\nRU: В ответе нужны документ и пункт. Открой источник и проверь, что он подтверждает вывод, а не просто упоминает тему.\n\nСЛАЙД 5\nEN: Outside the documented delivery zone? State the limit and ask a person. Do not invent a promise.\nRU: Адрес вне указанной зоны? Сообщить об ограничении и передать вопрос сотруднику. Не обещать доставку по аналогии.\n\nСЛАЙД 6\nEN: Test retrieval, answer accuracy and missing-information cases separately. RAG still needs evaluation.\nRU: Отдельно проверь поиск, точность ответа и вопросы без данных. RAG не гарантирует правильность каждого ответа.\n\nCAPTION · EN → RU\n\nRAG retrieves relevant passages before generating an answer. Keep documents current and verify both the search and the response.\n\nИИ придумал вашу скидку? Возможно, ему просто не дали актуальные правила. Один из способов исправить это называется RAG. Представь сотрудника с открытым справочником: сначала он находит нужную страницу, потом отвечает. Система ищет подходящие фрагменты в документах и передаёт их модели вместе с вопросом. Для старта возьми одну тему: например, условия доставки. Собери действующие правила и попроси отвечать со ссылкой на источник. Проверь сложные вопросы и вопросы без ответа. Если нужного пункта нет, помощник должен это сказать. Подключение документов снижает риск выдумок, но проверку качества всё равно придётся настроить.",
+        "moduleOrder": [
+          "brief",
+          "author",
+          "upload"
+        ],
+        "bankTopicId": 3,
+        "fallbackText": "КАРУСЕЛЬ · 6 СЛАЙДОВ · 3:4 · EN → RU\n\nСЛАЙД 1\nEN: RAG: AI WITH YOUR COMPANY HANDBOOK\nRU: RAG: как ИИ отвечает по документам компании\n\nСЛАЙД 2\nEN: First retrieve relevant passages. Then give them to the model with the question.\nRU: Сначала система ищет нужные фрагменты, затем передаёт их модели вместе с вопросом. Как сотрудник с открытым справочником.\n\nСЛАЙД 3\nEN: Start with one topic: current delivery rules, without duplicates or outdated versions.\nRU: Начни с одной темы: действующие правила доставки. Удали дубли и старые версии, назначь ответственного за обновления.\n\nСЛАЙД 4\nEN: An answer should name its source and relevant section. Check that the section supports the claim.\nRU: В ответе нужны документ и пункт. Открой источник и проверь, что он подтверждает вывод, а не просто упоминает тему.\n\nСЛАЙД 5\nEN: Outside the documented delivery zone? State the limit and ask a person. Do not invent a promise.\nRU: Адрес вне указанной зоны? Сообщить об ограничении и передать вопрос сотруднику. Не обещать доставку по аналогии.\n\nСЛАЙД 6\nEN: Test retrieval, answer accuracy and missing-information cases separately. RAG still needs evaluation.\nRU: Отдельно проверь поиск, точность ответа и вопросы без данных. RAG не гарантирует правильность каждого ответа.\n\nCAPTION · EN → RU\n\nRAG retrieves relevant passages before generating an answer. Keep documents current and verify both the search and the response.\n\nИИ придумал вашу скидку? Возможно, ему просто не дали актуальные правила. Один из способов исправить это называется RAG. Представь сотрудника с открытым справочником: сначала он находит нужную страницу, потом отвечает. Система ищет подходящие фрагменты в документах и передаёт их модели вместе с вопросом. Для старта возьми одну тему: например, условия доставки. Собери действующие правила и попроси отвечать со ссылкой на источник. Проверь сложные вопросы и вопросы без ответа. Если нужного пункта нет, помощник должен это сказать. Подключение документов снижает риск выдумок, но проверку качества всё равно придётся настроить.\n\nЗАДАНИЕ ПРОДАКШНУ\nДействующие правила по одной теме; владелец обновлений; вопросы с заранее известными ответами.\nМодель отвечает выдуманной цифрой; стоп-кадр. Рядом открывается справочник, подсвечивается конкретная строка, ответ меняется на подтверждённый.\n\nПРОВЕРКА\nВ правилах написано: доставка в пределах указанной зоны. Клиент спрашивает про адрес за её пределами. Хороший ответ не обещает доставку по аналогии, а сообщает границу применимости правила и предлагает уточнить возможность у сотрудника.\n\nПРОМПТ ДЛЯ ДЕМО\nОтветь только по приложенным правилам доставки. Укажи документ и пункт. Если данных недостаточно, перечисли, чего не хватает для ответа."
+      },
+      {
+        "id": "launch-r-02",
+        "code": "R.02",
+        "format": "reels",
+        "priority": "P0",
+        "editorDeadline": "2027-01-09",
+        "publishDate": "2027-01-10",
+        "authorDeadline": "2027-01-07",
+        "title": "Клиент написал. Заявка пропала между почтой и CRM",
+        "idea": "Банк тем №11 · Продажи. 50–55 сек, 9:16, EN-озвучка и RU-субтитры. Письмо уезжает под стопку вкладок; появляется карточка с задачей, сроком и ссылкой «открыть оригинал». Демо на вымышленных контактах. Проверяем: Пропущенные заявки, ложные карточки и минуты ручного переноса.",
+        "links": [
+          {
+            "label": "IBM · Text classification",
+            "url": "https://www.ibm.com/think/topics/text-classification"
+          },
+          {
+            "label": "OpenAI · Structured outputs",
+            "url": "https://developers.openai.com/api/docs/guides/structured-outputs"
+          }
+        ],
+        "authorText": "REELS · 9:16 · 50–55 СЕК · EN-ОЗВУЧКА + RU-СУБТИТРЫ\n\n[00–05 · Хук / Hook]\nEN: The customer emailed. The request never made it into the CRM.\nRU: Клиент написал. Менеджер отвлёкся. Заявка так и осталась в почте.\n\n[05–18 · Три письма]\nEN: Here are three messages: a new quote request, a reply on an existing deal and a newsletter. Only one should become a new lead.\nRU: Вот три письма: новый запрос цены, ответ по старой сделке и рассылка. Новая заявка здесь только одна.\n\n[18–32 · Демо]\nEN: Ask AI to classify the message and draft a CRM card using only stated details. Keep a link to the original. Unknown budget stays unknown.\nRU: ИИ определяет тип письма и готовит карточку только из указанных данных. В ней есть ссылка на оригинал. Неуказанный бюджет остаётся пустым.\n\n[32–45 · Проверка]\nEN: Check for duplicate messages and existing deals. Review draft cards before enabling automatic writes for clear cases.\nRU: Проверяем дубли писем и существующие сделки. Сначала менеджер смотрит черновики. Автозапись включаем для проверенных понятных случаев.\n\n[45–55 · Итог]\nEN: Measure missed leads, false cards and time spent transferring data. Start with an anonymized email archive.\nRU: Считаем пропущенные заявки, ложные карточки и время переноса. Начать можно с обезличенного архива писем.\n\nCAPTION · EN → RU\n\nAn email is not automatically a new lead. Classify it, extract stated details and check for duplicates before creating a CRM record.\n\nНе каждое письмо — новая заявка. Определи тип обращения, извлеки указанные данные и проверь дубли перед записью в CRM.",
+        "moduleOrder": [
+          "brief",
+          "author",
+          "upload"
+        ],
+        "bankTopicId": 11,
+        "fallbackText": "REELS · 9:16 · 50–55 СЕК · EN-ОЗВУЧКА + RU-СУБТИТРЫ\n\n[00–05 · Хук / Hook]\nEN: The customer emailed. The request never made it into the CRM.\nRU: Клиент написал. Менеджер отвлёкся. Заявка так и осталась в почте.\n\n[05–18 · Три письма]\nEN: Here are three messages: a new quote request, a reply on an existing deal and a newsletter. Only one should become a new lead.\nRU: Вот три письма: новый запрос цены, ответ по старой сделке и рассылка. Новая заявка здесь только одна.\n\n[18–32 · Демо]\nEN: Ask AI to classify the message and draft a CRM card using only stated details. Keep a link to the original. Unknown budget stays unknown.\nRU: ИИ определяет тип письма и готовит карточку только из указанных данных. В ней есть ссылка на оригинал. Неуказанный бюджет остаётся пустым.\n\n[32–45 · Проверка]\nEN: Check for duplicate messages and existing deals. Review draft cards before enabling automatic writes for clear cases.\nRU: Проверяем дубли писем и существующие сделки. Сначала менеджер смотрит черновики. Автозапись включаем для проверенных понятных случаев.\n\n[45–55 · Итог]\nEN: Measure missed leads, false cards and time spent transferring data. Start with an anonymized email archive.\nRU: Считаем пропущенные заявки, ложные карточки и время переноса. Начать можно с обезличенного архива писем.\n\nCAPTION · EN → RU\n\nAn email is not automatically a new lead. Classify it, extract stated details and check for duplicates before creating a CRM record.\n\nНе каждое письмо — новая заявка. Определи тип обращения, извлеки указанные данные и проверь дубли перед записью в CRM.\n\nЗАДАНИЕ ПРОДАКШНУ\nОбезличенный архив почты; критерий новой заявки; тестовая CRM; список существующих сделок.\nПисьмо уезжает под стопку вкладок; появляется карточка с задачей, сроком и ссылкой «открыть оригинал». Демо на вымышленных контактах.\n\nПРОВЕРКА\nВ почте есть новый запрос цены и пересланное письмо по старой сделке. Первый создаёт кандидата на новую карточку, второе связывается с существующей историей. Проверьте также письмо «не нужна услуга»: наличие названия продукта ещё не делает его заявкой.\n\nПРОМПТ ДЛЯ ДЕМО\nОпредели: новое обращение о покупке, продолжение сделки или другое письмо. Объясни основание одной фразой. Для новой заявки выдели задачу и явно указанные контакты."
+      }
+    ]
+  }
+];
 
+    function formatLabel(p) {
+      return p.format === 'cards' ? 'Карусель' : p.format === 'post' ? 'Пост' : 'Reels';
+    }
     const mediaStore = {};
     const syncState = {}; // postId -> { status: 'idle'|'syncing'|'ok'|'err', at, url, provider }
     let weeks = loadData();
@@ -2737,35 +2611,38 @@ We figure it out. You put it to work👀
     }
 
     function loadData() {
+      const fresh = JSON.parse(JSON.stringify(DEFAULT_WEEKS));
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed) && parsed.length === DEFAULT_WEEKS.length) return parsed;
+          if (Array.isArray(parsed) && parsed.length === fresh.length &&
+              parsed.every((w, i) => Array.isArray(w.posts) && w.posts.length === 4 &&
+                w.posts.every((p, j) => p.id === fresh[i].posts[j].id))) return parsed;
         }
-        // Migrate user's saved author texts/deadlines from v3/v2 while applying clean human v4 Reels TZ
-        const legacyRaw = LEGACY_STORAGE_KEYS.map(k => localStorage.getItem(k)).find(Boolean);
-        if (legacyRaw) {
-          const oldWeeks = JSON.parse(legacyRaw);
-          const fresh = JSON.parse(JSON.stringify(DEFAULT_WEEKS));
-          if (Array.isArray(oldWeeks)) {
-            const oldMap = {};
-            oldWeeks.forEach(w => (w.posts || []).forEach(p => { oldMap[p.id] = p; }));
-            fresh.forEach(w => w.posts.forEach(p => {
-              const prev = oldMap[p.id];
-              if (prev) {
-                if (prev.authorText) p.authorText = prev.authorText;
-                if (prev.editorDeadline) p.editorDeadline = prev.editorDeadline;
-                if (prev.authorDeadline) p.authorDeadline = prev.authorDeadline;
-                if (prev.moduleOrder) p.moduleOrder = prev.moduleOrder;
-              }
-            }));
-          }
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(fresh));
-          return fresh;
-        }
+        // Keep old storage as an archive. Only migrate work for retained topics;
+        // dates and formats come from the revised publication schedule.
+        const oldMap = {};
+        [...LEGACY_STORAGE_KEYS].reverse().forEach(key => {
+          try {
+            const old = JSON.parse(localStorage.getItem(key) || 'null');
+            if (Array.isArray(old)) old.forEach(w => (w.posts || []).forEach(p => { oldMap[p.id] = p; }));
+          } catch (e) {}
+        });
+        fresh.forEach(w => w.posts.forEach(p => {
+          const prev = p.legacyId && oldMap[p.legacyId];
+          if (!prev) return;
+          // A former carousel now becomes a single post: retain its material in
+          // the reserve without displaying the old six-slide assignment.
+          if (prev.authorText && p.format === 'post') p.fallbackText += '\n\nПРЕЖНИЙ МАТЕРИАЛ АВТОРА\n' + prev.authorText;
+          else if (prev.authorText) p.authorText = prev.authorText;
+          if (p.format !== 'post') ['authorSentAt','designerSentAt','designerFiles','folderUrl'].forEach(k => {
+            if (prev[k]) p[k] = prev[k];
+          });
+        }));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(fresh));
       } catch (e) {}
-      return JSON.parse(JSON.stringify(DEFAULT_WEEKS));
+      return fresh;
     }
 
     function saveData() {
@@ -2825,14 +2702,14 @@ We figure it out. You put it to work👀
                 </div>
                 <div class="tech-circles">
                   <button type="button" class="tech-circle prio-${p.priority}" title="Сменить важность (P0/P1/P2)" onclick="cyclePriority('${p.id}')">${p.priority}</button>
-                  <span class="tech-circle active-fmt" title="${isCards ? 'Карточки' : 'Reels'}">${isCards ? 'C' : 'R'}</span>
+                  <span class="tech-circle active-fmt" title="${formatLabel(p)}">${p.format === 'post' ? 'P' : isCards ? 'C' : 'R'}</span>
                 </div>
               </div>
 
               <div class="project-strip">
                 <div class="proj-meta">
                   <div class="proj-kicker">
-                    <span>${isCards ? 'Пост-карусель · 3:4' : 'Reels · 9:16'}</span>
+                    <span>${p.format === 'post' ? 'Пост · 3:4' : isCards ? 'Карусель · 3:4' : 'Reels · 9:16'}</span>
                     <span class="fav-tag ${p.priority === 'P0' ? 'p0' : ''}">${p.code}</span>
                     <span>Выход ${fmtShortDate(p.publishDate)}</span>
                   </div>
@@ -2868,7 +2745,7 @@ We figure it out. You put it to work👀
 
     function renderModuleAuthor(p, staggerIdx = 1) {
       const isCards = p.format === 'cards';
-      const ph = isCards
+      const ph = p.format === 'post' ? 'Текст поста · EN → RU...' : isCards
         ? 'Текст на карточках (Слайд 1 → 6, EN + RU) и Caption...'
         : 'Текст / сценарий рилса (RU + EN озвучка) и Caption...';
       const st = authorSyncState[p.id] || {};
@@ -2876,7 +2753,7 @@ We figure it out. You put it to work👀
       const sentAt = p.authorSentAt || st.atIso || '';
       const isDirty = Boolean(p._authorDirty);
 
-      let statusHtml = `<span class="role-status">1 · Автор: ждёт текст</span>`;
+      let statusHtml = `<span class="role-status">1 · Автор: ${p.authorText.trim() ? 'черновик готов' : 'ждёт текст'}</span>`;
       if (isBusy) {
         statusHtml = `<span class="role-status">Отправляем текст…</span>`;
       } else if (st.status === 'err') {
@@ -2896,7 +2773,7 @@ We figure it out. You put it to work👀
             <div class="author-head">
               <div class="mod-left">
                 <span class="grip" title="Перетащить блок">⋮⋮</span>
-                <span class="mod-label">${isCards ? 'Текст на карточках' : 'Текст рилса'}</span>
+                <span class="mod-label">${p.format === 'post' ? 'Текст поста' : isCards ? 'Текст на карточках' : 'Текст рилса'}</span>
               </div>
               <div class="author-dl-wrap">
                 <span>Дедлайн:</span>
@@ -2917,7 +2794,7 @@ We figure it out. You put it to work👀
     }
 
     function renderModuleUpload(p, staggerIdx = 2) {
-      const isCards = p.format === 'cards';
+      const isCards = p.format !== 'reels';
       const localFiles = mediaStore[p.id] || [];
       const savedFiles = Array.isArray(p.designerFiles) ? p.designerFiles : [];
       const st = designerSyncState[p.id] || {};
@@ -2998,7 +2875,7 @@ We figure it out. You put it to work👀
                   <polyline points="17 8 12 3 7 8"/>
                   <line x1="12" y1="3" x2="12" y2="15"/>
                 </svg>
-                <span>${isCards ? (localFiles.length ? `Новых PNG: ${localFiles.length} · ещё` : 'upload PNG (дизайнер)') : (localFiles.length ? `Новых Reels: ${localFiles.length} · ещё` : 'upload Reels / обложку')}</span>
+                <span>${isCards ? (localFiles.length ? `Новых PNG: ${localFiles.length} · ещё` : (p.format === 'post' ? 'upload визуал поста' : 'upload PNG (дизайнер)')) : (localFiles.length ? `Новых Reels: ${localFiles.length} · ещё` : 'upload Reels / обложку')}</span>
                 <input type="file" id="fi-${p.id}" class="hidden-input" accept="${accept}" multiple onchange="handleFileSelect(event,'${p.id}')" />
               </div>
               <button type="button" class="design-send-btn ${designBtnClass}" ${isBusy ? 'disabled' : ''} title="Отдельная отправка файлов дизайнера на Яндекс Диск" onclick="sendDesignerOnly('${p.id}')">
@@ -3224,7 +3101,7 @@ We figure it out. You put it to work👀
     function buildPostTextDoc(w, p) {
       return [
         `НЕДЕЛЯ: ${w.label}`,
-        `ПОСТ: ${p.code} (${p.format === 'cards' ? 'Карточки' : 'Reels'} · ${p.priority})`,
+        `ПОСТ: ${p.code} (${formatLabel(p)} · ${p.priority})`,
         `ТЕМА: ${p.title}`,
         `ДЕДЛАЙН ГЛАВРЕДУ: ${p.editorDeadline}`,
         `ДЕДЛАЙН АВТОРУ: ${p.authorDeadline}`,
@@ -3277,18 +3154,19 @@ We figure it out. You put it to work👀
         let updatedCount = 0;
         weeks.forEach(w => {
           w.posts.forEach(p => {
-            const st = states[p.id];
+            const legacyState = p.format !== 'post' && p.legacyId ? states[p.legacyId] : null;
+            const st = states[p.id] || legacyState;
             if (!st) return;
-            if (typeof st.authorText === 'string' && !p._authorDirty) {
+            if (typeof st.authorText === 'string' && st.authorText.trim() && !p._authorDirty) {
               p.authorText = st.authorText;
             }
             if (st.authorSentAt) p.authorSentAt = st.authorSentAt;
             if (st.designerSentAt) p.designerSentAt = st.designerSentAt;
             if (Array.isArray(st.designerFiles)) p.designerFiles = st.designerFiles;
             if (st.folderUrl) p.folderUrl = st.folderUrl;
-            if (st.authorDeadline) p.authorDeadline = st.authorDeadline;
-            if (st.editorDeadline) p.editorDeadline = st.editorDeadline;
-            if (st.priority) p.priority = st.priority;
+            if (states[p.id] && st.authorDeadline) p.authorDeadline = st.authorDeadline;
+            if (states[p.id] && st.editorDeadline) p.editorDeadline = st.editorDeadline;
+            if (states[p.id] && st.priority) p.priority = st.priority;
             updatedCount++;
           });
         });
@@ -3362,7 +3240,7 @@ We figure it out. You put it to work👀
       if (!w || !p) return;
       const files = mediaStore[postId] || [];
       if (!files.length) {
-        showToast('Сначала перетащите PNG-карточки или Reels в поле upload');
+        showToast('Сначала добавьте визуал поста, карточки или Reels в поле upload');
         return;
       }
       if (!isCloudReady()) {
@@ -3589,7 +3467,7 @@ We figure it out. You put it to work👀
       const p = findPost(postId);
       if (!p) return;
       activeEmergencyPostId = postId;
-      document.getElementById('emTitle').textContent = `Резерв · ${p.code} (${p.format === 'cards' ? 'Карточки' : 'Reels'})`;
+      document.getElementById('emTitle').textContent = `Резерв · ${p.code} (${formatLabel(p)})`;
       document.getElementById('emPre').textContent = p.fallbackText;
       document.getElementById('emModal').classList.add('open');
     }
