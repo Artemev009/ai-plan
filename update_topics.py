@@ -5,7 +5,7 @@ import json, re, html as escaping
 ROOT = Path(__file__).parent
 topics = [
  dict(title='Что такое ИИ-агенты и чем они отличаются от ChatGPT?',
-      angle='Стиль Textura: контраст «две компании с одним ChatGPT», короткие ритмичные абзацы, разница между чатом-советчиком и агентом-исполнителем.',
+      angle='Карусель в стиле Textura: контраст «две компании с одним ChatGPT», разница между чатом-советчиком и агентом-исполнителем на одном заказе клиента.',
       ru='''Дайте двум компаниям один и тот же ChatGPT.
 
 Первая будет бесконечно переписываться с ним ради красивых текстов.
@@ -33,10 +33,18 @@ ChatGPT — это собеседник. Он отлично даёт совет
 Потому что настоящая ценность ИИ — не в том, как красиво он отвечает.
 А в том, сколько задач он закрывает сам.''',
       en='Give two companies the exact same ChatGPT. One uses it to chat for polite drafts. The other closes dozens of real tasks every day. Same model—different way of working. Chat gives advice; an AI agent completes the job using three things: a goal, a plan, and connected tools. Start with one repeatable workflow, limited permissions, and a human check at the end. Because the real value of AI isn’t how well it answers. It’s how much work it finishes.',
-      demo='Контраст на одном запросе клиента («Где мой заказ?»): слева вежливый текст в обычном чате, справа цепочка действий агента (база → статус доставки → черновик ответа на финальную проверку человеку).',
+      demo='Минималистичная editorial-карусель (6 слайдов, 3:4): две компании с одним ChatGPT → чат vs агент → пример заказа → 3 опоры → бизнес-сценарии → безопасный запуск.',
+      slides=[
+          ('SAME MODEL, DIFFERENT WORK', 'Дайте двум компаниям один и тот же ChatGPT. Одна переписывается ради текстов — вторая закрывает десятки задач в день.'),
+          ('CHAT VS AGENT', 'ChatGPT — это собеседник, который даёт совет. ИИ-агент — это исполнитель, который доводит задачу до результата.'),
+          ('ONE REAL CLIENT', 'Клиент пишет: «Где мой заказ?» Чат составит вежливый текст. Агент сам проверит базу, статус доставки и принесёт готовый ответ.'),
+          ('THREE PILLARS', 'Механика агента держится на трёх вещах: понятная цель, пошаговый план и доступ к вашим рабочим сервисам.'),
+          ('WHERE IT WORKS', 'Поддержка проверяет заказы сама. Продажи получают черновик заявки в CRM. Команда вечером видит сводку задач.'),
+          ('START SAFE', 'Один повторяющийся процесс, ограниченные права и финальная проверка сотрудником. Ценность ИИ — в закрытых задачах.')
+      ],
       refs=[('Anthropic · Agents', 'https://www.anthropic.com/research/building-effective-agents')]),
  dict(title='ChatGPT Skydive — как искусственный интеллект управляет компьютером?',
-      angle='Стиль Textura: контраст «совет в чате vs действие на экране», короткие ритмичные абзацы, три принципа (экран, действие, контроль).',
+      angle='Карусель в стиле Textura: от рутины ручных кликов к прямому управлению интерфейсом, три принципа (экран, действие, контроль).',
       ru='''Десятки вкладок, писем и таблиц каждый день.
 Так почему большую часть рабочего времени мы всё ещё тратим на ручные клики?
 
@@ -63,10 +71,18 @@ ChatGPT Skydive убирает эту границу.
 Потому что следующий шаг автоматизации — не ещё один чат с советами.
 А интерфейс, который начинает работать за вас.''',
       en='Dozens of tabs, emails, and spreadsheets every day—so why are we still spending hours clicking manually? ChatGPT Skydive moves AI beyond the chat box to work directly on your screen. Three principles: screen, action, control. You describe the task, watch every step, steer anytime, and approve critical moves. Verify availability and test on one safe workflow first. Because the next step in automation isn’t another chat with advice. It’s an interface that works for you.',
-      demo='Живая запись экрана на учебных данных: курсор сам открывает таблицы и переносит поля → короткая пауза на подтверждение шага → готовый отчёт.',
+      demo='Минималистичная editorial-карусель (6 слайдов, 3:4): рутина кликов → что меняет Skydive → образ ассистента у экрана → 3 принципа → задачи → безопасный тест.',
+      slides=[
+          ('BEYOND THE CHAT BOX', 'Десятки вкладок, писем и таблиц каждый день. Так почему большую часть времени мы всё ещё тратим на ручные клики?'),
+          ('WHAT SKYDIVE CHANGES', 'Раньше нейросеть подсказывала, куда нажать. В режиме ChatGPT Skydive она видит экран и работает с интерфейсом сама.'),
+          ('ONE SIMPLE IMAGE', 'Как ассистент за вашим экраном: без кода и сложных связок открывает программы, переносит цифры и заполняет поля.'),
+          ('SCREEN · ACTION · CONTROL', 'Вы описываете задачу, видите каждый шаг в реальном времени и можете поправить курс. Перед важным действием — пауза на подтверждение.'),
+          ('WHAT TO HAND OFF', 'Сбор отчёта из писем и таблиц, перенос данных с открытых страниц, раскладка файлов и черновики в привычных программах.'),
+          ('FIRST SAFE TEST', 'Проверьте доступность Skydive для аккаунта и ОС и начните с одной понятной задачи на учебных файлах.')
+      ],
       refs=[('OpenAI · Meet Skydive', 'https://openai.com/index/meet-skydive/'), ('OpenAI · Skydive Help', 'https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows')]),
  dict(title='Что такое локальные нейросети и зачем они нужны бизнесу?',
-      angle='Стиль Textura: спокойный разбор барьера конфиденциальности, аналогия закрытого кабинета, три проверки (цепочка данных, железо, лицензия).',
+      angle='Карусель в стиле Textura: спокойный разбор барьера конфиденциальности, аналогия закрытого кабинета, три проверки (цепочка данных, железо, лицензия).',
       ru='''Почти каждый серьёзный разговор об ИИ в компании упирается в одну фразу:
 «Наши договоры нельзя отправлять в облако».
 
@@ -101,7 +117,7 @@ ChatGPT Skydive убирает эту границу.
       ],
       refs=[('Ollama · Documentation', 'https://docs.ollama.com/')]),
  dict(title='Что такое RAG и зачем он нужен бизнесу?',
-      angle='Стиль Textura (1-в-1 по ритму закреплённого ролика, 45 сек): острый факт + вопрос, ч/б пауза, аналогия экзамена с открытым учебником, триада (поиск, контекст, источник), сильная финальная точка.',
+      angle='Reels в стиле Textura (1-в-1 по ритму закреплённого ролика, 45 сек): острый факт + вопрос, ч/б пауза, аналогия экзамена с открытым учебником, триада (поиск, контекст, источник), сильная финальная точка.',
       ru='''[00:00–00:04 · Спикер в кадре с микрофоном, крупная типографика на фоне]
 Бизнес загружает в нейросети тысячи вопросов клиентов. Так почему ответы всё равно приходится перепроверять?
 
@@ -142,7 +158,7 @@ RAG — это не сложная магия.
       demo='00–04: крупная типографика + спикер с микрофоном. 04–11: кадр в скруглённой рамке на чёрном + всплывающие карточки. 11–14: ч/б пауза-акцент. 14–22: киношная аналогия (открытый учебник / документ). 22–31: три слова на чёрном (Поиск / Контекст / Источник) + пример доставки со ссылкой. 31–39: адрес вне зоны → передача человеку. 39–45: спокойный крупный план и финальный тезис.',
       refs=[('IBM · RAG', 'https://www.ibm.com/think/topics/retrieval-augmented-generation')]),
  dict(title='Почему искусственный интеллект выдумывает информацию, что такое галлюцинации?',
-      angle='Стиль Textura: острый контраст, аналогия уверенного стажёра, короткие ритмичные абзацы и три чётких правила защиты.',
+      angle='Карусель в стиле Textura: острый контраст, аналогия уверенного стажёра, три чётких правила защиты.',
       ru='''Нейросеть может назвать клиенту цену услуги, которой вообще нет в вашем прайсе.
 И напишет это так спокойно и грамотно, что в ответ поверит даже менеджер.
 
@@ -169,10 +185,18 @@ RAG — это не сложная магия.
 
 Потому что в бизнесе честное «уточню» всегда стоит дороже красивой догадки.''',
       en='AI can quote a price that doesn’t exist in your price list—and sound so polished even your team believes it. That’s a hallucination: models predict plausible words, not verified truth, like a sharp intern afraid to say “I don’t know.” Protection rests on three rules: live sources, link checks, and explicit permission to stop and ask a human. Because in business, an honest “let me check” is always worth more than a confident guess.',
-      demo='Два экрана рядом на чистом фоне: слева уверенный выдуманный ответ без прайса, справа — точный ответ со ссылкой на действующий документ и строкой «данных нет → уточнить у менеджера».',
+      demo='Минималистичная editorial-карусель (6 слайдов, 3:4): выдуманная цена → природа галлюцинации → образ стажёра → 3 дорогие ошибки → 3 правила защиты → главный принцип.',
+      slides=[
+          ('A CONFIDENT GUESS', 'Нейросеть может назвать клиенту цену услуги, которой нет в прайсе — и звучать так спокойно, что поверит даже менеджер.'),
+          ('WHAT IT REALLY IS', 'Это называется галлюцинацией. Модель не сверяет факты по базе — она просто собирает самый правдоподобный текст.'),
+          ('THE INTERN ANALOGY', 'Как способный стажёр без прайса под рукой: боится сказать «я не знаю», поэтому вежливо додумывает ответ.'),
+          ('WHERE BUSINESSES PAY', 'Выдуманная скидка без свежего прайса. Несуществующий пункт договора. Уверенное «в наличии» без проверки склада.'),
+          ('THREE RULES OF SAFETY', 'Цифры — только из живого источника. Каждую ссылку открывать. Прямое правило: нет данных — остановись и позови человека.'),
+          ('THE CORE PRINCIPLE', 'В бизнесе честное «уточню» всегда стоит дороже красивой, но выдуманной догадки.')
+      ],
       refs=[('IBM · AI hallucinations', 'https://www.ibm.com/think/topics/ai-hallucinations')]),
  dict(title='Что такое API и как через него подключить ИИ к бизнесу?',
-      angle='Стиль Textura: ритмичный контраст ручного копипаста, аналогия официанта, чёткое разделение прав доступа и старт с черновиков.',
+      angle='Карусель в стиле Textura: отказ от ручного копипаста, аналогия официанта, разделение прав доступа и старт с черновиков.',
       ru='''Скопировать письмо.
 Вставить в чат.
 Забрать ответ.
@@ -198,10 +222,18 @@ API — это такой же «официант» между сервисам�
 
 Потому что настоящая интеграция ИИ начинается в тот момент, когда исчезает кнопка «скопировать и вставить».''',
       en='Copy an email. Paste into chat. Copy the reply. Paste into CRM. Why are teams still acting as couriers between their own tools? API works like a waiter between apps—your inbox sends text to the model, receives structured fields, and builds a CRM draft directly, with separate permissions for each system. Start with drafts and duplicate checks. Because real AI integration begins the moment copy-paste disappears.',
-      demo='Чистая editorial-схема из трёх блоков: Почта → API модели (выделение полей) → API CRM (черновик карточки). Учебный пример без ключей и реальных контактов.',
+      demo='Минималистичная editorial-карусель (6 слайдов, 3:4): цикл копипаста → образ официанта → цепочка Почта→ИИ→CRM → отдельные права → 3 сценария → старт с черновиков.',
+      slides=[
+          ('STOP BEING A COURIER', 'Скопировать письмо → вставить в чат → забрать ответ → перенести в CRM. Зачем делать руками то, что программы передают сами?'),
+          ('THE WAITER ANALOGY', 'Вы не идёте на кухню объяснять рецепт — передаёте заказ официанту. API — такой же «официант» между почтой, ИИ и CRM.'),
+          ('HOW THE CHAIN WORKS', 'Почта отправляет текст в модель → модель выделяет нужные поля → данные сами попадают в черновик карточки CRM.'),
+          ('SEPARATE PERMISSIONS', 'API нейросети не открывает ей доступ ко всей компании. У почты, модели и CRM — свои интерфейсы и отдельные права.'),
+          ('THREE QUICK WINS', 'Письма становятся черновиками CRM, заявки сортируются по срочности, а отзывы сами собираются в таблицу проблем.'),
+          ('START WITH DRAFTS', 'Не включайте сразу автозапись в базу. Начните с черновиков и проверки дублей — когда исчезнет копипаст, начнётся система.')
+      ],
       refs=[('OpenAI · Function calling', 'https://developers.openai.com/api/docs/guides/function-calling')]),
  dict(title='Как устроена память искусственного интеллекта?',
-      angle='Стиль Textura: разбор мифа о единой памяти, офисная метафора трёх слоёв (знания, контекст, хранилище) и правило одного источника правды.',
+      angle='Карусель в стиле Textura: разбор мифа о единой памяти, офисная метафора трёх слоёв (знания, контекст, хранилище) и правило одного источника правды.',
       ru='''В одном чате нейросеть понимает ваш бизнес с полуслова.
 Открываете новый — и она снова задаёт базовые вопросы.
 
@@ -233,7 +265,7 @@ API — это такой же «официант» между сервисам�
       ],
       refs=[('Anthropic · Context engineering', 'https://www.anthropic.com/research/effective-context-engineering-for-ai-agents')]),
  dict(title='Что такое AI Skills и как расширять возможности нейросетей?',
-      angle='Стиль Textura (1-в-1 по ритму закреплённого ролика, 45 сек): понедельничная рутина, «один промпт — совпадение, система — навык», ч/б пауза, 4 элемента SKILL.md, сильная точка.',
+      angle='Reels в стиле Textura (1-в-1 по ритму закреплённого ролика, 45 сек): понедельничная рутина, «один промпт — совпадение, система — навык», ч/б пауза, 4 элемента SKILL.md, сильная точка.',
       ru='''[00:00–00:04 · Спикер в кадре с микрофоном, крупная типографика «КАЖДЫЙ ПОНЕДЕЛЬНИК»]
 Каждый понедельник тысячи команд заново объясняют нейросети, как собрать один и тот же отчёт. Так почему промпты до сих пор приходится писать с нуля?
 
@@ -273,7 +305,7 @@ AI Skills превращают случайные промпты в понятн
       demo='00–04: спикер с микрофоном + крупная типографика. 04–11: кадр в скруглённой рамке на чёрном + карточки чатов. 11–14: ч/б пауза-акцент. 14–22: визуал папки SKILL.md и шаблона. 22–32: 4 слова на чёрном экране (Вход / Шаги / Шаблон / Стоп-правило) + экранный пример. 32–40: три бизнес-сценария. 40–46: крупный план и финальный тезис.',
       refs=[('Anthropic · Agent Skills', 'https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview')]),
  dict(title='Что такое Context Engineering и почему контекст важнее промпта?',
-      angle='Стиль Textura: фирменный бинарный контраст («слабые данные на входе — вода на выходе»), сравнение двух специалистов на одном КП, 4 элемента пакета.',
+      angle='Карусель в стиле Textura: фирменный бинарный контраст («слабые данные на входе — вода на выходе»), сравнение двух специалистов на одном КП, 4 элемента пакета.',
       ru='''Люди часами ищут «идеальный промпт».
 Но идеальная формулировка бесполезна, если перед нейросетью лежит старый прайс.
 
@@ -311,7 +343,7 @@ AI Skills превращают случайные промпты в понятн
       ],
       refs=[('Anthropic · Context engineering', 'https://www.anthropic.com/research/effective-context-engineering-for-ai-agents')]),
  dict(title='Claude Opus 5.6 — что нового и какие возможности открываются для бизнеса?',
-      angle='Стиль Textura: «разница между моделями меньше, чем разница между процессами», 4 направления анонса Anthropic и честная проверка на одном реальном брифе.',
+      angle='Карусель в стиле Textura: «графики vs живые задачи», 4 направления официального анонса Anthropic и честная проверка на одном реальном брифе.',
       ru='''Когда говорят про ИИ, почти всегда говорят про новые модели.
 Какая умнее.
 Какая быстрее.
@@ -336,20 +368,28 @@ AI Skills превращают случайные промпты в понятн
 
 Потому что настоящее преимущество даёт не новая модель сама по себе — а процесс, в котором она проверена. Один живой бриф всегда ценнее десяти красивых графиков.''',
       en='When people talk about AI, they almost always talk about models—which one is smarter, faster, higher on a chart. Yet half of teams feel zero difference after a major launch. Claude Opus 5.6 focuses on four areas: complex documents, deep analysis, code, and visual work. Skip the tenth review and test it on one real brief, separating vendor benchmarks from your own measured time and edits. Because the real advantage isn’t the model alone—it’s the verified workflow. One real brief beats ten charts.',
-      demo='Схема проверки релиза: 4 направления официального анонса → 1 реальный бизнес-бриф → честная фиксация времени и правок (отдельно от бенчмарков).',
+      demo='Минималистичная editorial-карусель (6 слайдов, 3:4): хайп релиза vs реальная работа → 4 направления Anthropic → один живой бриф → фиксация времени и правок.',
+      slides=[
+          ('CHARTS VS REAL WORK', 'Вышла Claude Opus 5.6 — лента снова полна рекордов. Так почему половина компаний после обновлений не чувствует разницы?'),
+          ('LAB VS BUSINESS', 'Бенчмарки показывают потенциал в лаборатории. А бизнесу важен результат на собственных документах и задачах.'),
+          ('FOUR FOCUS AREAS', 'В официальном анонсе Anthropic сделала ставку на 4 направления: сложные документы, глубокий анализ, код и визуальные задачи.'),
+          ('ONE REAL BRIEF', 'Вместо десятого обзора проверьте модель на живой задаче: разбор договора, анализ таблицы или сборка прототипа.'),
+          ('MEASURE TWO THINGS', 'Разделяйте заявления из анонса и свой реальный замер: сколько минут сэкономили и сколько правок внесли руками.'),
+          ('SYSTEM OVER HYPE', 'Преимущество даёт не новая модель сама по себе, а проверенный процесс. Один живой бриф ценнее десяти графиков.')
+      ],
       refs=[('Anthropic · Opus 5.6', 'https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6')]),
 ]
 slots = [
-    ('2026-12-28','post','P.01'),
-    ('2026-12-30','post','P.02'),
-    ('2026-12-31','cards','C.01'),
+    ('2026-12-28','cards','C.01'),
+    ('2026-12-30','cards','C.02'),
+    ('2026-12-31','cards','C.03'),
     ('2027-01-03','reels','R.01'),
-    ('2027-01-04','post','P.03'),
-    ('2027-01-06','post','P.04'),
-    ('2027-01-07','cards','C.02'),
+    ('2027-01-04','cards','C.04'),
+    ('2027-01-06','cards','C.05'),
+    ('2027-01-07','cards','C.06'),
     ('2027-01-10','reels','R.02'),
-    ('2027-01-12','cards','C.03'),
-    ('2027-01-14','post','P.05'),
+    ('2027-01-12','cards','C.07'),
+    ('2027-01-14','cards','C.08'),
 ]
 weeks = [
     dict(weekNum=1,label='WEEK 01 · 28 ДЕК 2026 — 3 ЯНВ 2027',posts=[]),
@@ -363,25 +403,34 @@ for i, t in enumerate(topics):
     d = date.fromisoformat(publish)
     text = t['en']+'\n\n'+t['ru']
     if fmt == 'cards':
-        text = 'КАРУСЕЛЬ · 6 СЛАЙДОВ · 3:4 · EN → RU\n\n'+'\n\n'.join(f'СЛАЙД {j}\nEN: {en}\nRU: {ru}' for j,(en,ru) in enumerate(t['slides'],1))+'\n\nCAPTION · EN → RU\n\n'+text
+        text = 'КАРУСЕЛЬ · 6 СЛАЙДОВ · 3:4 · EN → RU\n\n'+'\n\n'.join(f'СЛАЙД {j}\nEN: {en}\nRU: {ru}' for j,(en,ru) in enumerate(t['slides'],1))+'\n\nПОДПИСЬ К КАРУСЕЛИ · EN → RU\n\n'+text
     elif fmt == 'reels':
         text = 'REELS · 9:16 · 45 СЕК · СТИЛЬ TEXTURA\n\nРАСКАДРОВКА И ВИЗУАЛЬНЫЕ БИТЫ\n'+t['demo']+'\n\nEN-ОЗВУЧКА · КОРОТКАЯ ВЕРСИЯ\n'+t['en']+'\n\nRU-СЦЕНАРИЙ · ПОЛНАЯ ВЕРСИЯ\n'+t['ru']+'\n\nДля EN и RU сделать отдельные версии; субтитры синхронизировать с выбранной озвучкой.'
-    weeks[i//4]['posts'].append(dict(id=f'user-topic-{i+1:02}',code=code,format=fmt,priority='P0' if fmt!='post' else 'P1',publishDate=publish,authorDeadline=(d-timedelta(days=3 if fmt=='reels' else 2)).isoformat(),editorDeadline=(d-timedelta(days=1)).isoformat(),title=t['title'],idea=f"Тема {i+1} из списка пользователя. "+t['angle']+' Визуал: '+t['demo'],links=[dict(label=k,url=v) for k,v in t['refs']],authorText=text,fallbackText=text+'\n\nЗАДАНИЕ\n'+t['angle']+'\n'+t['demo'],moduleOrder=['brief','author','upload'],userTopicNumber=i+1))
+    weeks[i//4]['posts'].append(dict(id=f'user-topic-{i+1:02}',code=code,format=fmt,priority='P0',publishDate=publish,authorDeadline=(d-timedelta(days=3 if fmt=='reels' else 2)).isoformat(),editorDeadline=(d-timedelta(days=1)).isoformat(),title=t['title'],idea=f"Тема {i+1} из списка пользователя. "+t['angle']+' Визуал: '+t['demo'],links=[dict(label=k,url=v) for k,v in t['refs']],authorText=text,fallbackText=text+'\n\nЗАДАНИЕ\n'+t['angle']+'\n'+t['demo'],moduleOrder=['brief','author','upload'],userTopicNumber=i+1))
 
 page = (ROOT / 'template.launch.html').read_text(encoding='utf-8')
 start = page.index('    const DEFAULT_WEEKS = ')
 end = page.index('    function formatLabel',start)
 page = page[:start]+'    const DEFAULT_WEEKS = '+json.dumps(weeks,ensure_ascii=False,indent=2)+';\n\n'+page[end:]
-page = page.replace('twiglles_minimal_weekly_plan_v5_launch_dec28', 'twiglles_minimal_weekly_plan_v13_textura_ig')
+page = page.replace('twiglles_minimal_weekly_plan_v5_launch_dec28', 'twiglles_minimal_weekly_plan_v14_carousel_reels_only')
 page = re.sub(r'const LEGACY_STORAGE_KEYS = \[[^;]+;', 'const LEGACY_STORAGE_KEYS = [];', page, count=1)
-page = page.replace('11–28 января — следующий этап.', 'Все 10 тем распределены на 3 недели (28 дек — 14 янв).')
+page = page.replace('1 REELS + 1 КАРУСЕЛЬ + 2 ПОСТА', 'КАРУСЕЛЬ + REELS')
+page = page.replace(
+    'Запуск 28.12.2026 — 28.01.2027 · Заполнены первые две недели: 28.12 — 10.01 · Пн / Ср — пост · Чт — карусель · Вс — Reels. 11–28 января — следующий этап.',
+    'Запуск 28.12.2026 — 14.01.2027 · Только два формата: карусель и Reels · Пн / Ср / Чт — карусель · Вс — Reels. Все 10 тем распределены на 3 недели.'
+)
+page = page.replace('aria-label="Посты выбранной недели"', 'aria-label="Публикации выбранной недели"')
+page = page.replace('Автоматически дублировать пост на Диск при перетаскивании файлов', 'Автоматически дублировать публикацию на Диск при перетаскивании файлов')
+page = page.replace('Сначала добавьте визуал поста, карточки или Reels в поле upload', 'Сначала добавьте карточки карусели или видео Reels в поле upload')
 page = page.replace('<span class="micro-pill" title="Запуск', '<button type="button" class="pill-btn" id="topicsButton" onclick="openTopicsCatalog()">Все 10 тем</button>\n        <span class="micro-pill" title="Запуск',1)
 items = []
 for t in topics:
-    status = ('Выход '+date.fromisoformat(t['publishDate']).strftime('%d.%m.%Y')) if t['publishDate'] else 'Резерв · дата пока не назначена'
+    idx_slot = t['number'] - 1
+    fmt_ru = 'REELS' if slots[idx_slot][1] == 'reels' else 'КАРУСЕЛЬ'
+    status = (fmt_ru + ' · выход ' + date.fromisoformat(t['publishDate']).strftime('%d.%m.%Y')) if t['publishDate'] else 'Резерв · дата пока не назначена'
     refs = ' '.join(f'<a href="{escaping.escape(url,quote=True)}" target="_blank" rel="noopener">{escaping.escape(label)} ↗</a>' for label,url in t['refs'])
     items.append(f'<li><h3>{escaping.escape(t["title"])}</h3><p class="catalog-status">{status}</p><p>{escaping.escape(t["angle"])}</p><div class="catalog-sources">{refs}</div></li>')
-catalog = '<div class="modal-bg" id="topicsModal" role="dialog" aria-modal="true" aria-labelledby="topicsTitle" onclick="closeTopicsCatalog()"><div class="modal-box" onclick="event.stopPropagation()"><div class="modal-top"><div class="modal-title" id="topicsTitle">Ваш список · 10 тем</div><button type="button" class="round-btn" id="closeTopicsButton" aria-label="Закрыть список тем" onclick="closeTopicsCatalog()">✕</button></div><p>Все десять тем распределены по календарю на три недели (28 декабря 2026 — 14 января 2027).</p><ol class="topics-catalog">'+''.join(items)+'</ol></div></div>\n\n'
+catalog = '<div class="modal-bg" id="topicsModal" role="dialog" aria-modal="true" aria-labelledby="topicsTitle" onclick="closeTopicsCatalog()"><div class="modal-box" onclick="event.stopPropagation()"><div class="modal-top"><div class="modal-title" id="topicsTitle">Ваш список · 10 тем</div><button type="button" class="round-btn" id="closeTopicsButton" aria-label="Закрыть список тем" onclick="closeTopicsCatalog()">✕</button></div><p>Все десять тем распределены по календарю на три недели (28 декабря 2026 — 14 января 2027). Только два формата: Карусель и Reels.</p><ol class="topics-catalog">'+''.join(items)+'</ol></div></div>\n\n'
 page = page.replace('  <!-- EMERGENCY BACKUP MODAL -->', catalog+'  <!-- EMERGENCY BACKUP MODAL -->',1)
 page = page.replace('  </style>', '''
     #topicsModal .modal-box { max-width: 860px; }
@@ -418,9 +467,11 @@ page = page.replace('    const mediaStore', functions+'    const mediaStore',1)
 (ROOT/'index.html').write_text(page,encoding='utf-8')
 (ROOT/'schedule.json').write_text(json.dumps(weeks,ensure_ascii=False,indent=2),encoding='utf-8')
 (ROOT/'topics.json').write_text(json.dumps(topics,ensure_ascii=False,indent=2),encoding='utf-8')
-lines = ['# Twiglles AI · текущая версия', '', 'Запуск: 28.12.2026–28.01.2027. Распределены все 10 тем на три недели (28.12.2026–14.01.2027). Все тексты переписаны в стиле канала Textura (@textura.us / @textura.agency).', '', '| Дата | Формат | Тема |', '|---|---|---|']
+lines = ['# Twiglles AI · текущая версия', '', 'Запуск: 28.12.2026–14.01.2027. Все 10 тем распределены на три недели в двух форматах: Карусель (8) и Reels (2). Тексты в стиле канала Textura (@textura.us).', '', '| Дата | Формат | Тема |', '|---|---|---|']
 for w in weeks:
-    for p in w['posts']: lines.append(f"| {p['publishDate']} | {p['format']} | {p['title']} |")
-lines += ['', 'Тексты, задания, источники и резервные материалы обновлены (v12). Старые localStorage не подменяют новую версию.', '', 'Файл: index.html. Данные: topics.json, schedule.json. Пересборка: python update_plan.py.', '', 'Опубликовано на GitHub Pages: https://artemev009.github.io/ai-plan/ (репозиторий https://github.com/Artemev009/ai-plan).']
+    for p in w['posts']:
+        fmt_label = 'REELS' if p['format'] == 'reels' else 'КАРУСЕЛЬ'
+        lines.append(f"| {p['publishDate']} | {fmt_label} | {p['title']} |")
+lines += ['', 'Тексты, слайды каруселей и сценарии Reels обновлены (v14). Только два формата: Карусель и Reels.', '', 'Файл: index.html. Данные: topics.json, schedule.json. Пересборка: python update_plan.py.', '', 'Опубликовано на GitHub Pages: https://artemev009.github.io/ai-plan/ (репозиторий https://github.com/Artemev009/ai-plan).']
 (ROOT/'PLAN.md').write_text('\n'.join(lines)+'\n',encoding='utf-8')
-print('Updated: 10 topics across 3 weeks in exact Textura style (v12).')
+print('Updated: 10 topics across 3 weeks — ONLY Carousel (8) and Reels (2) (v14).')
