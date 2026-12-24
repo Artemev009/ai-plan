@@ -121,7 +121,23 @@ ChatGPT Skydive убирает эту границу.
 А если ответа в документах нет, система не обещает лишнего — она честно передаёт вопрос человеку. Когда поиск и генерация работают вместе, нейросеть перестаёт угадывать. Она начинает работать по вашим стандартам.
 
 [00:39–00:45 · Крупный план · спокойная финальная точка]
-Потому что для бизнеса хороший ИИ — это не тот, кто звучит уверенно. А тот, кто отвечает по фактам.''',
+Потому что для бизнеса хороший ИИ — это не тот, кто звучит уверенно. А тот, кто отвечает по фактам.
+
+---
+ПОДПИСЬ К REELS (В СТИЛЕ @textura.us)
+
+Большинство ИИ-помощников отвечают «нормально».
+В этом и проблема.
+
+«Нормально» не даёт точных цен.
+«Нормально» не спасает от выдуманных условий доставки.
+И «нормально» точно не вызывает доверия у клиента.
+
+Сильный ИИ для бизнеса — это не красивая речь.
+Это ответы строго по вашим актуальным документам со ссылкой на источник.
+
+RAG — это не сложная магия.
+Это способ сделать так, чтобы нейросеть говорила по фактам.''',
       en='Businesses feed thousands of client questions into AI. So why do teams still have to double-check every answer? Because standard AI answers from memory—and one wrong price breaks trust before a deal even starts. RAG is an open-book exam. Three steps: search, context, source. It pulls the live clause from your rules, cites it, and hands off to a human when data is missing. Because in business, great AI doesn’t just sound confident. It answers from facts.',
       demo='00–04: крупная типографика + спикер с микрофоном. 04–11: кадр в скруглённой рамке на чёрном + всплывающие карточки. 11–14: ч/б пауза-акцент. 14–22: киношная аналогия (открытый учебник / документ). 22–31: три слова на чёрном (Поиск / Контекст / Источник) + пример доставки со ссылкой. 31–39: адрес вне зоны → передача человеку. 39–45: спокойный крупный план и финальный тезис.',
       refs=[('IBM · RAG', 'https://www.ibm.com/think/topics/retrieval-augmented-generation')]),
@@ -237,7 +253,22 @@ API — это такой же «официант» между сервисам�
 Недельные отчёты, проверка коммерческих предложений, тексты в одном тоне для всей команды. Один хороший результат может быть удачей. Десять стабильных подряд — это уже система.
 
 [00:40–00:46 · Крупный план · спокойная финальная точка]
-Потому что сильный бизнес масштабирует не удачные запросы. Он масштабирует стандарты.''',
+Потому что сильный бизнес масштабирует не удачные запросы. Он масштабирует стандарты.
+
+---
+ПОДПИСЬ К REELS (В СТИЛЕ @textura.us)
+
+Большинство команд каждый раз пишут промпты с нуля.
+В этом и проблема.
+
+Один удачный запрос — это случайность.
+Он живёт в чате одного человека и исчезает, как только задача переходит другому.
+
+AI Skills превращают случайные промпты в понятную систему.
+Вход, порядок шагов, шаблон и стоп-правило — в одной папке, которую нейросеть подключает сама.
+
+Навык — это не «длинный промпт».
+Это рабочий стандарт вашей команды.''',
       en='Every Monday teams re-explain the exact same weekly report to AI. Why? Because one good prompt is luck—it lives in one person’s chat and disappears the moment the task moves. An AI Skill turns it into a real playbook: inputs, steps, output template, and a stop rule when numbers are missing. One good result can be coincidence; ten in a row is a system. Because strong companies don’t scale lucky prompts. They scale standards.',
       demo='00–04: спикер с микрофоном + крупная типографика. 04–11: кадр в скруглённой рамке на чёрном + карточки чатов. 11–14: ч/б пауза-акцент. 14–22: визуал папки SKILL.md и шаблона. 22–32: 4 слова на чёрном экране (Вход / Шаги / Шаблон / Стоп-правило) + экранный пример. 32–40: три бизнес-сценария. 40–46: крупный план и финальный тезис.',
       refs=[('Anthropic · Agent Skills', 'https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview')]),
@@ -341,7 +372,7 @@ page = (ROOT / 'template.launch.html').read_text(encoding='utf-8')
 start = page.index('    const DEFAULT_WEEKS = ')
 end = page.index('    function formatLabel',start)
 page = page[:start]+'    const DEFAULT_WEEKS = '+json.dumps(weeks,ensure_ascii=False,indent=2)+';\n\n'+page[end:]
-page = page.replace('twiglles_minimal_weekly_plan_v5_launch_dec28', 'twiglles_minimal_weekly_plan_v12_textura_exact')
+page = page.replace('twiglles_minimal_weekly_plan_v5_launch_dec28', 'twiglles_minimal_weekly_plan_v13_textura_ig')
 page = re.sub(r'const LEGACY_STORAGE_KEYS = \[[^;]+;', 'const LEGACY_STORAGE_KEYS = [];', page, count=1)
 page = page.replace('11–28 января — следующий этап.', 'Все 10 тем распределены на 3 недели (28 дек — 14 янв).')
 page = page.replace('<span class="micro-pill" title="Запуск', '<button type="button" class="pill-btn" id="topicsButton" onclick="openTopicsCatalog()">Все 10 тем</button>\n        <span class="micro-pill" title="Запуск',1)
